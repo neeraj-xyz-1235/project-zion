@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Testing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">SE Notes</a></div>
+  <div class="sub">Unit 4 · Testing &amp; Quality</div>
+  <div class="pages">
+    <a href="unit-1.html">Unit 1</a>
+    <a href="unit-2.html">Unit 2</a>
+    <a href="unit-3.html">Unit 3</a>
+    <a class="on" href="unit-4.html">Unit 4</a>
+    <a href="unit-5.html">Unit 5</a>
+    <a href="unit-6.html">Unit 6</a>
+  </div>
+  <ol>
+    <li><a href="#strategy">1. Strategic Approach to Testing</a></li>
+    <li><a href="#vv">2. Verification &amp; Validation</a></li>
+    <li><a href="#principles">3. Testing Principles</a></li>
+    <li><a href="#issues">4. Strategic Issues</a></li>
+    <li><a href="#conventional">5. Strategy: Conventional Software</a></li>
+    <li><a href="#oo-strategy">6. Strategy: OO Software</a></li>
+    <li><a href="#unit">7. Unit Testing</a></li>
+    <li><a href="#integration">8. Integration Testing</a></li>
+    <li><a href="#topdown">9. Top-down Integration</a></li>
+    <li><a href="#bottomup">10. Bottom-up Integration</a></li>
+    <li><a href="#regression">11. Regression Testing</a></li>
+    <li><a href="#smoke">12. Smoke Testing</a></li>
+    <li><a href="#oo-testing">13. Testing in an OO Context</a></li>
+    <li><a href="#validation">14. Validation Testing</a></li>
+    <li><a href="#alphabeta">15. Alpha &amp; Beta Testing</a></li>
+    <li><a href="#system">16. System Testing</a></li>
+    <li><a href="#debugging">17. Debugging</a></li>
+    <li><a href="#testability">18. Testability</a></li>
+    <li><a href="#whitebox">19. White-box Testing</a></li>
+    <li><a href="#basis">20. Basis Path Testing</a></li>
+    <li><a href="#control">21. Control Structure Testing</a></li>
+    <li><a href="#blackbox">22. Black-box Testing</a></li>
+    <li><a href="#sqa">23. Software Quality Assurance</a></li>
+    <li><a href="#reviews">24. Software Reviews</a></li>
+    <li><a href="#amplification">25. Defect Amplification</a></li>
+    <li><a href="#ftr">26. Formal Technical Reviews</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 4: Software Testing &amp; Quality Assurance</h1>
+  <p>Testing strategies from unit to system level, debugging, white-box and black-box techniques (with cyclomatic complexity), and quality assurance through reviews.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="strategy">
+  <h2><span class="num">1</span>A Strategic Approach to Software Testing</h2>
+  <div class="def"><strong>Software testing</strong> is a <strong>set of activities that can be planned in advance and conducted systematically</strong> to uncover errors in the software.</div>
+  <h3>Generic characteristics of a testing strategy</h3>
+  <ul>
+    <li>Testing begins at the <strong>component level</strong> and works <strong>outward</strong> to the integration of the whole system.</li>
+    <li><strong>Different techniques</strong> suit different points in time.</li>
+    <li>Testing is done by the <strong>developer</strong> and, for large projects, an <strong>independent test group (ITG)</strong>.</li>
+    <li><strong>Testing and debugging are different</strong> activities, but every testing strategy must allow for debugging.</li>
+    <li>The strategy needs both <strong>low-level tests</strong> (is this small piece of code correct?) and <strong>high-level tests</strong> (do major functions meet customer requirements?).</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="vv">
+  <h2><span class="num">2</span>Verification and Validation (V&amp;V)</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Verification</th><th>Validation</th></tr>
+    <tr><td>Activities that ensure the software <strong>correctly implements a specific function</strong></td><td>Activities that ensure the built software is <strong>traceable to customer requirements</strong></td></tr>
+    <tr><td><strong>"Are we building the product right?"</strong></td><td><strong>"Are we building the right product?"</strong></td></tr>
+    <tr><td>Checks against the design and specification</td><td>Checks against what the customer actually needs</td></tr>
+    <tr><td>Reviews, inspections, walkthroughs, unit tests<span class="tag add">not in slides</span></td><td>Validation tests, alpha and beta tests<span class="tag add">not in slides</span></td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember:</strong> verifi<strong>cation</strong> = product <strong>right</strong> · vali<strong>dation</strong> = <strong>right</strong> product.</div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="principles">
+  <h2><span class="num">3</span>Testing Principles</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Principle</th><th>Explanation</th></tr>
+    <tr><td><strong>All tests should be traceable to customer requirements</strong></td><td>Testing's aim is to find errors. The most severe defects are those that make the program fail its requirements.</td></tr>
+    <tr><td><strong>Tests should be planned long before testing begins</strong></td><td>Test planning starts once the requirements model is complete. Detailed test cases can be designed once the design is solid, all before any code is written.</td></tr>
+    <tr><td><strong>The Pareto principle applies</strong></td><td><strong>80% of errors</strong> are found in <strong>20% of modules</strong>. Find those modules and test them thoroughly.</td></tr>
+    <tr><td><strong>Begin "in the small", progress "in the large"</strong></td><td>Start with individual modules, then clusters of integrated modules, then the whole system.</td></tr>
+    <tr><td><strong>Exhaustive testing is not possible</strong></td><td>Even a medium program has far too many path combinations. But it's possible to cover the program logic and exercise every condition.</td></tr>
+    <tr><td><strong>Testing is most effective when done by an independent third party</strong></td><td>The developer isn't the best person to test their own work. An outsider is most likely to find errors.</td></tr>
+  </table></div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="issues">
+  <h2><span class="num">4</span>Strategic Issues</h2>
+  <p>For a successful testing strategy:</p>
+  <ol>
+    <li><strong>Specify product requirements in a measurable way</strong> long before testing, including quality characteristics such as portability, maintainability and usability.</li>
+    <li><strong>State testing objectives explicitly</strong>, in measurable terms (e.g. test coverage, mean time to failure).</li>
+    <li><strong>Understand the users</strong> and build a profile (use cases) for each user category, so testing focuses on real use.</li>
+    <li><strong>Plan for "rapid cycle testing"</strong>: test in short, useful cycles as functionality is added.</li>
+    <li><strong>Build "robust" software that tests itself</strong>: use antibugging techniques so the software can diagnose some classes of errors.</li>
+    <li><strong>Use formal technical reviews (FTRs) as a filter before testing</strong>: reviews reduce the testing effort needed.</li>
+    <li><strong>Review the test strategy and test cases themselves</strong> with FTRs, to find gaps and inconsistencies.</li>
+    <li><strong>Continuously improve the testing process</strong>: measure it and use the metrics for statistical process control.</li>
+  </ol>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="conventional">
+  <h2><span class="num">5</span>Testing Strategy for Conventional Software</h2>
+  <div class="def">Development spirals <strong>inward</strong> (system engineering → requirements → design → code). Testing spirals <strong>outward</strong> (unit → integration → validation → system), widening its scope on each turn.</div>
+<div class="tree">   DEVELOPMENT (inward)            TESTING (outward)
+   System engineering   ◀───────▶  System testing
+   Requirements         ◀───────▶  Validation testing
+   Design               ◀───────▶  Integration testing
+   Code                 ◀───────▶  Unit testing</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Level</th><th>Focus</th><th>Technique</th></tr>
+    <tr><td><strong>Unit testing</strong></td><td>Each component (unit) as written in source code. Exercises specific paths for full coverage.</td><td>Mostly <strong>white-box</strong></td></tr>
+    <tr><td><strong>Integration testing</strong></td><td>Design and software architecture: how well components fit and work together (inputs and outputs).</td><td>Mostly <strong>black-box</strong></td></tr>
+    <tr><td><strong>Validation testing</strong></td><td>Final assurance that the software meets all functional, behavioural and performance requirements.</td><td>Black-box</td></tr>
+    <tr><td><strong>System testing</strong></td><td>All system elements (software, hardware, people, databases) work together, and overall function and performance are achieved.</td><td>Black-box</td></tr>
+  </table></div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="oo-strategy">
+  <h2><span class="num">6</span>Testing Strategy for Object-Oriented Software</h2>
+  <ul>
+    <li>Testing is <strong>broadened</strong> to include finding errors in the <strong>analysis and design models</strong>.</li>
+    <li><strong>Unit testing loses some of its meaning</strong>, and integration testing changes significantly.</li>
+    <li>The philosophy is the same as conventional testing, but the approach differs:
+      <ul>
+        <li><strong>Testing in the small:</strong> class attributes and operations, focusing on communication and collaboration <strong>within</strong> the class.</li>
+        <li><strong>Testing in the large:</strong> a series of regression tests to find errors in communication and collaboration <strong>between</strong> classes.</li>
+      </ul>
+    </li>
+    <li>Finally, the system as a whole is tested against the requirements.</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="unit">
+  <h2><span class="num">7</span>Unit Testing</h2>
+  <div class="def"><strong>Unit testing</strong> focuses verification on the <strong>smallest unit of software design</strong>: the component or module. Using the procedural design as a guide, important control paths are tested to find errors <strong>within the module's boundary</strong>. It's normally <strong>white-box</strong> oriented.</div>
+  <h3>Unit test considerations (what gets tested)</h3>
+<div class="tree">            ┌──────────── Module ────────────┐
+Test cases ─▶│ • Interface                    │
+            │ • Local data structures        │
+            │ • Boundary conditions          │
+            │ • Independent paths            │
+            │ • Error-handling paths         │
+            └────────────────────────────────┘</div>
+  <ol>
+    <li><strong>Module interface:</strong> information flows correctly into and out of the unit.</li>
+    <li><strong>Local data structures:</strong> temporarily stored data keeps its integrity throughout the algorithm.</li>
+    <li><strong>Boundary conditions:</strong> the module works correctly at the limits set on processing.</li>
+    <li><strong>Independent (basis) paths:</strong> every statement is executed at least once.</li>
+    <li><strong>Error-handling paths</strong> are tested.</li>
+  </ol>
+  <h3>Interface test checklist</h3>
+  <ul>
+    <li>Number of input parameters equals the number of arguments.</li>
+    <li>Parameter and argument attributes match.</li>
+    <li>Number, attributes and order of arguments to built-in functions are correct.</li>
+    <li>Global variable definitions are consistent across modules.</li>
+    <li>No constants are passed as arguments that get modified.</li>
+    <li>For external I/O: file attributes correct, open/close statements correct, buffer size matches record size, files opened before use, end-of-file handled, I/O errors handled.</li>
+  </ul>
+  <h3>Local data structure errors to test for</h3>
+  <p>Improper or inconsistent typing · incorrect variable names · inconsistent data types · underflow, overflow and addressing exceptions.</p>
+  <h3>Unit test procedure: drivers and stubs</h3>
+  <p>A module isn't a stand-alone program, so it needs a test harness:</p>
+<div class="tree">        DRIVER  (a "main program": feeds test data, prints results)
+           │
+           ▼
+   MODULE UNDER TEST
+       │        │
+       ▼        ▼
+     STUB      STUB  (dummy subprograms replacing modules it calls)</div>
+  <ul>
+    <li><strong>Driver:</strong> a "main program" that accepts test-case data, passes it to the module and prints the results.</li>
+    <li><strong>Stub:</strong> a "dummy subprogram" that replaces a module <strong>called by</strong> the module under test. It uses the real module's interface, does minimal data manipulation, prints a verification of entry, and returns.</li>
+    <li>Drivers and stubs are <strong>overhead</strong> (written but not delivered), so keep them simple.</li>
+    <li>Unit testing is simpler when modules have <strong>high cohesion</strong>: one function per module means fewer test cases.</li>
+  </ul>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="integration">
+  <h2><span class="num">8</span>Integration Testing</h2>
+  <div class="def"><strong>Integration testing</strong> is a systematic technique for <strong>building the program structure while testing to find interface errors</strong>. It takes unit-tested modules and builds the structure specified in the design.</div>
+  <h3>Why it's needed even after unit testing</h3>
+  <p>Data can be lost across an interface, one module can harm another, and sub-functions combined may not produce the desired major function.</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Non-incremental ("big bang")</th><th>Incremental</th></tr>
+    <tr><td>All modules combined at once, and the whole program tested as one</td><td>Program built and tested in <strong>small segments</strong></td></tr>
+    <tr><td>Errors are hard to isolate across the whole program; fixing them reveals new ones endlessly</td><td>Errors are easy to isolate and fix</td></tr>
+    <tr><td>Chaotic</td><td>Interfaces tested completely and systematically</td></tr>
+  </table></div>
+  <p>Incremental strategies: <strong>top-down</strong>, <strong>bottom-up</strong>, plus <strong>regression</strong> and <strong>smoke</strong> testing.</p>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="topdown">
+  <h2><span class="num">9</span>Top-down Integration</h2>
+  <div class="def">Modules are integrated by <strong>moving downward through the control hierarchy</strong>, starting with the <strong>main control module</strong>. Subordinate modules are added either <strong>depth-first</strong> or <strong>breadth-first</strong>.</div>
+<div class="tree">                 M1
+        ┌────────┼────────┐
+        M2       M3       M4
+      ┌─┴─┐      │
+      M5  M6     M7
+      │
+      M8
+
+Depth-first:   M1 → M2 → M5 → M8 → M6 → M3 → M7 → M4
+Breadth-first: M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8</div>
+  <ul>
+    <li><strong>Depth-first:</strong> integrates all modules on one major control path first (e.g. the left path M1, M2, M5, then M8 or M6), then the central and right paths.</li>
+    <li><strong>Breadth-first:</strong> integrates all modules directly below each level, moving across horizontally (M2, M3, M4, then M5, M6…).</li>
+  </ul>
+  <h3>Five steps</h3>
+  <ol>
+    <li>The main control module is the test <strong>driver</strong>; <strong>stubs</strong> replace all modules directly below it.</li>
+    <li>Stubs are replaced <strong>one at a time</strong> with real modules (depth- or breadth-first).</li>
+    <li>Tests are run as each module is integrated.</li>
+    <li>After each set of tests, another stub is replaced with the real module.</li>
+    <li><strong>Regression testing</strong> may be done to make sure no new errors were introduced. Repeat from step 2 until the whole structure is built.</li>
+  </ol>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="bottomup">
+  <h2><span class="num">10</span>Bottom-up Integration</h2>
+  <div class="def">Construction and testing begin with the <strong>lowest-level (atomic) modules</strong>. Because modules are integrated from the bottom up, everything below a given level is always available, so <strong>stubs aren't needed</strong>.</div>
+<div class="tree">                    Mc
+              ┌─────┴─────┐
+              Ma          Mb
+            ┌─┴─┐          │
+           D1   D2        D3      ← drivers (removed later)
+            │    │         │
+       Cluster1 Cluster2 Cluster3 ← groups of low-level modules</div>
+  <h3>Steps</h3>
+  <ol>
+    <li>Low-level modules are combined into <strong>clusters (builds)</strong> that perform a specific sub-function.</li>
+    <li>A <strong>driver</strong> is written to coordinate test input and output.</li>
+    <li>The cluster is tested.</li>
+    <li>Drivers are removed and clusters are combined, moving <strong>upward</strong>.</li>
+  </ol>
+  <p>Example: clusters 1 and 2 are tested with drivers D1 and D2, then the drivers are removed and the clusters connected to Ma. Cluster 3 is tested with D3, then joined to Mb. Finally Ma and Mb are integrated with Mc.</p>
+  <h3>Top-down vs bottom-up<span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Top-down</th><th>Bottom-up</th></tr>
+    <tr><td>Starts from the main module</td><td>Starts from the lowest modules</td></tr>
+    <tr><td>Needs <strong>stubs</strong></td><td>Needs <strong>drivers</strong></td></tr>
+    <tr><td>Major control and decisions tested early</td><td>Low-level processing tested early</td></tr>
+    <tr><td>A working skeleton is visible early</td><td>The program doesn't exist as a whole until the last module is added</td></tr>
+  </table></div>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="regression">
+  <h2><span class="num">11</span>Regression Testing</h2>
+  <div class="def"><strong>Regression testing</strong> is the <strong>re-execution of a subset of tests that have already been run</strong>, to make sure changes haven't caused unintended side effects.</div>
+  <p>Every time a module is added or an error is fixed, the software changes: new data-flow paths, new I/O and new control logic. Things that worked before may break. Regression testing catches that. It can be manual or automated (capture/playback tools). When the software is corrected, its documentation must be corrected too.</p>
+  <h3>The regression test suite has three classes of tests</h3>
+  <ol>
+    <li>A <strong>representative sample</strong> of tests that exercises all software functions.</li>
+    <li>Tests that focus on functions <strong>likely to be affected</strong> by the change.</li>
+    <li>Tests that focus on the components that <strong>have been changed</strong>.</li>
+  </ol>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="smoke">
+  <h2><span class="num">12</span>Smoke Testing</h2>
+  <div class="def"><strong>Smoke testing</strong> is an integration testing approach for <strong>time-critical projects</strong>. Each new build is quickly tested to check that the <strong>critical functions work</strong>, before any detailed testing, so a badly broken build ("show stopper") is rejected early.</div>
+  <h3>Activities</h3>
+  <ol>
+    <li>Components translated into code are integrated into a <strong>build</strong> (data files, libraries, reusable modules, components).</li>
+    <li>A series of tests exposes errors that would stop the build working properly. This runs <strong>before</strong> detailed functional or regression tests, so QA doesn't waste time on a broken build.</li>
+    <li>The build is integrated with other builds, and the whole product is smoke-tested <strong>daily</strong>. Integration can be top-down or bottom-up.</li>
+  </ol>
+  <h3>Benefits</h3>
+  <ul>
+    <li><strong>Integration risk is minimised:</strong> daily tests find show-stoppers early, limiting schedule impact.</li>
+    <li><strong>Quality improves:</strong> functional, architectural and component-design errors are found early.</li>
+    <li><strong>Error diagnosis is simpler:</strong> new errors probably come from the newest increment.</li>
+    <li><strong>Progress is easy to assess:</strong> more is integrated and working each day, which boosts morale.</li>
+  </ul>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="oo-testing">
+  <h2><span class="num">13</span>Testing in an Object-Oriented Context</h2>
+  <h3>Unit testing in OO</h3>
+  <ul>
+    <li>Because of <strong>encapsulation</strong>, the unit is the <strong>class</strong> (its data plus operations), though operations are the smallest testable parts.</li>
+    <li>An operation can't be tested alone; it's tested <strong>as part of its class</strong>.</li>
+    <li>Example: operation X defined in a superclass is inherited by several subclasses. Each subclass uses X with its own private attributes, so <strong>X must be tested in the context of each subclass</strong>.</li>
+  </ul>
+  <h3>Integration testing in OO</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Thread-based testing</th><th>Use-based testing</th></tr>
+    <tr><td>Integrates the set of classes needed to respond to <strong>one input or event</strong></td><td>First tests <strong>independent classes</strong> (which use few or no server classes)</td></tr>
+    <tr><td>Each thread is integrated and tested separately</td><td>Then the next layer, <strong>dependent classes</strong>, is added</td></tr>
+    <tr><td>Regression testing ensures no side effects</td><td>Layer by layer until the whole system is built</td></tr>
+  </table></div>
+  <p><strong>Drivers</strong> test low-level operations and whole groups of classes. <strong>Stubs</strong> stand in for collaborating classes that aren't fully implemented yet.</p>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="validation">
+  <h2><span class="num">14</span>Validation Testing</h2>
+  <div class="def"><strong>Validation testing</strong> begins once the software is fully assembled and interface errors are fixed. Validation <strong>succeeds when the software functions as the customer can reasonably expect</strong>.</div>
+  <h3>Validation test criteria</h3>
+  <ul>
+    <li>Achieved through a series of <strong>black-box tests</strong> that show the software conforms to requirements.</li>
+    <li>A <strong>test plan</strong> lists the classes of tests, and a <strong>test procedure</strong> defines specific test cases, to make sure all functional requirements are satisfied, all behaviour is achieved, and all performance requirements are met.</li>
+  </ul>
+  <p>After each validation test, one of two things is true:</p>
+  <ol>
+    <li>The function or performance <strong>conforms</strong> to the specification and is <strong>accepted</strong>, or</li>
+    <li>A <strong>deviation</strong> is found and a <strong>deficiency list</strong> is created.</li>
+  </ol>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="alphabeta">
+  <h2><span class="num">15</span>Alpha &amp; Beta Testing</h2>
+  <p>Developers can't predict exactly how customers will use a program. For custom software, the customer runs <strong>acceptance tests</strong>, sometimes over weeks or months. Product builders use <strong>alpha and beta testing</strong> to find errors only end users seem able to find.</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Alpha testing</th><th>Beta testing</th></tr>
+    <tr><td>Done at the <strong>developer's site</strong> by a customer</td><td>Done at <strong>one or more customer sites</strong> by end users</td></tr>
+    <tr><td>Developer is <strong>present</strong>, watching and recording errors and usage problems</td><td>Developer is usually <strong>not present</strong></td></tr>
+    <tr><td><strong>Controlled</strong> environment</td><td>A <strong>live</strong> environment the developer can't control</td></tr>
+    <tr><td>Before beta</td><td>After alpha; the customer reports problems at regular intervals</td></tr>
+  </table></div>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="system">
+  <h2><span class="num">16</span>System Testing</h2>
+  <div class="def"><strong>System testing</strong> is a series of tests whose main purpose is to <strong>fully exercise the computer-based system</strong>: software together with hardware, people and data.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Type</th><th>What it checks</th></tr>
+    <tr><td><strong>Recovery testing</strong></td><td>Forces the software to fail in many ways and checks that recovery works: reinitialisation, checkpointing, data recovery and restart.</td></tr>
+    <tr><td><strong>Security testing</strong></td><td>Checks that the system's protection mechanisms really prevent improper access.</td></tr>
+    <tr><td><strong>Stress testing</strong></td><td>Runs the system with <strong>abnormal quantity, frequency or volume</strong> of resources (e.g. 10× the normal users).</td></tr>
+    <tr><td><strong>Performance testing</strong></td><td>Tests run-time performance within the integrated system. Often combined with stress testing; needs hardware and software instrumentation.</td></tr>
+  </table></div>
+</section>
+
+<!-- 17 -->
+<section class="topic" id="debugging">
+  <h2><span class="num">17</span>Debugging</h2>
+  <div class="def"><strong>Debugging</strong> is the process of <strong>finding and removing the cause of an error</strong> once a test has revealed it. It is <strong>not testing</strong>, but it always happens <strong>as a consequence of testing</strong>.</div>
+  <div class="note">The slide says "Debugging is not a process". The textbook (Pressman) line is "debugging is not <strong>testing</strong>, but always occurs as a consequence of testing". Debugging is a process.</div>
+  <h3>Outcomes</h3>
+  <p>Either the cause is <strong>found, corrected and removed</strong>, or the cause is <strong>not found</strong> (and more tests are designed).</p>
+<div class="tree">Test cases → Results → Suspected causes → Debugging → Identified causes → Corrections
+                                                                    │
+                                     Regression tests ◀──────────────┘</div>
+  <h3>Characteristics of bugs (why debugging is hard)</h3>
+  <ul>
+    <li>Symptom and cause may be <strong>far apart</strong> in the program.</li>
+    <li>The symptom may <strong>disappear temporarily</strong> when another error is fixed.</li>
+    <li>The symptom may be caused by a <strong>non-error</strong> (e.g. round-off inaccuracies).</li>
+    <li>The symptom may come from <strong>human error</strong> that's hard to trace.</li>
+    <li>It may be a <strong>timing</strong> problem rather than a processing one.</li>
+    <li>The input conditions may be <strong>hard to reproduce</strong>.</li>
+    <li>The symptom may be <strong>intermittent</strong> (common in embedded systems).</li>
+    <li>The cause may be <strong>spread across tasks</strong> on different processors.</li>
+  </ul>
+  <h3>Debugging approaches</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Approach</th><th>How it works</th></tr>
+    <tr><td><strong>Brute force</strong></td><td>The most common and <strong>least efficient</strong>: memory dumps, run-time traces, print statements everywhere. Used when all else fails.</td></tr>
+    <tr><td><strong>Backtracking</strong></td><td>Start where the symptom appears and trace the source code <strong>backward</strong> by hand until the cause is found. Works well for small programs.</td></tr>
+    <tr><td><strong>Cause elimination</strong></td><td>Uses induction or deduction and <strong>binary partitioning</strong>. Form a "cause hypothesis" and use data to prove or disprove it, or list all possible causes and run tests to eliminate each one.</td></tr>
+  </table></div>
+</section>
+
+<!-- 18 -->
+<section class="topic" id="testability">
+  <h2><span class="num">18</span>Testability</h2>
+  <div class="def"><strong>Software testability</strong> is simply <strong>how easily a computer program can be tested</strong>.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Characteristic</th><th>Motto</th><th>Means</th></tr>
+    <tr><td><strong>1. Operability</strong></td><td>"The better it works, the more efficiently it can be tested."</td><td>Few bugs; no bugs that block tests.</td></tr>
+    <tr><td><strong>2. Observability</strong></td><td>"What you see is what you test."</td><td>Distinct output for each input; system states and variables visible; incorrect output easy to spot; internal errors self-detected.</td></tr>
+    <tr><td><strong>3. Controllability</strong></td><td>"The better we can control the software, the more testing can be automated and optimised."</td><td>Every output can be produced by some input; states controllable by the tester; consistent, structured I/O formats.</td></tr>
+    <tr><td><strong>4. Decomposability</strong></td><td>"By controlling the scope of testing, we can isolate problems quickly and retest smartly."</td><td>Built from independent modules that can be tested independently.</td></tr>
+    <tr><td><strong>5. Simplicity</strong></td><td>"The less there is to test, the more quickly we can test it."</td><td>Functional, structural and code simplicity.</td></tr>
+    <tr><td><strong>6. Stability</strong></td><td>"The fewer the changes, the fewer the disruptions to testing."</td><td>Changes are infrequent, controlled, and don't invalidate existing tests; the software recovers well from failures.</td></tr>
+    <tr><td><strong>7. Understandability</strong></td><td>"The more information we have, the smarter we will test."</td><td>Design and dependencies well understood; changes communicated; accurate, accessible documentation.</td></tr>
+  </table></div>
+  <div class="note">The slide's motto for decomposability repeats the controllability line by mistake. The correct one is given above.</div>
+  <div class="tip"><strong>Mnemonic:</strong> "<strong>O</strong>ld <strong>O</strong>wls <strong>C</strong>an <strong>D</strong>ance <strong>S</strong>lowly <strong>S</strong>ince <strong>U</strong>sually": Operability, Observability, Controllability, Decomposability, Simplicity, Stability, Understandability.</div>
+</section>
+
+<!-- 19 -->
+<section class="topic" id="whitebox">
+  <h2><span class="num">19</span>White-box Testing</h2>
+  <div class="def"><strong>White-box testing</strong> (also called <strong>glass-box</strong> or structural testing) uses the <strong>control structure of the procedural design</strong> to derive test cases. The tester can see the code.</div>
+  <h3>White-box test cases</h3>
+  <ul>
+    <li>Guarantee that all <strong>independent paths</strong> in a module are exercised at least once.</li>
+    <li>Exercise all <strong>logical decisions</strong> on their true and false sides.</li>
+    <li>Execute all <strong>loops</strong> at their boundaries and within their bounds.</li>
+    <li>Exercise <strong>internal data structures</strong> to make sure they're valid.</li>
+  </ul>
+  <h3>Why white-box testing is needed</h3>
+  <ul>
+    <li>Logic errors and wrong assumptions are <strong>inversely proportional</strong> to how often a path runs: rarely used paths hide the most errors.</li>
+    <li>We often believe a path is unlikely to run when it actually runs regularly.</li>
+    <li><strong>Typographical errors are random</strong>, so untested paths probably contain some. Syntax checking catches many, but not all.</li>
+  </ul>
+  <p>Techniques: <strong>basis path testing</strong> and <strong>control structure testing</strong> (condition, data flow, loop).</p>
+</section>
+
+<!-- 20 -->
+<section class="topic" id="basis">
+  <h2><span class="num">20</span>Basis Path Testing</h2>
+  <div class="def"><strong>Basis path testing</strong> is a white-box technique that derives a <strong>measure of logical complexity</strong> from the design and uses it to define a <strong>basis set of execution paths</strong>. Test cases for the basis set execute <strong>every statement at least once</strong>.</div>
+  <p>It involves: <strong>flow graph notation</strong> → <strong>cyclomatic complexity</strong> → <strong>deriving test cases</strong>.</p>
+  <h3>Flow graph notation</h3>
+  <ul>
+    <li>A <strong>node</strong> (circle) is one or more procedural statements. A sequence of process boxes and one decision can map to a single node.</li>
+    <li>An <strong>edge</strong> (arrow) is flow of control. Every edge must end at a node.</li>
+    <li>A <strong>region</strong> is an area bounded by edges and nodes. The area outside the graph counts as a region too.</li>
+    <li>A <strong>predicate node</strong> contains a condition, so two or more edges leave it. A compound condition (with AND/OR) is split into a separate node for each simple condition.</li>
+  </ul>
+<div class="tree">Sequence      If-then-else        While           Until
+  ○             ○                ○ ◀─┐           ○ ◀─┐
+  │           ┌─┴─┐              │   │           │   │
+  ○           ○   ○              ○ ──┘           ○ ──┘
+              └─┬─┘              │               │
+                ○                ▼               ▼</div>
+  <h3>Cyclomatic complexity V(G)</h3>
+  <div class="def"><strong>Cyclomatic complexity</strong> is a software metric giving a <strong>quantitative measure of a program's logical complexity</strong>. In basis path testing it equals the <strong>number of independent paths</strong> in the basis set, which is the <strong>upper bound on the number of tests</strong> needed to execute every statement at least once.</div>
+  <p>An <strong>independent path</strong> is any path that introduces at least one new set of statements or a new condition (at least one edge not used before).</p>
+  <h3>Three ways to compute it</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Formula</th><th>Where</th></tr>
+    <tr><td><strong>V(G) = number of regions</strong></td><td>Regions of the flow graph</td></tr>
+    <tr><td><strong>V(G) = E − N + 2</strong></td><td>E = edges, N = nodes</td></tr>
+    <tr><td><strong>V(G) = P + 1</strong></td><td>P = predicate nodes</td></tr>
+  </table></div>
+  <h3>Worked example (slide Figure 3)</h3>
+<div class="tree">            1
+            │
+          2,3 ◀───────────┐      predicate nodes: 1, 2-3, 6
+         ┌──┴──┐          │
+         6     4,5        │
+       ┌─┴─┐    │         │
+       7   8    │         │
+       └─┬─┘    │         │
+         9      │         │
+         └──▶ 10 ─────────┘ (back to 1)
+  1 ──▶ 11  (exit)</div>
+  <ul>
+    <li>Edges <strong>E = 11</strong>, nodes <strong>N = 9</strong>, predicate nodes <strong>P = 3</strong>, regions = <strong>4</strong>.</li>
+    <li>V(G) = 11 − 9 + 2 = <strong>4</strong> · V(G) = 3 + 1 = <strong>4</strong> · regions = <strong>4</strong>.</li>
+  </ul>
+  <h3>Basis set (4 independent paths)</h3>
+<div class="tree">Path 1: 1-11
+Path 2: 1-2-3-4-5-10-1-11
+Path 3: 1-2-3-6-8-9-10-1-11
+Path 4: 1-2-3-6-7-9-10-1-11</div>
+  <p>Tests that force each of these paths execute <strong>every statement at least once</strong> and every condition on its <strong>true and false sides</strong>.</p>
+  <h3>Deriving test cases<span class="tag add">not in slides</span></h3>
+  <ol>
+    <li>Draw the flow graph from the design or code.</li>
+    <li>Compute V(G).</li>
+    <li>Find a basis set of V(G) independent paths.</li>
+    <li>Prepare test data that forces each path, with expected results.</li>
+  </ol>
+  <div class="tip"><strong>Remember:</strong> V(G) = E − N + 2 = P + 1 = regions. All three must give the same answer, which is a good self-check in exams.</div>
+</section>
+
+<!-- 21 -->
+<section class="topic" id="control">
+  <h2><span class="num">21</span>Control Structure Testing</h2>
+  <div class="def">Basis path testing is simple and effective but not enough on its own. <strong>Control structure testing</strong> broadens coverage with three techniques: <strong>condition testing, data flow testing and loop testing</strong>.</div>
+
+  <h3>1. Condition testing</h3>
+  <p>Exercises the <strong>logical conditions</strong> in a module.</p>
+  <ul>
+    <li><strong>Relational expression:</strong> <code>E1 (relational operator) E2</code>, where E1 and E2 are arithmetic expressions and the operator is &lt;, ≤, =, ≠, &gt; or ≥.</li>
+    <li><strong>Compound condition:</strong> two or more simple conditions joined by Boolean operators (OR, AND, NOT) and parentheses.</li>
+  </ul>
+  <p><strong>Types of condition errors:</strong> Boolean operator error · Boolean variable error · Boolean parenthesis error · relational operator error · arithmetic expression error.</p>
+  <ul>
+    <li><strong>Branch testing</strong> (the simplest strategy): for compound condition C, test the true and false branches of C and of every simple condition in C.</li>
+    <li><strong>Domain testing:</strong> for <code>E1 rel-op E2</code>, three tests make E1 <strong>greater than, equal to and less than</strong> E2. If only the operator is wrong, these three tests are guaranteed to catch it.</li>
+  </ul>
+
+  <h3>2. Data flow testing</h3>
+  <p>Selects test paths based on where variables are <strong>defined and used</strong>. Each statement has a unique number S.</p>
+  <ul>
+    <li><code>DEF(S) = { X | statement S contains a definition of X }</code></li>
+    <li><code>USE(S) = { X | statement S contains a use of X }</code></li>
+    <li>The definition of X at S is <strong>live</strong> at S′ if there's a path from S to S′ with no other definition of X.</li>
+    <li>A <strong>definition-use (DU) chain</strong> is <code>[X, S, S′]</code>: X is in DEF(S) and USE(S′), and the definition at S is live at S′.</li>
+    <li>Simple strategy: <strong>cover every DU chain at least once</strong>. Useful for programs with nested if-else and loops.</li>
+  </ul>
+  <p>Slide example: X is defined at the end of blocks B1–B5 and used at the start of B2–B6. That's 25 DU chains, but they can be covered with just five paths (from each Bi to B6).</p>
+
+  <h3>3. Loop testing</h3>
+  <p>Focuses only on the <strong>validity of loop constructs</strong>. There are four classes of loop:</p>
+<div class="tree">Simple        Nested           Concatenated       Unstructured
+ ┌──┐         ┌──┐              ┌──┐               jumps in and out
+ │  │         │┌┐│              │  │               of loops (goto)
+ └──┘         │└┘│              └──┘
+              └──┘              ┌──┐
+                                │  │
+                                └──┘</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Loop type</th><th>How to test it</th></tr>
+    <tr><td><strong>Simple loops</strong> (n = max passes)</td><td>1. Skip the loop entirely · 2. One pass · 3. Two passes · 4. m passes (m &lt; n) · 5. n−1, n and n+1 passes</td></tr>
+    <tr><td><strong>Nested loops</strong></td><td>Simple-loop tests would grow geometrically, so: start at the <strong>innermost</strong> loop with all others at minimum; run simple-loop tests on it; work <strong>outward</strong>, keeping outer loops at minimum and inner ones at "typical" values; continue until all are tested.</td></tr>
+    <tr><td><strong>Concatenated loops</strong></td><td>If the loops are independent, test each as a simple loop. If loop 1's counter is loop 2's start value, they're dependent, so use the nested-loop approach.</td></tr>
+    <tr><td><strong>Unstructured loops</strong></td><td>Don't test them; <strong>redesign</strong> them as structured constructs.</td></tr>
+  </table></div>
+</section>
+
+<!-- 22 -->
+<section class="topic" id="blackbox">
+  <h2><span class="num">22</span>Black-box Testing</h2>
+  <div class="def"><strong>Black-box testing</strong> (behavioural testing) focuses on the <strong>functional requirements</strong>: the tester only sees inputs and outputs, not the code. It <strong>complements</strong> white-box testing rather than replacing it, finding a different class of errors.</div>
+  <h3>Errors it finds</h3>
+  <ul>
+    <li>Incorrect or missing functions</li>
+    <li>Interface errors</li>
+    <li>Errors in data structures or external database access</li>
+    <li>Behaviour or performance errors</li>
+    <li>Initialisation and termination errors</li>
+  </ul>
+  <h3>Questions black-box tests answer</h3>
+  <ul>
+    <li>How is functional validity tested?</li>
+    <li>How are system behaviour and performance tested?</li>
+    <li>What classes of input make good test cases?</li>
+    <li>How are the boundaries of a data class isolated?</li>
+    <li>What data rates and volumes can the system tolerate?</li>
+    <li>Is the system particularly sensitive to certain input values?</li>
+  </ul>
+  <h3>Common techniques<span class="tag add">not in slides</span></h3>
+  <ul>
+    <li><strong>Equivalence partitioning:</strong> split inputs into classes that behave the same, and test one value from each. For an age field accepting 18–60, the classes are &lt;18, 18–60 and &gt;60.</li>
+    <li><strong>Boundary value analysis:</strong> test at the edges: 17, 18, 60, 61.</li>
+  </ul>
+  <h3>White-box vs black-box</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>White-box</th><th>Black-box</th></tr>
+    <tr><td>Tests internal structure (code visible)</td><td>Tests functionality (code hidden)</td></tr>
+    <tr><td>Glass-box, structural</td><td>Behavioural, functional</td></tr>
+    <tr><td>Done early (unit level)</td><td>Done in later stages (integration, validation, system)</td></tr>
+    <tr><td>Needs programming knowledge</td><td>Needs only the requirements</td></tr>
+    <tr><td>Basis path, condition, data flow, loop testing</td><td>Equivalence partitioning, boundary value analysis</td></tr>
+  </table></div>
+</section>
+
+<!-- 23 -->
+<section class="topic" id="sqa">
+  <h2><span class="num">23</span>Software Quality Assurance (SQA)</h2>
+  <div class="def"><strong>Software quality</strong> is <strong>"conformance to explicitly stated functional and performance requirements, explicitly documented development standards, and implicit characteristics that are expected of all professionally developed software."</strong></div>
+  <h3>Three key points</h3>
+  <ol>
+    <li><strong>Requirements are the foundation</strong> of quality. Not meeting requirements means lack of quality.</li>
+    <li><strong>Standards</strong> guide how software is engineered. If they aren't followed, poor quality almost always results.</li>
+    <li><strong>Implicit requirements</strong> (e.g. good maintainability) often go unmentioned but still matter. Software that meets explicit requirements but fails implicit ones is of suspect quality.</li>
+  </ol>
+  <h3>SQA activities (by an independent SQA group)</h3>
+  <ol>
+    <li><strong>Prepare an SQA plan</strong> for the project, identifying evaluations to perform, audits and reviews, applicable standards, error-reporting and tracking procedures, and documents the SQA group will produce.</li>
+    <li><strong>Participate in developing the project's process description</strong>, reviewing it against organisational policy, internal standards and external standards (e.g. ISO 9001).</li>
+    <li><strong>Review software engineering activities</strong> for compliance with the defined process, tracking deviations and checking that they're corrected.</li>
+    <li><strong>Audit designated work products</strong> for compliance, tracking deviations and reporting periodically to the project manager.</li>
+    <li><strong>Ensure deviations are documented</strong> and handled according to a documented procedure.</li>
+    <li><strong>Record noncompliance and report to senior management</strong>; noncompliance items are tracked until resolved.</li>
+  </ol>
+</section>
+
+<!-- 24 -->
+<section class="topic" id="reviews">
+  <h2><span class="num">24</span>Software Reviews</h2>
+  <div class="def"><strong>Software reviews</strong> are a <strong>"filter"</strong> for the software process: applied at various points to find errors that can then be removed. They "purify" the work products of analysis, design and coding.</div>
+  <h3>A review uses a group of people to</h3>
+  <ul>
+    <li>Point out needed improvements in one person's or team's product.</li>
+    <li>Confirm parts of a product where no improvement is needed.</li>
+    <li>Achieve more uniform, predictable technical quality, making the work more manageable.</li>
+  </ul>
+  <h3>Types</h3>
+  <p>An informal chat at the coffee machine about a technical problem is a review. So is a formal design presentation to customers and managers. The <strong>formal technical review (FTR)</strong>, which includes walkthroughs and inspections, is the <strong>most effective quality filter</strong>.</p>
+  <h3>Cost impact of software defects</h3>
+  <ul>
+    <li><strong>Error:</strong> a quality problem found by engineers <strong>before</strong> release.</li>
+    <li><strong>Defect (fault):</strong> a quality problem found <strong>after</strong> release to end users.</li>
+    <li>Design activities introduce <strong>50–65% of all errors</strong>. FTRs find a large share of them early, which greatly reduces the cost of later development and maintenance.</li>
+  </ul>
+</section>
+
+<!-- 25 -->
+<section class="topic" id="amplification">
+  <h2><span class="num">25</span>Defect Amplification Model</h2>
+  <div class="def">The <strong>defect amplification model</strong> shows how errors are <strong>generated, passed on, amplified and detected</strong> through the development steps (preliminary design, detailed design, coding, testing).</div>
+<div class="tree">                 ┌──────── Development step ─────────┐
+Errors from      │ Errors passed through             │  Percent    Errors passed
+previous step ──▶│ Amplified errors (1 : x)          │  efficiency ──▶ to next step
+                 │ Newly generated errors            │  for error
+                 └───────────────────────────────────┘  detection</div>
+  <ul>
+    <li>Each box is one development step. During it, <strong>new errors</strong> may be generated.</li>
+    <li>Reviews may miss some errors, which <strong>pass through</strong> to the next step.</li>
+    <li>Some errors from earlier steps are <strong>amplified</strong> (multiplied by x) by the current work.</li>
+    <li>The <strong>detection efficiency</strong> is the percentage of errors the step's review catches.</li>
+  </ul>
+  <h3>Example from the slides</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th></th><th>No reviews (Fig. b)</th><th>With design and code reviews (Fig. c)</th></tr>
+    <tr><td>10 preliminary design errors grow to</td><td><strong>94</strong> errors before testing</td><td><strong>24</strong> errors before testing</td></tr>
+    <tr><td>Latent errors left after testing</td><td><strong>12</strong></td><td><strong>3</strong></td></tr>
+    <tr><td>Total development and maintenance cost</td><td>Higher</td><td>Lower</td></tr>
+  </table></div>
+  <p>Each test step is assumed to find and fix 50% of incoming errors. Reviews stop errors from snowballing, so they <strong>save money overall</strong>.</p>
+</section>
+
+<!-- 26 -->
+<section class="topic" id="ftr">
+  <h2><span class="num">26</span>Formal Technical Reviews (FTR)</h2>
+  <div class="def">A <strong>formal technical review</strong> is a <strong>software quality control activity performed by software engineers</strong>, held as a planned, controlled meeting.</div>
+  <h3>Objectives</h3>
+  <ol>
+    <li>Uncover errors in function, logic or implementation in any representation of the software.</li>
+    <li>Verify that the software meets its requirements.</li>
+    <li>Ensure it follows predefined standards.</li>
+    <li>Achieve software developed in a uniform manner.</li>
+    <li>Make projects more manageable.</li>
+  </ol>
+  <p>FTRs also act as <strong>training</strong> and promote <strong>backup and continuity</strong>, since several people become familiar with each part of the software.</p>
+
+  <h3>The review meeting</h3>
+  <h4 style="margin:6px 0 2px;font-size:14px;">Constraints</h4>
+  <ul>
+    <li><strong>3 to 5 people</strong> involved.</li>
+    <li>Advance preparation of <strong>no more than 2 hours</strong> per person.</li>
+    <li>Meeting lasts <strong>less than 2 hours</strong>.</li>
+    <li>Focus on a <strong>specific, small part</strong> of the software (a section of the requirements, one component design, one source listing).</li>
+  </ul>
+  <h4 style="margin:10px 0 2px;font-size:14px;">Roles and flow</h4>
+<div class="tree">Producer ──"work product ready"──▶ Project leader ──▶ Review leader
+                                                          │ checks readiness,
+                                                          │ sends copies
+                                                          ▼
+                                          Reviewers (prepare 1–2 hrs each)
+                                                          │
+                                                          ▼
+                     Meeting: producer walks through, reviewers raise issues,
+                              RECORDER notes each problem</div>
+  <h4 style="margin:10px 0 2px;font-size:14px;">Decision at the end</h4>
+  <ol>
+    <li><strong>Accept</strong> the product without further modification.</li>
+    <li><strong>Reject</strong> it because of severe errors; once corrected, another review is needed.</li>
+    <li><strong>Accept provisionally</strong>: minor errors must be fixed, but no further review is needed.</li>
+  </ol>
+
+  <h3>Review reporting and record keeping</h3>
+  <p>The recorder notes all issues. At the end a <strong>review issues list</strong> and a <strong>review summary report</strong> are produced.</p>
+  <ul>
+    <li>The <strong>summary report</strong> (a single page) answers: <strong>What was reviewed? Who reviewed it? What were the findings and conclusions?</strong> It becomes part of the project's historical record.</li>
+    <li>The <strong>issues list</strong> identifies problem areas and serves as an <strong>action-item checklist</strong> for the producer's corrections. It's attached to the summary report.</li>
+  </ul>
+
+  <h3>Review guidelines</h3>
+  <ol>
+    <li><strong>Review the product, not the producer.</strong><span class="tag add">not in slides</span></li>
+    <li><strong>Set an agenda and maintain it.</strong></li>
+    <li><strong>Limit debate and rebuttal</strong>; record the issue and discuss it off-line.</li>
+    <li><strong>Enunciate problem areas, but don't try to solve every problem</strong>; a review isn't a problem-solving session.</li>
+    <li><strong>Take written notes</strong> (e.g. on a wallboard, so everyone can see the wording).</li>
+    <li><strong>Limit the number of participants and insist on advance preparation.</strong></li>
+    <li><strong>Develop a checklist</strong> for each kind of work product (analysis, design, code, test documents).</li>
+    <li><strong>Allocate resources and a schedule</strong> for FTRs as real project tasks.</li>
+    <li><strong>Train all reviewers</strong>, in both process and the human side of reviews.</li>
+    <li><strong>Review your early reviews</strong> and use them to improve later ones.</li>
+  </ol>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

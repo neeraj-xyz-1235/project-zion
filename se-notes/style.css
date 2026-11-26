@@ -179,6 +179,8 @@ table.plain td:first-child { font-family: inherit; font-size: inherit; white-spa
 .tok-str { color: var(--str); }
 .tok-com { color: var(--com); font-style: italic; }
 .tok-type { color: var(--type); }
+.tok-var { color: #e0af68; }
+.out-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 -4px; }
 
 .tree {
   font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; line-height: 1.5;

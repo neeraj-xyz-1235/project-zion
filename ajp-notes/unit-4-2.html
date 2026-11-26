@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaServer Pages</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">AJP Notes</a></div>
+  <div class="sub">Unit 4 · Servlets &amp; JSP</div>
+  <div class="pages">
+    <a href="unit-1-1.html">1.1</a>
+    <a href="unit-1-2.html">1.2</a>
+    <a href="unit-2-1.html">2.1</a>
+    <a href="unit-2-2.html">2.2</a>
+    <a href="unit-2-3.html">2.3</a>
+    <a href="unit-3-1.html">3.1</a>
+    <a href="unit-3-2.html">3.2</a>
+    <a href="unit-4-1.html">4.1</a>
+    <a class="on" href="unit-4-2.html">4.2</a>
+    <a href="unit-5-1.html">5.1</a>
+    <a href="unit-5-2.html">5.2</a>
+    <a href="unit-5-3.html">5.3</a>
+    <a href="unit-6-1.html">6.1</a>
+    <a href="unit-6-2.html">6.2</a>
+  </div>
+  <ol>
+    <li><a href="#jsp">1. JSP</a></li>
+    <li><a href="#vs-servlet">2. JSP vs Servlet</a></li>
+    <li><a href="#mvc">3. MVC in JSP</a></li>
+    <li><a href="#lifecycle">4. JSP Life Cycle</a></li>
+    <li><a href="#first">5. Creating a Simple JSP Page</a></li>
+    <li><a href="#api">6. The JSP API</a></li>
+    <li><a href="#scripting">7. Scripting Elements</a></li>
+    <li><a href="#directives">8. JSP Directives</a></li>
+    <li><a href="#implicit">9. Implicit Objects</a></li>
+    <li><a href="#exception">10. Exception Handling</a></li>
+    <li><a href="#actions">11. Action Tags</a></li>
+    <li><a href="#forward">12. jsp:forward</a></li>
+    <li><a href="#include">13. jsp:include</a></li>
+    <li><a href="#bean">14. JavaBean</a></li>
+    <li><a href="#usebean">15. jsp:useBean</a></li>
+    <li><a href="#setget">16. setProperty &amp; getProperty</a></li>
+    <li><a href="#dispatcher">17. RequestDispatcher in JSP</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 4.2: JavaServer Pages (JSP)</h1>
+  <p>HTML pages with Java inside: the JSP life cycle, scripting elements, directives, the 9 implicit objects, exception handling, action tags and JavaBeans.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="jsp">
+  <h2><span class="num">1</span>JSP (JavaServer Pages)</h2>
+  <div class="def"><strong>JSP</strong> is a technology for creating web applications, like servlets. A JSP page is made of <strong>HTML tags plus JSP tags</strong>. It's an <strong>extension of Servlet</strong>, with extra features such as Expression Language, JSTL and custom tags.</div>
+  <h3>Characteristics</h3>
+  <ul>
+    <li>Easier to maintain than servlets, because <strong>design and development can be separated</strong>.</li>
+    <li>Every JSP is translated into a servlet behind the scenes.</li>
+    <li><strong>Expression Language (EL)</strong>, added in JSP 2.0, simplifies reading data from beans and from request, session and application objects, e.g. <code>${param.uname}</code>.</li>
+    <li><strong>Custom tags</strong> are user-defined tags. They remove scriptlets and keep business logic out of the page, and can be reused many times.</li>
+    <li><strong>JSTL (JSP Standard Tag Library)</strong> is a set of ready-made tags for common tasks (loops, conditions, formatting), so less Java code goes in the page.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="vs-servlet">
+  <h2><span class="num">2</span>Advantages of JSP over Servlet</h2>
+  <ol>
+    <li><strong>Extension to Servlet:</strong> everything a servlet can do, plus implicit objects, predefined tags, EL and custom tags.</li>
+    <li><strong>Easy to maintain:</strong> business logic and presentation logic can be separated. In a servlet they're mixed.</li>
+    <li><strong>Fast development:</strong> no need to recompile and redeploy when a JSP changes. A servlet must be recompiled just to change the look of a page.</li>
+    <li><strong>Less code:</strong> action tags, JSTL, custom tags, EL and implicit objects all reduce code.</li>
+  </ol>
+  <h3>Servlet vs JSP</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Servlet</th><th>JSP</th></tr>
+    <tr><td>Java code (HTML inside Java)</td><td>HTML-based code (Java inside HTML)</td></tr>
+    <tr><td>Harder to write</td><td>Easier to write</td></tr>
+    <tr><td>Plays the <strong>Controller</strong> role in MVC</td><td>Plays the <strong>View</strong> role in MVC</td></tr>
+    <tr><td>Faster</td><td>Slower on the first request, because it must be translated and compiled first</td></tr>
+    <tr><td>Can accept any protocol</td><td>Accepts only HTTP</td></tr>
+    <tr><td>service() can be overridden</td><td>_jspService() can't be overridden</td></tr>
+    <tr><td>Session management must be enabled explicitly</td><td>Session management is on automatically</td></tr>
+    <tr><td>Business and presentation logic in one file</td><td>Business logic separated using JavaBeans</td></tr>
+    <tr><td>Changes need reload, recompile and restart</td><td>Changes just need a browser refresh</td></tr>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="mvc">
+  <h2><span class="num">3</span>MVC in JSP</h2>
+  <div class="def"><strong>MVC (Model-View-Controller)</strong> is a design pattern that separates <strong>data (Model)</strong>, <strong>presentation (View)</strong> and <strong>request handling (Controller)</strong>. In Java web apps this is called <strong>Model 2</strong> architecture.</div>
+<div class="tree">Browser ──request──▶ CONTROLLER (Servlet)
+                         │  calls
+                         ▼
+                      MODEL (JavaBean / database)
+                         │  data
+                         ▼
+Browser ◀──response── VIEW (JSP)</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Part</th><th>Role</th><th>Built with</th></tr>
+    <tr><td><strong>Controller</strong></td><td>Intercepts all incoming requests. The interface between View and Model.</td><td>Servlet</td></tr>
+    <tr><td><strong>Model</strong></td><td>The application's state (data). Can also hold business logic.</td><td>JavaBean, DAO classes</td></tr>
+    <tr><td><strong>View</strong></td><td>The presentation (user interface).</td><td>JSP</td></tr>
+  </table></div>
+  <h3>Advantages of MVC (Model 2)</h3>
+  <ul>
+    <li><strong>Navigation control is centralised:</strong> the controller (often one "front controller" servlet) decides which page to show next, so page flow is consistent and easy to change.</li>
+    <li><strong>Easy to maintain</strong> large applications.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="lifecycle">
+  <h2><span class="num">4</span>JSP Life Cycle</h2>
+  <div class="def">The <strong>JSP life cycle</strong> begins when the page is created. The page is <strong>translated into a servlet</strong>, and from then on the servlet life cycle applies, until the page is destroyed.</div>
+<div class="tree">test.jsp ──JSP translator──▶ test.java ──compiler──▶ test.class
+                                                              │
+                                          class loaded, object created
+                                                              │
+                                                  jspInit()   (once)
+                                                              │
+                                                  _jspService()  (every request)
+                                                              │
+                                                  jspDestroy()  (once)</div>
+  <h3>Phases</h3>
+  <ol>
+    <li><strong>Translation:</strong> test.jsp is translated to test.java (a servlet). Syntax errors are caught here.</li>
+    <li><strong>Compilation:</strong> test.java is compiled to test.class.</li>
+    <li><strong>Classloading:</strong> the class loader loads the class into the container.</li>
+    <li><strong>Instantiation:</strong> an object of the generated servlet is created.</li>
+    <li><strong>Initialisation:</strong> the container calls <code>jspInit()</code> <strong>once</strong>.</li>
+    <li><strong>Request processing:</strong> the container calls <code>_jspService()</code> for <strong>each request</strong>, passing request and response objects. It can't be overridden.</li>
+    <li><strong>Destroy:</strong> the container calls <code>jspDestroy()</code> once, to clean up (close files, release database connections). It can be overridden.</li>
+  </ol>
+  <div class="tip"><strong>Remember:</strong> the three life cycle methods are <code>jspInit()</code>, <code>_jspService()</code> and <code>jspDestroy()</code>. The underscore in <code>_jspService</code> means "don't override".</div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="first">
+  <h2><span class="num">5</span>Creating a Simple JSP Page</h2>
+  <p>Write HTML, save it with a <strong>.jsp</strong> extension, put it in a project folder, and copy the folder to Tomcat's <code>webapps</code> directory.</p>
+<div class="code"><script type="text/plain">
+<!-- index.jsp -->
+<html>
+<body>
+  <% out.print(2 * 5); %>
+</body>
+</html>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">10</div>
+  <h3>How to run it</h3>
+  <ol>
+    <li>Start the server.</li>
+    <li>Put the JSP in a folder and deploy it on the server.</li>
+    <li>Open <code>http://localhost:portno/contextRoot/jspfile</code>, e.g. <code>http://localhost:8888/myapplication/index.jsp</code>.</li>
+  </ol>
+  <h3>Directory structure</h3>
+  <p>The same as for servlets, except the JSP pages sit <strong>outside WEB-INF</strong> (or in any folder other than WEB-INF, which browsers can't reach directly).</p>
+<div class="tree">myapplication/
+├── index.jsp            ← JSP pages here
+├── welcome.jsp
+└── WEB-INF/
+    ├── web.xml
+    ├── classes/
+    └── lib/</div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="api">
+  <h2><span class="num">6</span>The JSP API</h2>
+  <div class="def">The <strong>JSP API</strong> has two packages: <code>javax.servlet.jsp</code> and <code>javax.servlet.jsp.tagext</code> (used for custom tags).</div>
+  <h3>javax.servlet.jsp package</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Interfaces</th><th>Classes</th></tr>
+    <tr><td>JspPage, HttpJspPage</td><td>JspWriter, PageContext, JspFactory, JspEngineInfo, JspException, JspError</td></tr>
+  </table></div>
+<div class="tree">Servlet (interface)
+   ▲
+JspPage        ← jspInit(), jspDestroy()
+   ▲
+HttpJspPage    ← _jspService()</div>
+  <h3>JspPage interface</h3>
+  <p>All generated servlet classes must implement JspPage. It extends the <strong>Servlet</strong> interface and adds two life cycle methods.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Description</th></tr>
+    <tr><td>public void jspInit()</td><td>Called once, when the JSP is first requested, to initialise. Same as the servlet's init().</td></tr>
+    <tr><td>public void jspDestroy()</td><td>Called once, before the JSP is destroyed, to clean up.</td></tr>
+  </table></div>
+  <h3>HttpJspPage interface</h3>
+  <p>Extends JspPage and adds one life cycle method.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Description</th></tr>
+    <tr><td>public void _jspService()</td><td>Called for each request to process it. The underscore means you can't override it.</td></tr>
+  </table></div>
+  <h3>Demo: overriding jspInit() and jspDestroy()</h3>
+<div class="code"><script type="text/plain">
+<%!
+  public void jspInit() {
+      System.out.println("JSP initialized");
+  }
+  public void jspDestroy() {
+      System.out.println("JSP destroyed");
+  }
+%>
+<html><body>Life cycle demo</body></html>
+</script></div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="scripting">
+  <h2><span class="num">7</span>JSP Scripting Elements</h2>
+  <div class="def"><strong>Scripting elements</strong> let you put <strong>Java code inside a JSP</strong>. There are three: the <strong>scriptlet</strong> tag, the <strong>expression</strong> tag and the <strong>declaration</strong> tag.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Tag</th><th>Syntax</th><th>Used for</th></tr>
+    <tr><td>Scriptlet</td><td>&lt;% java code %&gt;</td><td>Running Java statements</td></tr>
+    <tr><td>Expression</td><td>&lt;%= expression %&gt;</td><td>Printing a value (no out.print needed)</td></tr>
+    <tr><td>Declaration</td><td>&lt;%! field or method %&gt;</td><td>Declaring fields and methods</td></tr>
+  </table></div>
+
+  <h3>1. Scriptlet tag</h3>
+  <p>Runs Java source code inside the JSP.</p>
+<div class="code"><script type="text/plain">
+<!-- index.html -->
+<form action="welcome.jsp">
+  <input type="text" name="uname">
+  <input type="submit" value="go">
+</form>
+
+<!-- welcome.jsp -->
+<html>
+<body>
+<%
+  String name = request.getParameter("uname");
+  out.print("welcome " + name);
+%>
+</body>
+</html>
+</script></div>
+
+  <h3>2. Expression tag</h3>
+  <p>Whatever is inside is <strong>written to the output</strong>, so you don't need <code>out.print()</code>. Used to print variables or method results. Don't end it with a semicolon.</p>
+<div class="code"><script type="text/plain">
+<html>
+<body>
+  <%= "welcome to jsp" %><br>
+  Current Time: <%= java.util.Calendar.getInstance().getTime() %><br>
+  <%= "Welcome " + request.getParameter("uname") %>
+</body>
+</html>
+</script></div>
+
+  <h3>3. Declaration tag</h3>
+  <p>Declares <strong>fields and methods</strong>. The code goes <strong>outside</strong> the _jspService() method of the generated servlet, so it isn't recreated on every request.</p>
+<div class="code"><script type="text/plain">
+<html>
+<body>
+<%! int data = 50; %>
+<%= "Value of the variable is: " + data %>
+
+<%!
+  int cube(int n) {
+      return n * n * n;
+  }
+%>
+<%= "Cube of 3 is: " + cube(3) %>
+</body>
+</html>
+</script></div>
+  <div class="note">The slide's cube method has <code>return n*n*n*;</code>, with an extra <code>*</code> at the end. That's a syntax error. It should be <code>return n*n*n;</code>.</div>
+  <h3>Scriptlet vs declaration</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Scriptlet tag</th><th>Declaration tag</th></tr>
+    <tr><td>Can declare variables, <strong>not methods</strong></td><td>Can declare variables <strong>and methods</strong></td></tr>
+    <tr><td>Code goes <strong>inside</strong> _jspService()</td><td>Code goes <strong>outside</strong> _jspService()</td></tr>
+    <tr><td>Variables are local, recreated every request</td><td>Fields are created once, shared by all requests</td></tr>
+  </table></div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="directives">
+  <h2><span class="num">8</span>JSP Directives</h2>
+  <div class="def"><strong>Directives</strong> are messages that tell the web container <strong>how to translate a JSP into its servlet</strong>. There are three: <strong>page</strong>, <strong>include</strong> and <strong>taglib</strong>.</div>
+  <div class="decl">&lt;%@ directive attribute="value" %&gt;</div>
+
+  <h3>1. page directive</h3>
+  <p>Defines attributes that apply to the <strong>whole page</strong>.</p>
+  <div class="decl">&lt;%@ page attribute="value" %&gt;</div>
+  <div class="table-wrap"><table>
+    <tr><th>Attribute</th><th>Purpose</th></tr>
+    <tr><td>import</td><td>Imports classes or packages, e.g. <code>import="java.util.Date"</code></td></tr>
+    <tr><td>contentType</td><td>MIME type of the response, e.g. <code>text/html</code></td></tr>
+    <tr><td>extends</td><td>Parent class of the generated servlet</td></tr>
+    <tr><td>info</td><td>Description returned by getServletInfo()</td></tr>
+    <tr><td>buffer</td><td>Size of the output buffer (default 8 KB)</td></tr>
+    <tr><td>language</td><td>Scripting language (default <code>java</code>)</td></tr>
+    <tr><td>isELIgnored</td><td>Whether Expression Language is ignored</td></tr>
+    <tr><td>isThreadSafe</td><td>Whether the page can handle many requests at once</td></tr>
+    <tr><td>autoFlush</td><td>Whether the buffer is flushed automatically when full</td></tr>
+    <tr><td>session</td><td>Whether the page takes part in a session (default true)</td></tr>
+    <tr><td>pageEncoding</td><td>Character encoding of the page</td></tr>
+    <tr><td>errorPage</td><td>Page to show if an exception occurs here</td></tr>
+    <tr><td>isErrorPage</td><td>Marks this page as an error page (makes <code>exception</code> available)</td></tr>
+  </table></div>
+<div class="code"><script type="text/plain">
+<%@ page import="java.util.Date" contentType="text/html" %>
+<html>
+<body>
+  Today is: <%= new Date() %>
+</body>
+</html>
+</script></div>
+
+  <h3>2. include directive</h3>
+  <p>Includes the content of another resource (JSP, HTML or text) <strong>at translation time</strong>. The page is translated only once, so it's best for <strong>static</strong> resources. Advantage: <strong>code reusability</strong>.</p>
+  <div class="decl">&lt;%@ include file="resourceName" %&gt;</div>
+<div class="code"><script type="text/plain">
+<html>
+<body>
+  <%@ include file="header.html" %>
+  Today is: <%= java.util.Calendar.getInstance().getTime() %>
+</body>
+</html>
+</script></div>
+
+  <h3>3. taglib directive</h3>
+  <p>Declares a <strong>tag library</strong> to use in the page. The tags are defined in a <strong>TLD (Tag Library Descriptor)</strong> file.</p>
+  <div class="decl">&lt;%@ taglib uri="uriofthetaglibrary" prefix="prefixoftaglibrary" %&gt;</div>
+<div class="code"><script type="text/plain">
+<html>
+<body>
+  <%@ taglib uri="http://www.javatpoint.com/tags" prefix="mytag" %>
+  <mytag:currentDate/>
+</body>
+</html>
+</script></div>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="implicit">
+  <h2><span class="num">9</span>JSP Implicit Objects</h2>
+  <div class="def"><strong>Implicit objects</strong> are <strong>9 objects created by the web container</strong> and available in every JSP page <strong>without declaring them</strong>.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Object</th><th>Type</th><th>Used for</th></tr>
+    <tr><td>out</td><td>JspWriter</td><td>Writing output to the page</td></tr>
+    <tr><td>request</td><td>HttpServletRequest</td><td>Reading parameters, headers, request attributes</td></tr>
+    <tr><td>response</td><td>HttpServletResponse</td><td>Redirecting, sending errors</td></tr>
+    <tr><td>config</td><td>ServletConfig</td><td>Init parameters for <strong>this page</strong></td></tr>
+    <tr><td>application</td><td>ServletContext</td><td>Init parameters and attributes for <strong>the whole app</strong></td></tr>
+    <tr><td>session</td><td>HttpSession</td><td>Storing user data across pages</td></tr>
+    <tr><td>pageContext</td><td>PageContext</td><td>Attributes in any scope</td></tr>
+    <tr><td>page</td><td>Object</td><td>Reference to the generated servlet (<code>this</code>)</td></tr>
+    <tr><td>exception</td><td>Throwable</td><td>The exception, in error pages only</td></tr>
+  </table></div>
+  <div class="tip"><strong>Mnemonic:</strong> "<strong>O</strong>ur <strong>R</strong>ed <strong>R</strong>abbit <strong>C</strong>an <strong>A</strong>lways <strong>S</strong>ee <strong>P</strong>urple <strong>P</strong>lum <strong>E</strong>ggs": out, request, response, config, application, session, pageContext, page, exception.</div>
+
+  <h3>1. out</h3>
+  <p>An object of <strong>JspWriter</strong> for writing to the response buffer. In a servlet you'd need <code>PrintWriter out = response.getWriter();</code>; in JSP it's already there.</p>
+<div class="code"><script type="text/plain">
+<% out.print("Today is: " + java.util.Calendar.getInstance().getTime()); %>
+</script></div>
+
+  <h3>2. request</h3>
+  <p>An <strong>HttpServletRequest</strong> created for each request. It gives parameters, headers, remote address, server name and port, content type, character encoding, and can set, get and remove request-scope attributes.</p>
+<div class="code"><script type="text/plain">
+<%
+  String name = request.getParameter("uname");
+  out.print("welcome " + name);
+%>
+</script></div>
+
+  <h3>3. response</h3>
+  <p>An <strong>HttpServletResponse</strong> created for each request. Used to redirect to another resource, send errors and so on.</p>
+<div class="code"><script type="text/plain">
+<% response.sendRedirect("http://www.google.com"); %>
+</script></div>
+
+  <h3>4. config</h3>
+  <p>A <strong>ServletConfig</strong> created for each JSP page. Used to read <strong>init parameters for this page</strong> from web.xml.</p>
+<div class="code"><script type="text/plain">
+<!-- welcome.jsp -->
+<%
+  out.print("Welcome " + request.getParameter("uname"));
+  String driver = config.getInitParameter("dname");
+  out.print("driver name is=" + driver);
+%>
+
+<!-- web.xml -->
+<web-app>
+  <servlet>
+    <servlet-name>sonoojaiswal</servlet-name>
+    <jsp-file>/welcome.jsp</jsp-file>
+    <init-param>
+      <param-name>dname</param-name>
+      <param-value>sun.jdbc.odbc.JdbcOdbcDriver</param-value>
+    </init-param>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>sonoojaiswal</servlet-name>
+    <url-pattern>/welcome</url-pattern>
+  </servlet-mapping>
+</web-app>
+</script></div>
+
+  <h3>5. application</h3>
+  <p>A <strong>ServletContext</strong> created <strong>once</strong>, when the application is deployed. Used for <strong>app-wide</strong> init parameters (from <code>&lt;context-param&gt;</code>) and application-scope attributes, shared by all pages.</p>
+<div class="code"><script type="text/plain">
+<!-- welcome.jsp -->
+<%
+  String driver = application.getInitParameter("dname");
+  out.print("driver name is=" + driver);
+%>
+
+<!-- web.xml -->
+<web-app>
+  <context-param>
+    <param-name>dname</param-name>
+    <param-value>sun.jdbc.odbc.JdbcOdbcDriver</param-value>
+  </context-param>
+</web-app>
+</script></div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>config</th><th>application</th></tr>
+    <tr><td>ServletConfig</td><td>ServletContext</td></tr>
+    <tr><td>One per JSP page</td><td>One for the whole application</td></tr>
+    <tr><td>Reads <code>&lt;init-param&gt;</code> inside <code>&lt;servlet&gt;</code></td><td>Reads <code>&lt;context-param&gt;</code></td></tr>
+  </table></div>
+
+  <h3>6. session</h3>
+  <p>An <strong>HttpSession</strong>, used to set, get and remove attributes and get session information. HTTP is stateless, so sessions are needed to keep data across requests.</p>
+  <p>Session tracking techniques: the <strong>session object</strong> (a unique session ID kept on the client) · <strong>cookies</strong> (data stored in the browser) · <strong>URL rewriting</strong> (session ID added to the URL) · <strong>hidden form fields</strong>.</p>
+<div class="code"><script type="text/plain">
+<!-- welcome.jsp -->
+<%
+  String name = request.getParameter("uname");
+  out.print("Welcome " + name);
+  session.setAttribute("user", name);
+%>
+<a href="second.jsp">second jsp page</a>
+
+<!-- second.jsp -->
+<%
+  String name = (String) session.getAttribute("user");
+  out.print("Hello " + name);
+%>
+</script></div>
+  <div class="note">On the slide, the <code>&lt;a href&gt;</code> link is written <strong>inside</strong> the <code>&lt;% %&gt;</code> scriptlet, which is a compile error because HTML isn't Java. It must go after <code>%&gt;</code>, as above. The pageContext example on the slide has the same mistake.</div>
+
+  <h3>7. pageContext</h3>
+  <p>A <strong>PageContext</strong> object that can set, get and remove attributes in any of four scopes: <strong>page</strong> (the default), <strong>request</strong>, <strong>session</strong> and <strong>application</strong>.</p>
+<div class="code"><script type="text/plain">
+<!-- welcome.jsp -->
+<%
+  String name = request.getParameter("uname");
+  pageContext.setAttribute("user", name, PageContext.SESSION_SCOPE);
+%>
+<a href="second.jsp">second jsp page</a>
+
+<!-- second.jsp -->
+<%
+  String name = (String) pageContext.getAttribute("user", PageContext.SESSION_SCOPE);
+  out.print("Hello " + name);
+%>
+</script></div>
+
+  <h3>8. page</h3>
+  <p>An object of type <strong>Object</strong> that refers to the generated servlet: <code>Object page = this;</code>. To use it, you must cast it, e.g. <code>((HttpServlet) page).log("message");</code>. It's rarely used, because <code>this</code> works directly.</p>
+<div class="code"><script type="text/plain">
+<%
+  out.print("Name of the generated servlet: " + this.getServletName());
+%>
+</script></div>
+
+  <h3>9. exception</h3>
+  <p>A <strong>java.lang.Throwable</strong> used to print the exception. Available <strong>only in error pages</strong> (pages with <code>isErrorPage="true"</code>).</p>
+<div class="code"><script type="text/plain">
+<!-- error.jsp -->
+<%@ page isErrorPage="true" %>
+<html>
+<body>
+  Sorry, the following exception occurred: <%= exception %>
+</body>
+</html>
+</script></div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="exception">
+  <h2><span class="num">10</span>Exception Handling in JSP</h2>
+  <div class="def"><strong>Exception handling</strong> is handling runtime errors so the user sees a friendly error page instead of a crash. JSP has <strong>two ways</strong>: the <strong>errorPage / isErrorPage attributes</strong> of the page directive, and the <strong>&lt;error-page&gt; element</strong> in web.xml.</div>
+
+  <h3>Way 1: errorPage and isErrorPage</h3>
+  <p>The page that may throw names its error page; the error page marks itself with <code>isErrorPage="true"</code>.</p>
+<div class="code"><script type="text/plain">
+<!-- index.jsp -->
+<form action="process.jsp">
+  No1: <input type="text" name="n1"><br>
+  No2: <input type="text" name="n2"><br>
+  <input type="submit" value="divide">
+</form>
+
+<!-- process.jsp -->
+<%@ page errorPage="error.jsp" %>
+<%
+  int a = Integer.parseInt(request.getParameter("n1"));
+  int b = Integer.parseInt(request.getParameter("n2"));
+  int c = a / b;                       // b = 0 throws ArithmeticException
+  out.print("division of numbers is: " + c);
+%>
+
+<!-- error.jsp -->
+<%@ page isErrorPage="true" %>
+<h3>Sorry an exception occurred!</h3>
+Exception is: <%= exception %>
+</script></div>
+  <div class="out-label">Output (when n2 = 0)</div>
+<div class="tree">Sorry an exception occurred!
+Exception is: java.lang.ArithmeticException: / by zero</div>
+
+  <h3>Way 2: &lt;error-page&gt; in web.xml</h3>
+  <p>One entry in web.xml handles errors for every page, so you <strong>don't need errorPage in each JSP</strong>. Specify either an <code>&lt;exception-type&gt;</code> or an <code>&lt;error-code&gt;</code>, plus a <code>&lt;location&gt;</code>.</p>
+<div class="code"><script type="text/plain">
+<!-- handle any exception -->
+<web-app>
+  <error-page>
+    <exception-type>java.lang.Exception</exception-type>
+    <location>/error.jsp</location>
+  </error-page>
+</web-app>
+
+<!-- or handle a specific HTTP error code -->
+<web-app>
+  <error-page>
+    <error-code>500</error-code>
+    <location>/error.jsp</location>
+  </error-page>
+</web-app>
+</script></div>
+  <p>process.jsp then needs no page directive at all.</p>
+  <div class="note">The slide says "you don't need to specify the errorPage attribute" for way 2, but its process.jsp still includes <code>&lt;%@ page errorPage="error.jsp" %&gt;</code>. With web.xml handling errors, that line can be removed.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>errorPage attribute</th><th>web.xml &lt;error-page&gt;</th></tr>
+    <tr><td>Set in every JSP that may fail</td><td>Set once for the whole application</td></tr>
+    <tr><td>Per-page error pages</td><td>Per exception type or HTTP error code</td></tr>
+  </table></div>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="actions">
+  <h2><span class="num">11</span>JSP Action Tags</h2>
+  <div class="def"><strong>Action tags</strong> perform specific tasks: they <strong>control the flow between pages</strong> and let JSP <strong>use JavaBeans</strong>. They're written in XML syntax with the <code>jsp:</code> prefix.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Action tag</th><th>Description</th></tr>
+    <tr><td>jsp:forward</td><td>Forwards the request and response to another resource</td></tr>
+    <tr><td>jsp:include</td><td>Includes another resource</td></tr>
+    <tr><td>jsp:useBean</td><td>Creates or locates a bean object</td></tr>
+    <tr><td>jsp:setProperty</td><td>Sets a property value in a bean</td></tr>
+    <tr><td>jsp:getProperty</td><td>Prints a property value of a bean</td></tr>
+    <tr><td>jsp:plugin</td><td>Embeds another component, such as an applet</td></tr>
+    <tr><td>jsp:param</td><td>Sets a parameter value, mostly inside forward and include</td></tr>
+    <tr><td>jsp:fallback</td><td>Prints a message if the plugin is <strong>not</strong> working. Used inside jsp:plugin.</td></tr>
+  </table></div>
+  <div class="note">The slide says jsp:fallback prints a message "if plugin is working". It's the opposite: the fallback text shows when the plugin <strong>can't</strong> run.</div>
+  <p><code>jsp:useBean</code>, <code>jsp:setProperty</code> and <code>jsp:getProperty</code> are used for bean development.</p>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="forward">
+  <h2><span class="num">12</span>jsp:forward Action Tag</h2>
+  <div class="def"><code>jsp:forward</code> <strong>forwards the request to another resource</strong> (JSP, HTML or servlet). The browser's URL doesn't change.</div>
+  <div class="decl">&lt;jsp:forward page="relativeURL | &lt;%= expression %&gt;" /&gt;
+
+&lt;jsp:forward page="relativeURL | &lt;%= expression %&gt;"&gt;
+    &lt;jsp:param name="parametername" value="parametervalue | &lt;%= expression %&gt;" /&gt;
+&lt;/jsp:forward&gt;</div>
+  <h3>Without a parameter</h3>
+<div class="code"><script type="text/plain">
+<!-- index.jsp -->
+<html>
+<body>
+  <h2>this is index page</h2>
+  <jsp:forward page="printdate.jsp" />
+</body>
+</html>
+
+<!-- printdate.jsp -->
+<% out.print("Today is: " + java.util.Calendar.getInstance().getTime()); %>
+</script></div>
+  <h3>With a parameter</h3>
+<div class="code"><script type="text/plain">
+<!-- index.jsp -->
+<jsp:forward page="printdate.jsp">
+  <jsp:param name="name" value="javatpoint.com" />
+</jsp:forward>
+
+<!-- printdate.jsp -->
+<% out.print("Today is: " + java.util.Calendar.getInstance().getTime()); %>
+<%= request.getParameter("name") %>
+</script></div>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="include">
+  <h2><span class="num">13</span>jsp:include Action Tag</h2>
+  <div class="def"><code>jsp:include</code> <strong>includes the content of another resource</strong> (JSP, HTML or servlet) <strong>at request time</strong>, so it's better for <strong>dynamic</strong> pages that may change. It works for static and dynamic pages.</div>
+  <p><strong>Advantage:</strong> code reusability, e.g. one header and footer included in every page.</p>
+  <div class="decl">&lt;jsp:include page="relativeURL | &lt;%= expression %&gt;" /&gt;
+
+&lt;jsp:include page="relativeURL | &lt;%= expression %&gt;"&gt;
+    &lt;jsp:param name="parametername" value="parametervalue" /&gt;
+&lt;/jsp:include&gt;</div>
+<div class="code"><script type="text/plain">
+<!-- index.jsp -->
+<h2>this is index page</h2>
+<jsp:include page="printdate.jsp" />
+<h2>end section of index page</h2>
+
+<!-- printdate.jsp -->
+<% out.print("Today is: " + java.util.Calendar.getInstance().getTime()); %>
+</script></div>
+  <h3>include directive vs include action</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Include directive <code>&lt;%@ include %&gt;</code></th><th>Include action <code>&lt;jsp:include&gt;</code></th></tr>
+    <tr><td>Includes the resource at <strong>translation time</strong></td><td>Includes the resource at <strong>request time</strong></td></tr>
+    <tr><td>Better for static pages</td><td>Better for dynamic pages</td></tr>
+    <tr><td>Copies the original content into the generated servlet</td><td>Calls the include method each time</td></tr>
+    <tr><td>Changes in the included file need retranslation</td><td>Changes show up immediately</td></tr>
+  </table></div>
+  <h3>forward vs include<span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>jsp:forward</th><th>jsp:include</th></tr>
+    <tr><td>Control goes to the other page and <strong>doesn't come back</strong></td><td>The other page's output is added, then control <strong>returns</strong></td></tr>
+    <tr><td>The current page's output is discarded</td><td>Both pages' output appears</td></tr>
+  </table></div>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="bean">
+  <h2><span class="num">14</span>JavaBean</h2>
+  <div class="def">A <strong>JavaBean</strong> is a <strong>reusable software component</strong>: a Java class that follows certain conventions and <strong>encapsulates many objects into one object</strong> that can be accessed from multiple places.</div>
+  <h3>Conventions (rules)</h3>
+  <ul>
+    <li><strong>Public class.</strong></li>
+    <li><strong>Serializable</strong> (optional but common): implements <code>java.io.Serializable</code>, so the object can be saved or sent as bytes.</li>
+    <li><strong>Public no-argument constructor.</strong></li>
+    <li><strong>Private fields</strong> hold the data (encapsulation).</li>
+    <li><strong>Public getter and setter</strong> for each field.</li>
+  </ul>
+  <h3>Why use JavaBeans?</h3>
+  <p>They're reusable components, they group many values into one object that can be passed around, and they're easy to maintain.</p>
+  <h3>Demo: Employee bean</h3>
+<div class="code"><script type="text/plain">
+package mypack;
+
+public class Employee implements java.io.Serializable {
+    private int id;
+    private String name;
+
+    public Employee() { }                       // no-arg constructor
+
+    public void setId(int id) { this.id = id; }
+    public int getId() { return id; }
+
+    public void setName(String name) { this.name = name; }
+    public String getName() { return name; }
+}
+</script></div>
+<div class="code"><script type="text/plain">
+package mypack;
+
+public class Test {
+    public static void main(String[] args) {
+        Employee e = new Employee();   // create the bean
+        e.setName("Arjun");            // set a value
+        System.out.println(e.getName());   // Arjun
+    }
+}
+</script></div>
+  <h3>JavaBean properties</h3>
+  <p>A <strong>property</strong> is a named feature of the bean (any Java type) that users of the object can access. A property can be read-write, read-only or write-only.</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Setter (mutator)</th><th>Getter (accessor)</th></tr>
+    <tr><td>Must be public</td><td>Must be public</td></tr>
+    <tr><td>Return type <code>void</code></td><td>Return type <strong>not</strong> void</td></tr>
+    <tr><td>Prefix <code>set</code></td><td>Prefix <code>get</code> (or <code>is</code> for booleans, which is recommended)</td></tr>
+    <tr><td>Takes an argument</td><td>Takes no argument</td></tr>
+    <tr><td><code>setFirstName(String n)</code></td><td><code>getFirstName()</code></td></tr>
+  </table></div>
+  <div class="pc">
+    <div class="pros"><h4>Advantages</h4><ul>
+      <li>Portable, compact and easy</li>
+      <li>Properties and methods can be exposed to other applications</li>
+      <li>Easy to reuse components</li>
+    </ul></div>
+    <div class="cons"><h4>Disadvantages</h4><ul>
+      <li>Beans are mutable, so they can't use the benefits of immutable objects</li>
+      <li>Writing a getter and setter for every property is boilerplate</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="usebean">
+  <h2><span class="num">15</span>jsp:useBean Action Tag</h2>
+  <div class="def"><code>jsp:useBean</code> <strong>locates or creates a bean object</strong>. If a bean with that id already exists in the given scope, it's reused; otherwise a new one is created.</div>
+  <div class="decl">&lt;jsp:useBean id="instanceName" scope="page | request | session | application"
+             class="packageName.className" type="packageName.className"
+             beanName="packageName.className | &lt;%= expression %&gt;"&gt;
+&lt;/jsp:useBean&gt;</div>
+  <h3>Attributes</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Attribute</th><th>Meaning</th></tr>
+    <tr><td>id</td><td>Name of the bean in the scope</td></tr>
+    <tr><td>scope</td><td>Where the bean is stored: page (default), request, session or application</td></tr>
+    <tr><td>class</td><td>Creates an object of this class. It must have a no-arg constructor and must not be abstract.</td></tr>
+    <tr><td>type</td><td>Gives the bean a data type if it already exists. Without class or beanName, no bean is created.</td></tr>
+    <tr><td>beanName</td><td>Creates the bean with <code>java.beans.Beans.instantiate()</code></td></tr>
+  </table></div>
+  <h3>Scopes (narrowest to widest)</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Scope</th><th>Bean is available in</th></tr>
+    <tr><td><strong>page</strong> (default)</td><td>This JSP page only</td></tr>
+    <tr><td><strong>request</strong></td><td>Any JSP handling the same request (e.g. after a forward)</td></tr>
+    <tr><td><strong>session</strong></td><td>Any JSP in the same user session</td></tr>
+    <tr><td><strong>application</strong></td><td>Any JSP in the whole application, for all users</td></tr>
+  </table></div>
+  <h3>What useBean does internally</h3>
+  <p><code>&lt;jsp:useBean id="myBean" class="PersonBean" scope="request" /&gt;</code> is equivalent to:</p>
+<div class="code"><script type="text/plain">
+PersonBean myBean = (PersonBean) request.getAttribute("myBean");
+if (myBean == null) {
+    myBean = new PersonBean();
+    request.setAttribute("myBean", myBean);
+}
+</script></div>
+  <p>If the tag has a body, the body runs <strong>only when the bean is newly created</strong>.</p>
+  <h3>Demo: calling a bean method</h3>
+<div class="code"><script type="text/plain">
+// Calculator.java
+package com.javatpoint;
+public class Calculator {
+    public int cube(int n) { return n * n * n; }
+}
+</script></div>
+<div class="code"><script type="text/plain">
+<!-- index.jsp -->
+<jsp:useBean id="obj" class="com.javatpoint.Calculator" />
+<%
+  int m = obj.cube(5);
+  out.print("cube of 5 is " + m);      // cube of 5 is 125
+%>
+</script></div>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="setget">
+  <h2><span class="num">16</span>jsp:setProperty &amp; jsp:getProperty</h2>
+  <div class="def"><code>jsp:setProperty</code> <strong>sets bean property values</strong> by calling its setter methods. <code>jsp:getProperty</code> <strong>prints a property's value</strong> by calling its getter.</div>
+  <h3>jsp:setProperty syntax</h3>
+  <div class="decl">&lt;jsp:setProperty name="instanceOfBean"
+    property="*" |
+    property="propertyName" param="parameterName" |
+    property="propertyName" value="{ string | &lt;%= expression %&gt; }" /&gt;</div>
+  <div class="table-wrap"><table>
+    <tr><th>Form</th><th>Effect</th></tr>
+    <tr><td>property="*"</td><td>Sets <strong>all</strong> properties from matching request parameters</td></tr>
+    <tr><td>property="username"</td><td>Sets one property from the request parameter of the same name</td></tr>
+    <tr><td>property="username" value="Kumar"</td><td>Sets a fixed value</td></tr>
+    <tr><td>value="&lt;%= name %&gt;"</td><td>Sets a value from a variable (e.g. fetched from a database)</td></tr>
+  </table></div>
+  <h3>jsp:getProperty syntax</h3>
+  <div class="decl">&lt;jsp:getProperty name="instanceOfBean" property="propertyName" /&gt;</div>
+  <h3>Demo: registration form into a bean</h3>
+<div class="code"><script type="text/plain">
+<!-- index.html -->
+<form action="process.jsp" method="post">
+  Name: <input type="text" name="name"><br>
+  Password: <input type="password" name="password"><br>
+  Email: <input type="text" name="email"><br>
+  <input type="submit" value="register">
+</form>
+</script></div>
+<div class="code"><script type="text/plain">
+// User.java
+package org.sssit;
+
+public class User {
+    private String name, password, email;
+
+    public void setName(String name) { this.name = name; }
+    public String getName() { return name; }
+    public void setPassword(String password) { this.password = password; }
+    public String getPassword() { return password; }
+    public void setEmail(String email) { this.email = email; }
+    public String getEmail() { return email; }
+}
+</script></div>
+<div class="code"><script type="text/plain">
+<!-- process.jsp -->
+<jsp:useBean id="u" class="org.sssit.User" scope="session" />
+<jsp:setProperty property="*" name="u" />
+Record:<br>
+<jsp:getProperty property="name" name="u" /><br>
+<jsp:getProperty property="password" name="u" /><br>
+<jsp:getProperty property="email" name="u" /><br>
+<a href="second.jsp">Visit Page</a>
+
+<!-- second.jsp : reuses the same bean because scope is session -->
+<jsp:useBean id="u" class="org.sssit.User" scope="session" />
+Record:<br>
+<jsp:getProperty property="name" name="u" /><br>
+<jsp:getProperty property="email" name="u" /><br>
+</script></div>
+  <p>Because the bean is in <strong>session</strong> scope, second.jsp finds the same object and shows the same data. This is how one bean is <strong>reused across multiple JSP pages</strong>.</p>
+  <h3>Setting a value from a variable</h3>
+<div class="code"><script type="text/plain">
+<jsp:useBean id="u" class="org.sssit.User" />
+<% String name = "arjun"; %>
+<jsp:setProperty property="name" name="u" value="<%= name %>" />
+Record: <jsp:getProperty property="name" name="u" />
+</script></div>
+</section>
+
+<!-- 17 -->
+<section class="topic" id="dispatcher">
+  <h2><span class="num">17</span>RequestDispatcher in JSP</h2>
+  <div class="def">A <strong>RequestDispatcher</strong> forwards a request (or includes a resource) from one page to another <strong>on the server</strong>. Attributes set on the request travel with it.</div>
+<div class="code"><script type="text/plain">
+<!-- example.jsp -->
+<form action="process.jsp" method="post">
+  <input type="text" name="name">
+  <input type="password" name="pass">
+  <input type="submit">
+</form>
+
+<!-- process.jsp -->
+<%@ page import="javax.servlet.RequestDispatcher" %>
+<%
+  String message = "HI Welcome";
+  request.setAttribute("msg", message);
+  RequestDispatcher rd = request.getRequestDispatcher("index.jsp");
+  rd.forward(request, response);
+%>
+
+<!-- index.jsp -->
+<%
+  String message = (String) request.getAttribute("msg");
+  out.println(message);              // HI Welcome
+%>
+</script></div>
+  <h3>forward() vs sendRedirect()<span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>RequestDispatcher.forward()</th><th>response.sendRedirect()</th></tr>
+    <tr><td>Works on the server side</td><td>Tells the browser to make a new request</td></tr>
+    <tr><td>URL in the browser doesn't change</td><td>URL changes</td></tr>
+    <tr><td>The same request object is passed along</td><td>A new request; old attributes are lost</td></tr>
+    <tr><td>Only within the same application</td><td>Can go to any URL, even another site</td></tr>
+    <tr><td>Faster</td><td>Slower (an extra round trip)</td></tr>
+  </table></div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

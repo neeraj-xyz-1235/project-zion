@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Boot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">AJP Notes</a></div>
+  <div class="sub">Unit 5 · Spring</div>
+  <div class="pages">
+    <a href="unit-1-1.html">1.1</a>
+    <a href="unit-1-2.html">1.2</a>
+    <a href="unit-2-1.html">2.1</a>
+    <a href="unit-2-2.html">2.2</a>
+    <a href="unit-2-3.html">2.3</a>
+    <a href="unit-3-1.html">3.1</a>
+    <a href="unit-3-2.html">3.2</a>
+    <a href="unit-4-1.html">4.1</a>
+    <a href="unit-4-2.html">4.2</a>
+    <a href="unit-5-1.html">5.1</a>
+    <a class="on" href="unit-5-2.html">5.2</a>
+    <a href="unit-5-3.html">5.3</a>
+    <a href="unit-6-1.html">6.1</a>
+    <a href="unit-6-2.html">6.2</a>
+  </div>
+  <ol>
+    <li><a href="#boot">1. What is Spring Boot?</a></li>
+    <li><a href="#why">2. Why Use Spring Boot?</a></li>
+    <li><a href="#adv">3. Advantages &amp; Limitations</a></li>
+    <li><a href="#goals">4. Goals &amp; Prerequisites</a></li>
+    <li><a href="#features">5. Spring Boot Features</a></li>
+    <li><a href="#vs">6. Spring vs Spring Boot</a></li>
+    <li><a href="#arch">7. Spring Boot Architecture</a></li>
+    <li><a href="#flow">8. Spring Boot Flow</a></li>
+    <li><a href="#first">9. A Minimal Spring Boot App</a></li>
+    <li><a href="#annotations">10. Annotations</a></li>
+    <li><a href="#core">11. Core Spring Annotations</a></li>
+    <li><a href="#stereotype">12. Stereotype Annotations</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 5.2: Spring Boot</h1>
+  <p>Spring with almost no configuration: what it is, its advantages, features and layered architecture, and the core and stereotype annotations.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="boot">
+  <h2><span class="num">1</span>What is Spring Boot?</h2>
+  <div class="def"><strong>Spring Boot</strong> is a project built <strong>on top of the Spring Framework</strong> that gives an easier, faster way to set up, configure and run applications. It adds <strong>RAD (Rapid Application Development)</strong> to Spring and creates <strong>stand-alone</strong> applications that need minimal configuration.</div>
+  <h3>Characteristics</h3>
+  <ul>
+    <li><strong>Spring Boot = Spring Framework + embedded servers</strong> (Tomcat, Jetty, Undertow).</li>
+    <li><strong>No XML configuration</strong> (no deployment descriptor) is required.</li>
+    <li>Follows <strong>convention over configuration</strong>: sensible defaults, so the developer writes less.</li>
+    <li>Projects are created with <strong>Spring STS IDE</strong> or <strong>Spring Initializr</strong> (start.spring.io).</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="why">
+  <h2><span class="num">2</span>Why Use Spring Boot?</h2>
+  <ul>
+    <li>Uses the <strong>dependency injection</strong> approach.</li>
+    <li>Powerful <strong>database transaction management</strong>.</li>
+    <li>Easy integration with other frameworks such as JPA/Hibernate ORM and Struts.</li>
+    <li><strong>Reduces cost and development time.</strong></li>
+  </ul>
+  <h3>Spring sister projects</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Project</th><th>Purpose</th></tr>
+    <tr><td>Spring Data</td><td>Simplifies data access from relational and NoSQL databases</td></tr>
+    <tr><td>Spring Batch</td><td>Powerful batch processing</td></tr>
+    <tr><td>Spring Security</td><td>Robust security for applications</td></tr>
+    <tr><td>Spring Social</td><td>Integration with social networks such as LinkedIn</td></tr>
+    <tr><td>Spring Integration</td><td>Implements Enterprise Integration Patterns: lightweight messaging and declarative adapters to connect enterprise apps</td></tr>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="adv">
+  <h2><span class="num">3</span>Advantages &amp; Limitations</h2>
+  <div class="pc">
+    <div class="pros"><h4>Advantages</h4><ul>
+      <li>Creates stand-alone apps you can start with <code>java -jar</code></li>
+      <li>Embedded HTTP servers (Tomcat, Jetty), so no WAR deployment needed</li>
+      <li>Opinionated <strong>"starter" POMs</strong> (pre-configured dependency sets) simplify Maven setup</li>
+      <li>Production-ready features: metrics, health checks, externalised configuration</li>
+      <li>No XML configuration</li>
+      <li>A <strong>CLI</strong> tool for developing and testing</li>
+      <li>Many plug-ins</li>
+      <li>Less boilerplate code, XML and annotations</li>
+      <li>Higher productivity, less development time</li>
+    </ul></div>
+    <div class="cons"><h4>Limitations</h4><ul>
+      <li>Starters can pull in <strong>dependencies the app never uses</strong>, which increases the application's size</li>
+      <li>Less fine-grained control because of auto-configuration<span class="tag add">not in slides</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="goals">
+  <h2><span class="num">4</span>Goals &amp; Prerequisites</h2>
+  <h3>Goals</h3>
+  <p>The main goal is to <strong>reduce development, unit test and integration test time</strong>. It does this by:</p>
+  <ul>
+    <li>Providing an <strong>opinionated development approach</strong>: a preferred way of doing things with built-in best practices (like Ruby on Rails or Angular).</li>
+    <li><strong>Avoiding extra annotation configuration</strong>: defaults handle the common cases.</li>
+    <li>Avoiding lots of import statements.</li>
+    <li><strong>Avoiding XML configuration.</strong></li>
+  </ul>
+  <p>Together these reduce development time and effort and increase productivity.</p>
+  <h3>Prerequisites (as listed in the slides)</h3>
+  <ul>
+    <li>Java 1.8</li>
+    <li>Maven 3.0+</li>
+    <li>Spring Framework 5.0.0.BUILD-SNAPSHOT</li>
+    <li>An IDE: Spring Tool Suite (STS) is recommended</li>
+  </ul>
+  <div class="note">Those versions are dated. Current <strong>Spring Boot 3</strong> needs <strong>Java 17 or newer</strong> and Spring Framework 6.</div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="features">
+  <h2><span class="num">5</span>Spring Boot Features</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Feature</th><th>Description</th></tr>
+    <tr><td><strong>Web development</strong></td><td>Build self-contained HTTP apps on embedded <strong>Tomcat, Jetty or Undertow</strong>. The <code>spring-boot-starter-web</code> module gets you started quickly.</td></tr>
+    <tr><td><strong>SpringApplication</strong></td><td>A class that bootstraps the app from <code>main()</code> by calling the static <code>run()</code> method.</td></tr>
+    <tr><td><strong>Application events and listeners</strong></td><td>Events handle various tasks. Listeners are registered in a factories file, <code>META-INF/spring.factories</code>, under the <code>ApplicationListener</code> key.</td></tr>
+    <tr><td><strong>Admin support</strong></td><td>Access and manage the app remotely. Enable it with <code>spring.application.admin.enabled</code>.</td></tr>
+    <tr><td><strong>Externalised configuration</strong></td><td>Settings are kept outside the code, so the same app runs in development, test and production with different configs.</td></tr>
+    <tr><td><strong>Properties files</strong></td><td><code>application.properties</code> in <code>src/main/resources</code> holds settings such as <code>server.port=8082</code>, database URLs and log levels.</td></tr>
+    <tr><td><strong>YAML support</strong></td><td><code>application.yml</code> is an alternative to properties for hierarchical config. YAML ("YAML Ain't Markup Language") is a superset of JSON.</td></tr>
+    <tr><td><strong>Type-safe configuration</strong></td><td>Config values are mapped onto a Java object, so they're validated and checked by type.</td></tr>
+    <tr><td><strong>Logging</strong></td><td>Uses Commons Logging internally (Logback by default). Logging dependencies are managed for you.</td></tr>
+    <tr><td><strong>Security</strong></td><td>With Spring Security added, every HTTP endpoint is protected with basic authentication by default. <strong>Actuator</strong> endpoints help monitor and manage the running app.</td></tr>
+  </table></div>
+<div class="code"><script type="text/plain">
+# application.properties
+server.port=8082
+spring.datasource.url=jdbc:mysql://localhost:3306/test
+logging.level.root=INFO
+</script></div>
+<div class="code"><script type="text/plain">
+# application.yml (same settings in YAML)
+server:
+  port: 8082
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/test
+</script></div>
+  <div class="note">The slide says Spring Boot apps are "secure by default with basic authentication on all HTTP endpoints". That's only true once the <code>spring-boot-starter-security</code> dependency is added.</div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="vs">
+  <h2><span class="num">6</span>Spring vs Spring Boot</h2>
+  <ul>
+    <li><strong>Spring:</strong> the most popular Java application framework. Its main feature is <strong>dependency injection (IoC)</strong>, for loosely coupled apps.</li>
+    <li><strong>Spring Boot:</strong> a module of Spring for building <strong>stand-alone apps with little or no configuration</strong>. Best for simple Spring apps and <strong>REST services</strong>.</li>
+  </ul>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Spring</th><th>Spring Boot</th></tr>
+    <tr><td>Widely used Java EE framework for building applications</td><td>Widely used to build <strong>REST APIs</strong></td></tr>
+    <tr><td>Simplifies Java EE development</td><td>Shortens code; the easiest way to build web apps</td></tr>
+    <tr><td>Main feature: <strong>dependency injection</strong></td><td>Main feature: <strong>auto-configuration</strong></td></tr>
+    <tr><td>Helps build loosely coupled apps</td><td>Helps build stand-alone apps with less configuration</td></tr>
+    <tr><td>Lots of boilerplate code</td><td>Reduces boilerplate</td></tr>
+    <tr><td>Server must be set up explicitly</td><td><strong>Embedded</strong> server (Tomcat, Jetty)</td></tr>
+    <tr><td>No in-memory database support</td><td>Plugins for embedded and in-memory databases such as H2</td></tr>
+    <tr><td>Dependencies listed manually in pom.xml</td><td><strong>Starters</strong> in pom.xml download the right jars</td></tr>
+  </table></div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="arch">
+  <h2><span class="num">7</span>Spring Boot Architecture</h2>
+  <div class="def">Spring Boot follows a <strong>layered architecture</strong>. Each layer talks only to the layer directly above or below it. There are <strong>four layers</strong>.</div>
+<div class="tree">┌──────────────────────────────┐
+│  Presentation Layer          │  views, controllers, JSON ⇄ objects
+├──────────────────────────────┤
+│  Business Layer              │  service classes, business logic
+├──────────────────────────────┤
+│  Persistence Layer           │  storage logic, objects ⇄ rows
+├──────────────────────────────┤
+│  Database Layer              │  CRUD operations
+└──────────────────────────────┘</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Layer</th><th>Responsibility</th></tr>
+    <tr><td><strong>Presentation</strong></td><td>Handles HTTP requests, converts JSON parameters to objects, authenticates the request and passes it to the business layer. In short, the front end (views).</td></tr>
+    <tr><td><strong>Business</strong></td><td>All the business logic, in service classes that use the data-access layer. Also does authorisation and validation.</td></tr>
+    <tr><td><strong>Persistence</strong></td><td>Storage logic. Translates business objects to and from database rows.</td></tr>
+    <tr><td><strong>Database</strong></td><td>Where CRUD (create, retrieve, update, delete) operations happen.</td></tr>
+  </table></div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="flow">
+  <h2><span class="num">8</span>Spring Boot Flow Architecture</h2>
+<div class="tree">Client ──HTTP (GET/PUT/POST)──▶ Controller
+                                   │
+                                   ▼
+                               Service layer  (business logic)
+                                   │
+                                   ▼
+                            Repository (Spring Data JPA)
+                                   │
+                                   ▼
+                               Database
+Client ◀──── JSP page / JSON response ────┘</div>
+  <ol>
+    <li>The client makes an HTTP request (GET, PUT…).</li>
+    <li>The request goes to the <strong>controller</strong>, which maps and handles it and calls the service logic if needed.</li>
+    <li>The <strong>service layer</strong> runs the business logic on data mapped to JPA model classes.</li>
+    <li>A JSP page (or JSON) is returned to the user if no error occurred.</li>
+  </ol>
+  <p>Spring Boot uses Spring's modules (Spring MVC, Spring Data…). Its architecture is the same as Spring MVC's, except there's <strong>no need for DAO and DAOImpl classes</strong>: Spring Data repositories create the data-access layer and its CRUD operations for you.</p>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="first">
+  <h2><span class="num">9</span>A Minimal Spring Boot App<span class="tag add">not in slides</span></h2>
+  <p>Generate a project at start.spring.io with the <strong>Spring Web</strong> dependency, then add:</p>
+<div class="code"><script type="text/plain">
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication          // = @Configuration + @EnableAutoConfiguration + @ComponentScan
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);   // starts embedded Tomcat
+    }
+}
+</script></div>
+<div class="code"><script type="text/plain">
+package com.example.demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController {
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello from Spring Boot!";
+    }
+}
+</script></div>
+  <p>Run it and open <code>http://localhost:8080/hello</code>. There's no web.xml, no XML beans and no separate Tomcat install.</p>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="annotations">
+  <h2><span class="num">10</span>Annotations</h2>
+  <div class="def">An <strong>annotation</strong> is a form of <strong>metadata</strong> that provides <strong>supplemental information about a program</strong>. It isn't part of the application's logic and doesn't directly change how the compiled code runs. Frameworks like Spring read annotations to configure the application.</div>
+  <p>Spring annotations replace most XML configuration: instead of declaring beans in XML, you mark classes and methods with annotations.</p>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="core">
+  <h2><span class="num">11</span>Core Spring Framework Annotations</h2>
+
+  <h3>@Required</h3>
+  <p>Applied to a bean's <strong>setter method</strong>. The property must be set at configuration time, otherwise Spring throws <code>BeanInitializationException</code>.</p>
+<div class="code"><script type="text/plain">
+public class Machine {
+    private Integer cost;
+
+    @Required
+    public void setCost(Integer cost) {
+        this.cost = cost;
+    }
+    public Integer getCost() {
+        return cost;
+    }
+}
+</script></div>
+  <div class="note"><code>@Required</code> was <strong>deprecated in Spring 5.1</strong> and removed in Spring 6. The modern way to make a dependency mandatory is <strong>constructor injection</strong>.</div>
+
+  <h3>@Autowired</h3>
+  <p>Annotation-based <strong>auto-wiring</strong>. Used on <strong>setter methods, fields and constructors</strong>. Spring injects a matching bean by <strong>data type</strong>.</p>
+<div class="code"><script type="text/plain">
+@Component
+public class Customer {
+    private Person person;
+
+    @Autowired
+    public Customer(Person person) {     // Spring supplies a Person bean
+        this.person = person;
+    }
+}
+</script></div>
+
+  <h3>@Configuration</h3>
+  <p>A <strong>class-level</strong> annotation. The class is a <strong>source of bean definitions</strong> for the Spring container, replacing an XML file.</p>
+<div class="code"><script type="text/plain">
+@Configuration
+public class VehicleConfig {
+    @Bean
+    public Engine engine() {
+        return new Engine();
+    }
+}
+</script></div>
+  <div class="note">The slide's example is garbled (<code>@BeanVehicleengine()</code>, returning a <code>Vehicle</code>). The corrected form above shows the idea: a @Configuration class with @Bean methods.</div>
+
+  <h3>@ComponentScan</h3>
+  <p>Tells Spring which <strong>packages to scan for beans</strong> (classes marked @Component and similar). Used together with @Configuration.</p>
+<div class="code"><script type="text/plain">
+@ComponentScan(basePackages = "com.javatpoint")
+@Configuration
+public class ScanComponent {
+    // ...
+}
+</script></div>
+
+  <h3>@Bean</h3>
+  <p>A <strong>method-level</strong> annotation and the alternative to the XML <code>&lt;bean&gt;</code> tag. The method's return value becomes a bean managed by the container.</p>
+<div class="code"><script type="text/plain">
+@Bean
+public BeanExample beanExample() {
+    return new BeanExample();
+}
+</script></div>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="stereotype">
+  <h2><span class="num">12</span>Stereotype Annotations</h2>
+  <div class="def"><strong>Stereotype annotations</strong> mark a class with its <strong>role</strong> in the application so Spring detects it during component scanning and registers it as a bean.</div>
+<div class="tree">@Component            ← generic Spring bean
+ ├── @Controller      ← web layer (handles requests)
+ ├── @Service         ← business layer
+ └── @Repository      ← data-access layer (DAO)</div>
+
+  <h3>@Component</h3>
+  <p>Class-level. Marks a Java class as a <strong>bean</strong>. Spring finds it on the classpath and adds it to the application context.</p>
+<div class="code"><script type="text/plain">
+@Component
+public class Student {
+    // ...
+}
+</script></div>
+
+  <h3>@Controller</h3>
+  <p>Class-level, a specialisation of @Component. Marks the class as a <strong>web request handler</strong>, often serving web pages. By default its methods return a <strong>view name</strong> (a string). It's mostly used with <code>@RequestMapping</code>.</p>
+<div class="code"><script type="text/plain">
+@Controller
+@RequestMapping("books")
+public class BooksController {
+    @RequestMapping(value = "/{name}", method = RequestMethod.GET)
+    public String getBooksByName(@PathVariable String name, Model model) {
+        model.addAttribute("book", name);
+        return "bookDetails";            // view name (bookDetails.jsp)
+    }
+}
+</script></div>
+
+  <h3>@Service</h3>
+  <p>Class-level. Tells Spring the class contains <strong>business logic</strong>.</p>
+<div class="code"><script type="text/plain">
+@Service
+public class TestService {
+    public void service1() {
+        // business code
+    }
+}
+</script></div>
+
+  <h3>@Repository</h3>
+  <p>Class-level. Marks a <strong>DAO (Data Access Object)</strong> that accesses the database directly and does all database operations.</p>
+<div class="code"><script type="text/plain">
+@Repository
+public class TestRepository {
+    public void delete() {
+        // persistence code
+    }
+}
+</script></div>
+
+  <h3>Summary</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Annotation</th><th>Level</th><th>Purpose</th></tr>
+    <tr><td>@Required</td><td>Setter method</td><td>Property must be set (deprecated)</td></tr>
+    <tr><td>@Autowired</td><td>Field, setter, constructor</td><td>Inject a bean by type</td></tr>
+    <tr><td>@Configuration</td><td>Class</td><td>Source of bean definitions</td></tr>
+    <tr><td>@ComponentScan</td><td>Class</td><td>Packages to scan for beans</td></tr>
+    <tr><td>@Bean</td><td>Method</td><td>Method's return value becomes a bean</td></tr>
+    <tr><td>@Component</td><td>Class</td><td>Generic bean</td></tr>
+    <tr><td>@Controller</td><td>Class</td><td>Web request handler</td></tr>
+    <tr><td>@Service</td><td>Class</td><td>Business logic</td></tr>
+    <tr><td>@Repository</td><td>Class</td><td>Database access (DAO)</td></tr>
+    <tr><td>@RestController<span class="tag add">not in slides</span></td><td>Class</td><td>@Controller + @ResponseBody: returns data (JSON) instead of a view</td></tr>
+  </table></div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

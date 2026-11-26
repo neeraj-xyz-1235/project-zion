@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Servlets</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">AJP Notes</a></div>
+  <div class="sub">Unit 4 · Servlets &amp; JSP</div>
+  <div class="pages">
+    <a href="unit-1-1.html">1.1</a>
+    <a href="unit-1-2.html">1.2</a>
+    <a href="unit-2-1.html">2.1</a>
+    <a href="unit-2-2.html">2.2</a>
+    <a href="unit-2-3.html">2.3</a>
+    <a href="unit-3-1.html">3.1</a>
+    <a href="unit-3-2.html">3.2</a>
+    <a class="on" href="unit-4-1.html">4.1</a>
+    <a href="unit-4-2.html">4.2</a>
+    <a href="unit-5-1.html">5.1</a>
+    <a href="unit-5-2.html">5.2</a>
+    <a href="unit-5-3.html">5.3</a>
+    <a href="unit-6-1.html">6.1</a>
+    <a href="unit-6-2.html">6.2</a>
+  </div>
+  <ol>
+    <li><a href="#servlet">1. Servlet</a></li>
+    <li><a href="#webapp">2. Web Application</a></li>
+    <li><a href="#cgi">3. CGI vs Servlet</a></li>
+    <li><a href="#website">4. Static vs Dynamic Website</a></li>
+    <li><a href="#http">5. HTTP</a></li>
+    <li><a href="#methods">6. HTTP Request Methods</a></li>
+    <li><a href="#getpost">7. GET vs POST</a></li>
+    <li><a href="#servers">8. Web vs Application Server</a></li>
+    <li><a href="#container">9. Servlet Container</a></li>
+    <li><a href="#content-type">10. Content Type (MIME)</a></li>
+    <li><a href="#api">11. Servlet API</a></li>
+    <li><a href="#servlet-interface">12. Servlet Interface</a></li>
+    <li><a href="#generic">13. GenericServlet Class</a></li>
+    <li><a href="#httpservlet">14. HttpServlet Class</a></li>
+    <li><a href="#lifecycle">15. Servlet Life Cycle</a></li>
+    <li><a href="#steps">16. Steps to Create a Servlet</a></li>
+    <li><a href="#working">17. How a Servlet Works</a></li>
+    <li><a href="#war">18. WAR File</a></li>
+    <li><a href="#welcome">19. welcome-file-list</a></li>
+    <li><a href="#startup">20. load-on-startup</a></li>
+    <li><a href="#se-ee">21. Java SE vs Java EE</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 4.1: Servlets</h1>
+  <p>Server-side Java for dynamic web pages: web terminology, the Servlet API, the three ways to write a servlet, its life cycle, deployment with web.xml and WAR files.</p>
+</header>
+
+<div class="note">The slides import <code>javax.servlet.*</code>. That works on <strong>Tomcat 9 and older</strong>. From <strong>Tomcat 10</strong> onwards the package is <code>jakarta.servlet.*</code>; the class and method names are otherwise identical. Use whichever matches your Tomcat version.</div>
+
+<!-- 1 -->
+<section class="topic" id="servlet">
+  <h2><span class="num">1</span>Servlet</h2>
+  <div class="def">A <strong>servlet</strong> is a Java program that runs <strong>on the server</strong>, receives requests from the browser and <strong>generates a dynamic web page</strong> as the response.</div>
+  <h3>"Servlet" can mean any of these</h3>
+  <ul>
+    <li>A <strong>technology</strong> used to create web applications.</li>
+    <li>An <strong>API</strong> with many interfaces and classes (Servlet, GenericServlet, HttpServlet, ServletRequest, ServletResponse…).</li>
+    <li>An <strong>interface</strong> that must be implemented to create any servlet.</li>
+    <li>A <strong>class</strong> that extends the capabilities of a server and responds to incoming requests.</li>
+    <li>A <strong>web component</strong> deployed on the server to create dynamic pages.</li>
+  </ul>
+  <h3>Characteristics</h3>
+  <ul>
+    <li>Robust and scalable, because it's written in Java.</li>
+    <li>It replaced <strong>CGI</strong> as the common server-side approach.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="webapp">
+  <h2><span class="num">2</span>Web Application</h2>
+  <div class="def">A <strong>web application</strong> is an application accessible from the web. It is made of <strong>web components</strong> (Servlet, JSP, Filter…) and other elements such as <strong>HTML, CSS and JavaScript</strong>.</div>
+  <p>The web components run inside a <strong>web server</strong> and respond to HTTP requests.</p>
+<div class="tree">Browser ──HTTP request──▶ Web server (Tomcat)
+                              │  Servlet / JSP runs, may use a database
+Browser ◀──HTTP response (HTML)──┘</div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="cgi">
+  <h2><span class="num">3</span>CGI vs Servlet</h2>
+  <div class="def"><strong>CGI (Common Gateway Interface)</strong> lets a web server call an <strong>external program</strong> and pass it the HTTP request. It starts a <strong>new process for every request</strong>.</div>
+  <h3>Disadvantages of CGI</h3>
+  <ul>
+    <li>Response time grows as the number of clients grows.</li>
+    <li>A new process per request, and a server can only start a limited number of processes.</li>
+    <li>Uses platform-dependent languages such as C, C++ and Perl.</li>
+  </ul>
+  <h3>Advantages of Servlet</h3>
+  <p>The web container creates a <strong>thread</strong> (not a process) for each request. Threads share memory, are lightweight, and communicate cheaply.</p>
+  <ul>
+    <li><strong>Better performance:</strong> one thread per request.</li>
+    <li><strong>Portability:</strong> written in Java.</li>
+    <li><strong>Robust:</strong> the JVM manages memory and garbage collection, so no memory leaks to worry about.</li>
+    <li><strong>Secure:</strong> because of Java.</li>
+  </ul>
+<div class="tree">CGI:      request 1 → process 1    request 2 → process 2    request 3 → process 3
+Servlet:  request 1 ┐
+          request 2 ├→ ONE servlet object, a separate thread per request
+          request 3 ┘</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>CGI</th><th>Servlet</th></tr>
+    <tr><td>New <strong>process</strong> per request</td><td>New <strong>thread</strong> per request</td></tr>
+    <tr><td>Slow under many users</td><td>Fast and scalable</td></tr>
+    <tr><td>Platform-dependent (C, C++, Perl)</td><td>Platform-independent (Java)</td></tr>
+    <tr><td>Process ends after each request</td><td>Servlet object stays in memory</td></tr>
+  </table></div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="website">
+  <h2><span class="num">4</span>Website: Static vs Dynamic</h2>
+  <div class="def">A <strong>website</strong> is a collection of related web pages (text, images, audio, video) reached through one address (URL). Its first page is the <strong>home page</strong>.</div>
+  <ul>
+    <li><strong>Static website:</strong> pages are fixed HTML. The content looks the same for everyone, like a printed page.</li>
+    <li><strong>Dynamic website:</strong> pages are generated when requested, often from a database or <strong>CMS</strong> (Content Management System). It can use client-side scripting (runs in the browser) or server-side scripting (runs on the server, sends plain HTML).</li>
+  </ul>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Static website</th><th>Dynamic website</th></tr>
+    <tr><td>Same content every time the page loads</td><td>Content is generated and changes regularly</td></tr>
+    <tr><td>Built with HTML only</td><td>Uses server-side languages: PHP, Servlet, JSP, ASP.NET</td></tr>
+    <tr><td>Same response for every request</td><td>May produce different HTML for each request</td></tr>
+    <tr><td>Changes only when someone edits and uploads the file</td><td>Server-side code generates unique content on load</td></tr>
+    <tr><td>Main advantage: flexibility</td><td>Main advantage: CMS (easy content updates)</td></tr>
+  </table></div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="http">
+  <h2><span class="num">5</span>HTTP (HyperText Transfer Protocol)</h2>
+  <div class="def"><strong>HTTP</strong> is the application-level <strong>request-response protocol</strong> used for communication between web clients and servers. It runs over TCP, on <strong>port 80</strong> by default.</div>
+  <h3>Characteristics</h3>
+  <ul>
+    <li>Lets browsers and web servers exchange data over the web.</li>
+    <li><strong>Request-response</strong> and client-server based. Browsers and search engines are clients, and the server (e.g. a servlet) responds.</li>
+    <li><strong>Media independent:</strong> any type of content can be sent, as long as both sides can handle it.</li>
+    <li><strong>Connectionless:</strong> the client sends a request and disconnects while waiting for the response.</li>
+    <li><strong>Stateless:</strong> each request is treated as new, so the server doesn't remember the user between requests. This is why sessions and cookies are needed.</li>
+  </ul>
+  <h3>An HTTP request contains</h3>
+  <p>The request line · source IP, proxy and port · destination IP, protocol, port and host · the requested URI · the method and content · User-Agent header · Connection control header · Cache control header.</p>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="methods">
+  <h2><span class="num">6</span>HTTP Request Methods</h2>
+  <p>The method says what to do with the resource at the requested URI. Methods are case-sensitive and written in uppercase.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Description</th><th>Servlet method</th></tr>
+    <tr><td>GET</td><td>Get the resource at the URL</td><td>doGet()</td></tr>
+    <tr><td>POST</td><td>Send data (in the body) for the server to accept</td><td>doPost()</td></tr>
+    <tr><td>HEAD</td><td>Like GET, but return only the headers, no body</td><td>doHead()</td></tr>
+    <tr><td>TRACE</td><td>Echo the request back, for testing and troubleshooting</td><td>doTrace()</td></tr>
+    <tr><td>PUT</td><td>Store the enclosed data at the URL</td><td>doPut()</td></tr>
+    <tr><td>DELETE</td><td>Delete the resource at the URL</td><td>doDelete()</td></tr>
+    <tr><td>OPTIONS</td><td>List the methods the URL supports</td><td>doOptions()</td></tr>
+  </table></div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="getpost">
+  <h2><span class="num">7</span>GET vs POST</h2>
+  <ul>
+    <li><strong>GET</strong> requests data from a resource. It is the <strong>default</strong> request type.</li>
+    <li><strong>POST</strong> submits data to a resource for processing.</li>
+  </ul>
+<div class="tree">GET:   GET /RegisterDao.jsp?name1=value1&amp;name2=value2      ← data in the URL
+
+POST:  POST /RegisterDao.jsp HTTP/1.1
+       Host: www.javatpoint.com
+                                                       ← blank line
+       name1=value1&amp;name2=value2                        ← data in the body</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>GET</th><th>POST</th></tr>
+    <tr><td>Data is sent in the <strong>URL (header)</strong>, so only a limited amount</td><td>Data is sent in the <strong>body</strong>, so large amounts are fine</td></tr>
+    <tr><td>Data is visible in the URL bar</td><td>Data is not visible in the URL</td></tr>
+    <tr><td>Can be bookmarked</td><td>Can't be bookmarked</td></tr>
+    <tr><td>Stays in browser history, can be cached</td><td>Not kept in history, never cached</td></tr>
+    <tr><td><strong>Idempotent</strong></td><td>Non-idempotent</td></tr>
+    <tr><td>More efficient, used more often</td><td>Less efficient, used less</td></tr>
+    <tr><td>Use for retrieving data, never for sensitive data</td><td>Use for submitting forms, logins, uploads</td></tr>
+  </table></div>
+  <div class="note">The slide defines idempotent as "second request will be ignored until response of first request is delivered". That's not what it means. <strong>Idempotent</strong> means sending the same request many times has the <strong>same effect as sending it once</strong>. Fetching a page twice changes nothing, but submitting an order form twice could create two orders. Also, POST is only truly secure over <strong>HTTPS</strong>; hiding data from the URL bar doesn't encrypt it.</div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="servers">
+  <h2><span class="num">8</span>Server: Web Server vs Application Server</h2>
+  <div class="def">A <strong>server</strong> is a device or program that accepts and responds to requests made by other programs (clients). It manages network resources and runs services.</div>
+  <h3>Web server</h3>
+  <ul>
+    <li>Contains only a <strong>web (servlet) container</strong>.</li>
+    <li>Runs servlets, JSP, Struts, JSF, but <strong>not EJB</strong>.</li>
+    <li>Responds either by running a script (and maybe a database query) or by sending the file for the URL.</li>
+    <li>Examples: <strong>Apache Tomcat</strong>, Resin.</li>
+  </ul>
+  <h3>Application server</h3>
+  <ul>
+    <li>Contains <strong>web and EJB containers</strong>.</li>
+    <li>Runs servlets, JSP, Struts, JSF <strong>and EJB</strong>.</li>
+    <li>Sits in the <strong>middle tier</strong> and provides middleware services: state maintenance, security, persistence and data access.</li>
+    <li>Examples: <strong>JBoss</strong> (open source), <strong>GlassFish</strong> (Sun, now Oracle), <strong>WebLogic</strong> (Oracle), <strong>WebSphere</strong> (IBM).</li>
+  </ul>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Web server</th><th>Application server</th></tr>
+    <tr><td>Web container only</td><td>Web + EJB containers</td></tr>
+    <tr><td>Servlet, JSP, Struts, JSF</td><td>All of those plus EJB</td></tr>
+    <tr><td>Serves web content</td><td>Also provides business-logic middleware (transactions, security)</td></tr>
+    <tr><td>Tomcat, Resin</td><td>JBoss, GlassFish, WebLogic, WebSphere</td></tr>
+  </table></div>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="container">
+  <h2><span class="num">9</span>Servlet Container (Web Container)</h2>
+  <div class="def">The <strong>servlet container</strong> is the part of the web server that provides the <strong>runtime environment for servlets and JSP</strong>. It loads servlets, calls their methods and manages their life cycle.</div>
+  <p>Without a container, a server can only return static pages. To build pages from user input, a servlet container is needed.</p>
+  <h3>Container states (how it's attached to the web server)</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>State</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><strong>Standalone</strong></td><td>Container and web server are one program</td><td>Tomcat running by itself</td></tr>
+    <tr><td><strong>In-process</strong></td><td>Container runs as a plug-in inside the main server's address space</td><td>Tomcat inside JBoss</td></tr>
+    <tr><td><strong>Out-of-process</strong></td><td>Web server and container are separate processes, linked by a plug-in</td><td>Apache HTTP server + Tomcat</td></tr>
+  </table></div>
+  <h3>Operations</h3>
+  <p>Life cycle management · multithreading support · object pooling · security.</p>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="content-type">
+  <h2><span class="num">10</span>Content Type (MIME Type)</h2>
+  <div class="def"><strong>Content type</strong>, also called the <strong>MIME (Multipurpose Internet Mail Extension) type</strong>, is an HTTP header that tells the browser <strong>what kind of data</strong> is being sent.</div>
+  <p>MIME was created to extend email beyond plain text. It supports non-ASCII characters, multiple attachments, audio, images and video, and unlimited message length.</p>
+  <p>In a servlet: <code>response.setContentType("text/html");</code></p>
+  <h3>Common content types</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Type</th><th>Used for</th></tr>
+    <tr><td>text/html</td><td>HTML pages</td></tr>
+    <tr><td>text/plain</td><td>Plain text</td></tr>
+    <tr><td>application/pdf</td><td>PDF</td></tr>
+    <tr><td>application/msword · application/vnd.ms-excel</td><td>Word · Excel</td></tr>
+    <tr><td>application/jar · application/x-zip · application/octet-stream</td><td>JAR · ZIP · any binary file</td></tr>
+    <tr><td>image/jpeg · image/png · image/gif</td><td>Images</td></tr>
+    <tr><td>audio/mpeg</td><td>MP3 audio</td></tr>
+    <tr><td>video/mp4 · video/quicktime</td><td>Video</td></tr>
+  </table></div>
+  <div class="note">The slide writes <code>images/jpeg</code>, <code>images/png</code> and <code>audio/mp3</code>. The real MIME types are <code>image/jpeg</code>, <code>image/png</code> (singular "image") and <code>audio/mpeg</code>.</div>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="api">
+  <h2><span class="num">11</span>Servlet API</h2>
+  <div class="def">The <strong>Servlet API</strong> is the set of interfaces and classes in two packages: <code>javax.servlet</code> (<strong>protocol-independent</strong>, used by the container) and <code>javax.servlet.http</code> (<strong>HTTP-specific</strong>).</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Package</th><th>Interfaces</th><th>Classes</th></tr>
+    <tr><td><code>javax.servlet</code></td><td>Servlet, ServletRequest, ServletResponse, RequestDispatcher, ServletConfig, ServletContext, SingleThreadModel, Filter, FilterConfig, FilterChain, ServletRequestListener, ServletRequestAttributeListener, ServletContextListener, ServletContextAttributeListener</td><td>GenericServlet, ServletInputStream, ServletOutputStream, ServletRequestWrapper, ServletResponseWrapper, ServletRequestEvent, ServletContextEvent, ServletRequestAttributeEvent, ServletContextAttributeEvent, ServletException, UnavailableException</td></tr>
+    <tr><td><code>javax.servlet.http</code></td><td>HttpServletRequest, HttpServletResponse, HttpSession, HttpSessionListener, HttpSessionAttributeListener, HttpSessionBindingListener, HttpSessionActivationListener, HttpSessionContext (deprecated)</td><td>HttpServlet, Cookie, HttpServletRequestWrapper, HttpServletResponseWrapper, HttpSessionEvent, HttpSessionBindingEvent, HttpUtils (deprecated)</td></tr>
+  </table></div>
+  <h3>Hierarchy</h3>
+<div class="tree">Servlet (interface)          ServletConfig (interface)
+      ▲                              ▲
+      └──────── GenericServlet ──────┘   (abstract class, protocol-independent)
+                      ▲
+                 HttpServlet               (abstract class, HTTP-specific)
+                      ▲
+                 YourServlet</div>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="servlet-interface">
+  <h2><span class="num">12</span>Servlet Interface</h2>
+  <div class="def">The <strong>Servlet interface</strong> defines the methods <strong>every servlet must implement</strong>, directly or indirectly. It gives common behaviour to all servlets: <strong>3 life cycle methods</strong> and <strong>2 non-life-cycle methods</strong>.</div>
+  <div class="decl">public interface Servlet</div>
+  <h3>Methods</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Description</th></tr>
+    <tr><td>public void init(ServletConfig config)</td><td>Initialises the servlet. Life cycle method, called by the container <strong>only once</strong>.</td></tr>
+    <tr><td>public void service(ServletRequest req, ServletResponse res)</td><td>Responds to a request. Called by the container for <strong>every request</strong>.</td></tr>
+    <tr><td>public void destroy()</td><td>Called <strong>once</strong> when the servlet is being destroyed.</td></tr>
+    <tr><td>public ServletConfig getServletConfig()</td><td>Returns the ServletConfig object.</td></tr>
+    <tr><td>public String getServletInfo()</td><td>Returns information such as author, copyright and version.</td></tr>
+  </table></div>
+  <h3>Demo: servlet by implementing Servlet</h3>
+<div class="code"><script type="text/plain">
+import java.io.*;
+import javax.servlet.*;
+
+public class First implements Servlet {
+    ServletConfig config = null;
+
+    public void init(ServletConfig config) {
+        this.config = config;
+        System.out.println("servlet is initialized");
+    }
+
+    public void service(ServletRequest req, ServletResponse res)
+            throws IOException, ServletException {
+        res.setContentType("text/html");
+        PrintWriter out = res.getWriter();
+        out.print("<html><body><b>hello simple servlet</b></body></html>");
+    }
+
+    public void destroy() { System.out.println("servlet is destroyed"); }
+    public ServletConfig getServletConfig() { return config; }
+    public String getServletInfo() { return "copyright 2007-1010"; }
+}
+</script></div>
+  <p>All five methods must be written, even if you don't need them. That's why most servlets extend a class instead.</p>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="generic">
+  <h2><span class="num">13</span>GenericServlet Class</h2>
+  <div class="def"><strong>GenericServlet</strong> is an abstract class that implements <strong>Servlet, ServletConfig and Serializable</strong>. It implements every method <strong>except service()</strong>, and is <strong>protocol-independent</strong>, so it can handle any type of request.</div>
+  <div class="decl">public abstract class GenericServlet implements Servlet, ServletConfig, Serializable</div>
+  <h3>Constructor<span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>Constructor</th><th>Description</th></tr>
+    <tr><td>GenericServlet()</td><td>Does nothing. All initialisation happens in init().</td></tr>
+  </table></div>
+  <h3>Methods</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Description</th></tr>
+    <tr><td>public void init(ServletConfig config)</td><td>Initialises the servlet.</td></tr>
+    <tr><td>public abstract void service(ServletRequest req, ServletResponse res)</td><td>Handles each request. The <strong>only method you must write</strong>.</td></tr>
+    <tr><td>public void destroy()</td><td>Called once when the servlet is destroyed.</td></tr>
+    <tr><td>public ServletConfig getServletConfig()</td><td>Returns the ServletConfig object.</td></tr>
+    <tr><td>public String getServletInfo()</td><td>Returns author, copyright and version information.</td></tr>
+    <tr><td>public void init()</td><td>Convenience method. Override this instead, with no need to call <code>super.init(config)</code>.</td></tr>
+    <tr><td>public ServletContext getServletContext()</td><td>Returns the ServletContext object.</td></tr>
+    <tr><td>public String getInitParameter(String name)</td><td>Returns the value of a named init parameter.</td></tr>
+    <tr><td>public Enumeration getInitParameterNames()</td><td>Returns the names of all parameters in web.xml.</td></tr>
+    <tr><td>public String getServletName()</td><td>Returns the servlet's name.</td></tr>
+    <tr><td>public void log(String msg)</td><td>Writes a message to the servlet log file.</td></tr>
+    <tr><td>public void log(String msg, Throwable t)</td><td>Writes a message and a stack trace to the log.</td></tr>
+  </table></div>
+  <h3>Demo: servlet by extending GenericServlet</h3>
+<div class="code"><script type="text/plain">
+import java.io.*;
+import javax.servlet.*;
+
+public class First extends GenericServlet {
+    public void service(ServletRequest req, ServletResponse res)
+            throws IOException, ServletException {
+        res.setContentType("text/html");
+        PrintWriter out = res.getWriter();
+        out.print("<html><body><b>hello generic servlet</b></body></html>");
+    }
+}
+</script></div>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="httpservlet">
+  <h2><span class="num">14</span>HttpServlet Class</h2>
+  <div class="def"><strong>HttpServlet</strong> extends GenericServlet and implements Serializable. It provides <strong>HTTP-specific methods</strong> such as <code>doGet()</code>, <code>doPost()</code>, <code>doHead()</code> and <code>doTrace()</code>. It's the <strong>most commonly used</strong> way to write a servlet.</div>
+  <div class="decl">public abstract class HttpServlet extends GenericServlet implements Serializable</div>
+  <h3>Methods</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Description</th></tr>
+    <tr><td>public void service(ServletRequest req, ServletResponse res)</td><td>Converts request and response to HTTP types and passes them to the protected service().</td></tr>
+    <tr><td>protected void service(HttpServletRequest req, HttpServletResponse res)</td><td>Checks the HTTP method and calls the matching doXXX() method.</td></tr>
+    <tr><td>protected void doGet(HttpServletRequest req, HttpServletResponse res)</td><td>Handles GET requests.</td></tr>
+    <tr><td>protected void doPost(HttpServletRequest req, HttpServletResponse res)</td><td>Handles POST requests.</td></tr>
+    <tr><td>protected void doHead(...)</td><td>Handles HEAD requests.</td></tr>
+    <tr><td>protected void doOptions(...)</td><td>Handles OPTIONS requests.</td></tr>
+    <tr><td>protected void doPut(...)</td><td>Handles PUT requests.</td></tr>
+    <tr><td>protected void doTrace(...)</td><td>Handles TRACE requests.</td></tr>
+    <tr><td>protected void doDelete(...)</td><td>Handles DELETE requests.</td></tr>
+    <tr><td>protected long getLastModified(HttpServletRequest req)</td><td>Returns when the resource was last modified (milliseconds since 1 Jan 1970 GMT).</td></tr>
+  </table></div>
+  <h3>Useful request and response methods<span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Description</th></tr>
+    <tr><td>String req.getParameter(String name)</td><td>Reads a form field or URL parameter.</td></tr>
+    <tr><td>HttpSession req.getSession()</td><td>Gets the user's session.</td></tr>
+    <tr><td>void res.setContentType(String type)</td><td>Sets the MIME type of the response.</td></tr>
+    <tr><td>PrintWriter res.getWriter()</td><td>Returns a writer for sending text to the browser.</td></tr>
+    <tr><td>void res.sendRedirect(String url)</td><td>Redirects the browser to another URL.</td></tr>
+  </table></div>
+  <h3>Demo: reading a form value</h3>
+<div class="code"><script type="text/plain">
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class HelloServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+        res.setContentType("text/html");
+        PrintWriter out = res.getWriter();
+        String name = req.getParameter("uname");   // from ?uname=Riya
+        out.println("<h2>Welcome " + name + "</h2>");
+        out.close();
+    }
+}
+</script></div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Way to create a servlet</th><th>You must write</th><th>Protocol</th></tr>
+    <tr><td>implements Servlet</td><td>All 5 methods</td><td>Any</td></tr>
+    <tr><td>extends GenericServlet</td><td>service() only</td><td>Any</td></tr>
+    <tr><td>extends HttpServlet <strong>(most used)</strong></td><td>doGet() / doPost() as needed</td><td>HTTP</td></tr>
+  </table></div>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="lifecycle">
+  <h2><span class="num">15</span>Servlet Life Cycle</h2>
+  <div class="def">The <strong>web container manages the life cycle</strong> of a servlet: the class is loaded, an instance is created, <strong>init()</strong> is called once, <strong>service()</strong> is called for every request, and <strong>destroy()</strong> is called once at the end.</div>
+<div class="tree">     Servlet class loaded
+             │
+     Instance created           ← NEW state
+             │
+     init()  (once)
+             │
+     ┌──▶ service() ──┐         ← READY state (handles every request)
+     └────────────────┘
+             │
+     destroy()  (once)          ← END state</div>
+  <h3>The 5 steps</h3>
+  <ol>
+    <li><strong>Servlet class is loaded:</strong> the class loader loads it when the <strong>first request</strong> arrives.</li>
+    <li><strong>Servlet instance is created:</strong> the container creates the object <strong>only once</strong>.</li>
+    <li><strong>init() is invoked:</strong> called once, right after the instance is created, to initialise the servlet.
+      <div class="decl">public void init(ServletConfig config) throws ServletException</div></li>
+    <li><strong>service() is invoked:</strong> called <strong>each time</strong> a request arrives. If the servlet isn't initialised yet, steps 1–3 happen first.
+      <div class="decl">public void service(ServletRequest request, ServletResponse response) throws ServletException, IOException</div></li>
+    <li><strong>destroy() is invoked:</strong> called once before the servlet is removed (server shutdown or undeploy), to clean up memory, threads and other resources.
+      <div class="decl">public void destroy()</div></li>
+  </ol>
+  <h3>Three states</h3>
+  <ul>
+    <li><strong>New:</strong> the instance has been created.</li>
+    <li><strong>Ready:</strong> after init(); the servlet does its work here.</li>
+    <li><strong>End:</strong> after destroy().</li>
+  </ul>
+  <div class="tip"><strong>Remember:</strong> init() and destroy() run <strong>once</strong>; service() runs <strong>for every request</strong>. One servlet object serves all requests, each on its own thread.</div>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="steps">
+  <h2><span class="num">16</span>Steps to Create a Servlet</h2>
+  <p>There are 6 steps, the same for every server:</p>
+  <ol>
+    <li>Create a directory structure</li>
+    <li>Create a servlet</li>
+    <li>Compile the servlet</li>
+    <li>Create a deployment descriptor (web.xml)</li>
+    <li>Start the server and deploy the project</li>
+    <li>Access the servlet</li>
+  </ol>
+
+  <h3>1. Directory structure</h3>
+  <p>Sun defined a standard layout that every server follows:</p>
+<div class="tree">myproject/                    ← context root (goes in tomcat/webapps)
+├── index.html                ← static files, JSP, images
+└── WEB-INF/
+    ├── web.xml               ← deployment descriptor
+    ├── classes/              ← compiled servlet .class files
+    │   └── DemoServlet.class
+    └── lib/                  ← extra .jar files</div>
+
+  <h3>2. Create the servlet (DemoServlet.java)</h3>
+<div class="code"><script type="text/plain">
+import javax.servlet.http.*;
+import javax.servlet.*;
+import java.io.*;
+
+public class DemoServlet extends HttpServlet {
+    public void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+        res.setContentType("text/html");          // set the content type
+        PrintWriter pw = res.getWriter();         // get the output stream
+        pw.println("<html><body>");
+        pw.println("Welcome to servlet");
+        pw.println("</body></html>");
+        pw.close();
+    }
+}
+</script></div>
+  <p>GET is the default request type, so <code>doGet()</code> is called when you open the URL.</p>
+
+  <h3>3. Compile the servlet</h3>
+  <p>The compiler needs the server's servlet jar on the classpath:</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Jar file</th><th>Server</th></tr>
+    <tr><td>servlet-api.jar</td><td>Apache Tomcat</td></tr>
+    <tr><td>weblogic.jar</td><td>WebLogic</td></tr>
+    <tr><td>javaee.jar</td><td>GlassFish</td></tr>
+    <tr><td>javaee.jar</td><td>JBoss</td></tr>
+  </table></div>
+<div class="code"><script type="text/plain">
+javac -cp "C:\apache-tomcat\lib\servlet-api.jar" DemoServlet.java
+</script></div>
+  <p>Then copy <code>DemoServlet.class</code> into <code>WEB-INF/classes</code>.</p>
+
+  <h3>4. Create the deployment descriptor (web.xml)</h3>
+  <p>An XML file the container reads (with a parser such as SAX, DOM or Pull) to find out which servlet to run for which URL.</p>
+<div class="code"><script type="text/plain">
+<web-app>
+  <servlet>
+    <servlet-name>sonoojaiswal</servlet-name>
+    <servlet-class>DemoServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>sonoojaiswal</servlet-name>
+    <url-pattern>/welcome</url-pattern>
+  </servlet-mapping>
+</web-app>
+</script></div>
+  <div class="table-wrap"><table>
+    <tr><th>Element</th><th>Meaning</th></tr>
+    <tr><td>&lt;web-app&gt;</td><td>Represents the whole application.</td></tr>
+    <tr><td>&lt;servlet&gt;</td><td>Sub-element of web-app. Declares a servlet.</td></tr>
+    <tr><td>&lt;servlet-name&gt;</td><td>Name of the servlet (links servlet and mapping).</td></tr>
+    <tr><td>&lt;servlet-class&gt;</td><td>Fully qualified class of the servlet.</td></tr>
+    <tr><td>&lt;servlet-mapping&gt;</td><td>Maps a servlet to a URL.</td></tr>
+    <tr><td>&lt;url-pattern&gt;</td><td>The URL the client uses to call the servlet.</td></tr>
+  </table></div>
+
+  <h3>5 and 6. Start the server and access the servlet</h3>
+  <p>Put the <code>myproject</code> folder in <code>tomcat/webapps</code>, run <code>tomcat/bin/startup.bat</code>, then open <code>http://localhost:8080/myproject/welcome</code>.</p>
+  <p>Instead of web.xml, Servlet 3.0+ also allows an annotation on the class: <code>@WebServlet("/welcome")</code>.<span class="tag add">not in slides</span></p>
+</section>
+
+<!-- 17 -->
+<section class="topic" id="working">
+  <h2><span class="num">17</span>How a Servlet Works</h2>
+  <h3>First request vs later requests</h3>
+<div class="tree">Request arrives
+   │
+   ├─ first request for this servlet?
+   │      YES → load class → create instance → init(ServletConfig) → service()
+   │      NO  → service()  (instance already exists)
+   │
+   └─ server stopping / project undeployed → destroy()</div>
+  <h3>How the container handles each request</h3>
+  <ol>
+    <li>Maps the request URL to a servlet using <strong>web.xml</strong>.</li>
+    <li>Creates <strong>request and response objects</strong> for this request.</li>
+    <li>Calls the <strong>public service()</strong> method on a thread.</li>
+    <li>Public service() calls the <strong>protected service()</strong>.</li>
+    <li>Protected service() calls <strong>doGet()</strong>, <strong>doPost()</strong> etc. depending on the request type.</li>
+    <li>doGet() builds the response, which is sent to the client.</li>
+    <li>The container deletes the request and response objects. The thread goes back to the thread pool or is deleted, depending on the server.</li>
+  </ol>
+  <h3>Inside the public service() method</h3>
+  <p>It casts the generic objects to HTTP types and calls the protected service():</p>
+<div class="code"><script type="text/plain">
+public void service(ServletRequest req, ServletResponse res)
+        throws ServletException, IOException {
+    HttpServletRequest request;
+    HttpServletResponse response;
+    try {
+        request = (HttpServletRequest) req;
+        response = (HttpServletResponse) res;
+    } catch (ClassCastException e) {
+        throw new ServletException("non-HTTP request or response");
+    }
+    service(request, response);
+}
+</script></div>
+  <h3>Inside the protected service() method</h3>
+  <p>It checks the HTTP method and calls the matching doXXX():</p>
+<div class="code"><script type="text/plain">
+protected void service(HttpServletRequest req, HttpServletResponse resp)
+        throws ServletException, IOException {
+    String method = req.getMethod();
+    if (method.equals("GET")) {
+        long lastModified = getLastModified(req);
+        if (lastModified == -1L) {
+            doGet(req, resp);
+        }
+        // ... rest of the code
+    } else if (method.equals("POST")) {
+        doPost(req, resp);
+    }
+    // ... HEAD, PUT, DELETE, OPTIONS, TRACE
+}
+</script></div>
+</section>
+
+<!-- 18 -->
+<section class="topic" id="war">
+  <h2><span class="num">18</span>WAR File</h2>
+  <div class="def">A <strong>WAR (Web ARchive) file</strong> packs <strong>all the files of a web project</strong> (servlets, JSP, XML, HTML, CSS, JS, images) into a <strong>single file</strong>.</div>
+  <h3>Advantage</h3>
+  <p><strong>Saves time:</strong> one file transfers from client to server faster than many.</p>
+  <h3>Create a WAR file</h3>
+  <p>Use the JDK's <code>jar</code> tool. Go inside the project folder (outside WEB-INF) and run:</p>
+<div class="code"><script type="text/plain">
+jar -cvf projectname.war *
+</script></div>
+  <div class="table-wrap"><table>
+    <tr><th>Switch</th><th>Meaning</th></tr>
+    <tr><td>-c</td><td>Create a new archive</td></tr>
+    <tr><td>-v</td><td>Verbose output</td></tr>
+    <tr><td>-f</td><td>Specify the archive file name</td></tr>
+    <tr><td>-x</td><td>Extract an archive</td></tr>
+    <tr><td>*</td><td>All files in this folder, including sub-folders</td></tr>
+  </table></div>
+  <h3>Deploy a WAR file</h3>
+  <ul>
+    <li>Through the server's <strong>admin console</strong>, or</li>
+    <li><strong>Manually:</strong> copy the WAR into Tomcat's <code>webapps</code> folder. The server extracts it automatically.</li>
+  </ul>
+  <h3>Extract a WAR file manually</h3>
+<div class="code"><script type="text/plain">
+jar -xvf projectname.war
+</script></div>
+</section>
+
+<!-- 19 -->
+<section class="topic" id="welcome">
+  <h2><span class="num">19</span>welcome-file-list</h2>
+  <div class="def">The <strong>&lt;welcome-file-list&gt;</strong> element in web.xml lists the <strong>welcome files</strong>: files the server opens <strong>automatically</strong> when the URL has no file name. Each file goes in a <strong>&lt;welcome-file&gt;</strong> sub-element.</div>
+  <h3>Default search order</h3>
+  <ol>
+    <li>welcome-file-list in web.xml</li>
+    <li>index.html</li>
+    <li>index.htm</li>
+    <li>index.jsp</li>
+  </ol>
+  <p>If none of these exist, the server returns a <strong>404 error</strong>. If web.xml has a welcome-file-list, it wins even when the index files exist.</p>
+<div class="code"><script type="text/plain">
+<web-app>
+  ...
+  <welcome-file-list>
+    <welcome-file>home.html</welcome-file>
+    <welcome-file>default.html</welcome-file>
+  </welcome-file-list>
+</web-app>
+</script></div>
+  <p>Now <code>http://localhost:8888/myproject</code> opens <code>home.html</code> (or <code>default.html</code> if home.html doesn't exist).</p>
+</section>
+
+<!-- 20 -->
+<section class="topic" id="startup">
+  <h2><span class="num">20</span>load-on-startup</h2>
+  <div class="def">The <strong>&lt;load-on-startup&gt;</strong> element loads a servlet <strong>when the project is deployed or the server starts</strong>, instead of waiting for its first request. This is called <strong>pre-initialisation</strong> of the servlet.</div>
+  <h3>Why use it?</h3>
+  <p>Normally a servlet is loaded on its <strong>first request</strong>, so that first request is slow. With load-on-startup, the servlet is already loaded, so the first response is fast.</p>
+  <h3>Values</h3>
+  <ul>
+    <li><strong>Positive (0, 1, 2…):</strong> loaded at startup, in <strong>ascending order</strong>. 0 loads first, then 1, 2, 3…</li>
+    <li><strong>Negative:</strong> loaded at the first request, as usual.</li>
+  </ul>
+<div class="code"><script type="text/plain">
+<web-app>
+  <servlet>
+    <servlet-name>servlet1</servlet-name>
+    <servlet-class>com.javatpoint.FirstServlet</servlet-class>
+    <load-on-startup>0</load-on-startup>
+  </servlet>
+  <servlet>
+    <servlet-name>servlet2</servlet-name>
+    <servlet-class>com.javatpoint.SecondServlet</servlet-class>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+</web-app>
+</script></div>
+  <p>Both servlets load at startup: servlet1 first (0), then servlet2 (1).</p>
+</section>
+
+<!-- 21 -->
+<section class="topic" id="se-ee">
+  <h2><span class="num">21</span>Java SE vs Java EE</h2>
+  <div class="def"><strong>Java EE (Enterprise Edition)</strong>, earlier called <strong>J2EE</strong> and now <strong>Jakarta EE</strong>, is a set of specifications built on top of Java SE, for large enterprise applications such as e-commerce, banking and accounting. Servlets and JSP are part of it.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Java SE</th><th>Java EE</th></tr>
+    <tr><td>Basic features: types, objects, class libraries</td><td>Built on Java SE for large-scale applications</td></tr>
+    <tr><td>The normal Java specification</td><td>Adds web applications, servlets, EJB and more</td></tr>
+    <tr><td>Mostly for desktop apps (antivirus, games)</td><td>Mainly for web and enterprise applications</td></tr>
+    <tr><td>Suits beginners</td><td>Suits experienced developers</td></tr>
+    <tr><td>No user authentication</td><td>Provides user authentication</td></tr>
+  </table></div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,27 +1,37 @@
-// Light Java highlighting, copy buttons, theme toggle and mobile navigation.
+// Light Java/PHP highlighting, copy buttons, theme toggle and mobile navigation.
 (function () {
-  var KW = /^(import|public|private|protected|static|final|class|extends|implements|new|void|int|boolean|return|if|else|for|while|this|super|null|true|false|throws|try|catch)$/;
+  var KW = /^(import|public|private|protected|static|final|class|extends|implements|new|void|int|boolean|return|if|else|for|while|this|super|null|true|false|throws|try|catch|abstract|interface|function|echo|print|foreach|as|elseif|endwhile|do|switch|case|break|continue|default|global|const|array|and|or|xor|instanceof|NULL|TRUE|FALSE)$/;
   var TYPE = /^[A-Z]\w*[a-z]\w*$/; // capitalised and not ALL_CAPS constants
 
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
   function highlight(src) {
     // Split out comments and strings first so keywords inside them are left alone.
-    var out = "", re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*")/g, last = 0, m;
+    var out = "", last = 0, m;
+    var re = /(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g;
     while ((m = re.exec(src))) {
       out += plain(src.slice(last, m.index));
-      out += '<span class="' + (m[0][0] === '"' ? "tok-str" : "tok-com") + '">' + esc(m[0]) + "</span>";
+      var q = m[0][0];
+      out += '<span class="' + (q === '"' || q === "'" ? "tok-str" : "tok-com") + '">' + esc(m[0]) + "</span>";
       last = re.lastIndex;
     }
     return out + plain(src.slice(last));
   }
   function plain(s) {
-    return esc(s).replace(/\b[A-Za-z_]\w*\b/g, function (w) {
+    return esc(s).replace(/\$[A-Za-z_]\w*|\b[A-Za-z_]\w*\b/g, function (w) {
+      if (w[0] === "$") return '<span class="tok-var">' + w + "</span>";
       if (KW.test(w)) return '<span class="tok-kw">' + w + "</span>";
       if (TYPE.test(w)) return '<span class="tok-type">' + w + "</span>";
       return w;
     });
   }
+
+  // Code may be written raw inside <script type="text/plain"> so it needs no HTML escaping.
+  document.querySelectorAll('.code > script[type="text/plain"]').forEach(function (s) {
+    var pre = document.createElement("pre");
+    pre.textContent = s.textContent;
+    s.parentNode.replaceChild(pre, s);
+  });
 
   document.querySelectorAll(".code pre").forEach(function (pre) {
     var raw = pre.textContent.replace(/^\n/, "");

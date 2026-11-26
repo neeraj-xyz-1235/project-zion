@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managing Software Projects</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">SE Notes</a></div>
+  <div class="sub">Unit 5 · Project Management</div>
+  <div class="pages">
+    <a href="unit-1.html">Unit 1</a>
+    <a href="unit-2.html">Unit 2</a>
+    <a href="unit-3.html">Unit 3</a>
+    <a href="unit-4.html">Unit 4</a>
+    <a class="on" href="unit-5.html">Unit 5</a>
+    <a href="unit-6.html">Unit 6</a>
+  </div>
+  <ol>
+    <li><a href="#pm">1. Project Management</a></li>
+    <li><a href="#spectrum">2. The Management Spectrum (4 P's)</a></li>
+    <li><a href="#metrics">3. Software Metrics</a></li>
+    <li><a href="#mmi">4. Measure, Metric, Indicator</a></li>
+    <li><a href="#domains">5. Metric Domains</a></li>
+    <li><a href="#measurement">6. Direct vs Indirect Measures</a></li>
+    <li><a href="#size">7. Size-oriented Metrics</a></li>
+    <li><a href="#fp">8. Function-oriented Metrics</a></li>
+    <li><a href="#quality">9. Metrics for Software Quality</a></li>
+    <li><a href="#planning">10. Software Project Planning</a></li>
+    <li><a href="#scope">11. Software Scope</a></li>
+    <li><a href="#clss">12. Case Study: CLSS</a></li>
+    <li><a href="#resources">13. Resources</a></li>
+    <li><a href="#estimation">14. Project Estimation</a></li>
+    <li><a href="#cocomo">15. COCOMO Model</a></li>
+    <li><a href="#equation">16. The Software Equation</a></li>
+    <li><a href="#oo-est">17. Estimation for OO Projects</a></li>
+    <li><a href="#makebuy">18. Make/Buy Decision</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 5: Managing Software Projects</h1>
+  <p>The 4 P's, software metrics (LOC and function points), quality metrics, project planning and scope, resources, and estimation with COCOMO and the software equation.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="pm">
+  <h2><span class="num">1</span>Project Management</h2>
+  <div class="def"><strong>Project management</strong> is the discipline of <strong>planning, organising and managing resources</strong> to successfully complete specific project goals and objectives.</div>
+  <p>Its main challenge is to achieve <strong>all</strong> the project goals within constraints of scope, time, cost and quality.</p>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="spectrum">
+  <h2><span class="num">2</span>The Management Spectrum: the 4 P's</h2>
+  <div class="def">The <strong>management spectrum</strong> describes how to make a software project successful by focusing on the <strong>four P's: People, Product, Process and Project</strong>. The project manager must control all four for the project to flow smoothly.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>P</th><th>Meaning</th></tr>
+    <tr><td><strong>People</strong></td><td>Motivated, highly skilled people, from managers and developers to customers and end users, but mainly the developers. The most important element of a successful project.</td></tr>
+    <tr><td><strong>Product</strong></td><td>The software to be built. Its <strong>objectives and scope</strong> must be set, alternative solutions considered, and technical and management constraints identified. Without this, you can't make sensible estimates of cost, risk, tasks or schedule.</td></tr>
+    <tr><td><strong>Process</strong></td><td>Gives the <strong>framework</strong> from which a full plan for development can be built.</td></tr>
+    <tr><td><strong>Project</strong></td><td>Everything in the whole development effort. To avoid failure, the manager must heed warning signs and take a common-sense approach to planning, monitoring and controlling.</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember the order:</strong> People → Product → Process → Project.</div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="metrics">
+  <h2><span class="num">3</span>Software Metrics</h2>
+  <div class="def"><strong>Software metrics</strong> are a broad range of <strong>measurements of computer software</strong>, applied to the process and product to <strong>improve them continuously</strong>, assess the quality of work products, and support decision-making.</div>
+  <p>In project management we mainly care about:</p>
+  <ul>
+    <li><strong>Productivity:</strong> software output as a function of effort and time.</li>
+    <li><strong>Quality:</strong> how "fit for use" the work products are.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="mmi">
+  <h2><span class="num">4</span>Measure, Measurement, Metric &amp; Indicator</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Term</th><th>Definition</th><th>Example</th></tr>
+    <tr><td><strong>Measure</strong></td><td>A <strong>quantitative indication</strong> of the size, amount or capacity of some attribute. One data point.</td><td>12 errors found in one module review</td></tr>
+    <tr><td><strong>Measurement</strong></td><td>The <strong>act</strong> of determining a measure, by collecting one or more data points.</td><td>Counting errors in every review</td></tr>
+    <tr><td><strong>Metric</strong></td><td>A quantitative measure of the <strong>degree</strong> to which a system or process has an attribute. It <strong>relates</strong> individual measures.</td><td>Average errors per review, errors per KLOC</td></tr>
+    <tr><td><strong>Indicator</strong></td><td>A metric (or combination) that gives <strong>insight</strong> so the manager can adjust the process, project or product.</td><td>"Error rate is rising, so add more reviews"</td></tr>
+  </table></div>
+<div class="tree">Measure ──collected by──▶ Measurement ──related into──▶ Metric ──gives──▶ Indicator</div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="domains">
+  <h2><span class="num">5</span>Metrics in the Process and Project Domains</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Metric type</th><th>Measures</th><th>Used for</th></tr>
+    <tr><td><strong>Product metrics</strong></td><td>Characteristics of the software product: <strong>size and complexity</strong>, <strong>quality and reliability</strong>. Can be computed at each SDLC stage.</td><td>Judging the product itself</td></tr>
+    <tr><td><strong>Process metrics</strong></td><td>Characteristics of the <strong>development process</strong>: methods, techniques, tools (e.g. how efficient fault detection is).</td><td>Long-term process improvement</td></tr>
+    <tr><td><strong>Project metrics</strong></td><td>Used by the manager and team to adapt workflow and technical activities. Measure inputs (resources), outputs (deliverables) and results (effectiveness).</td><td>Avoiding delays, reducing risk, tracking quality as the project runs</td></tr>
+  </table></div>
+  <p>As project quality improves, errors fall, and so do time and cost.</p>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="measurement">
+  <h2><span class="num">6</span>Software Measurement: Direct vs Indirect</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Direct measures</th><th>Indirect measures</th></tr>
+    <tr><td>Measured straight away</td><td>Derived from other measures</td></tr>
+    <tr><td>Process: <strong>cost and effort</strong>. Product: <strong>lines of code (LOC)</strong>, execution speed, memory size, defects reported over a period</td><td><strong>Functionality, quality, complexity</strong>, efficiency, reliability, maintainability and other "-ilities"</td></tr>
+  </table></div>
+  <p>Measurement approaches: <strong>size-oriented</strong>, <strong>function-oriented</strong> and <strong>quality</strong> metrics.</p>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="size">
+  <h2><span class="num">7</span>Size-oriented Metrics</h2>
+  <div class="def"><strong>Size-oriented metrics</strong> normalise quality and productivity measures by the <strong>size of the software</strong>, usually in <strong>lines of code (LOC or KLOC)</strong>.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Project</th><th>LOC</th><th>Effort (person-months)</th><th>Cost ($000)</th><th>Pages of doc.</th><th>Errors</th><th>Defects</th><th>People</th></tr>
+    <tr><td>alpha</td><td>12,100</td><td>24</td><td>168</td><td>365</td><td>134</td><td>29</td><td>3</td></tr>
+    <tr><td>beta</td><td>27,200</td><td>62</td><td>440</td><td>1224</td><td>321</td><td>86</td><td>5</td></tr>
+    <tr><td>gamma</td><td>20,200</td><td>43</td><td>314</td><td>1050</td><td>256</td><td>64</td><td>6</td></tr>
+  </table></div>
+  <p><strong>Reading project alpha:</strong> 12,100 LOC built with 24 person-months of effort at $168,000. 365 pages of documentation; 134 errors found before release; 29 defects found by customers in the first year; 3 people worked on it.</p>
+  <h3>Metrics derived from it</h3>
+  <ul>
+    <li>Errors per KLOC · Defects per KLOC · $ per LOC · Pages of documentation per KLOC</li>
+    <li>Errors per person-month · LOC per person-month · $ per page of documentation</li>
+  </ul>
+  <h3>Worked example: project alpha<span class="tag add">not in slides</span></h3>
+<div class="tree">KLOC              = 12.1
+Errors per KLOC   = 134 / 12.1     ≈ 11.07
+Defects per KLOC  = 29 / 12.1      ≈ 2.40
+$ per LOC         = 168000 / 12100 ≈ $13.88
+Pages per KLOC    = 365 / 12.1     ≈ 30.2
+LOC per person-month = 12100 / 24  ≈ 504</div>
+  <div class="pc">
+    <div class="pros"><h4>Pros of LOC<span class="tag add">not in slides</span></h4><ul>
+      <li>Easy to count</li>
+      <li>Lots of existing data and models use it</li>
+    </ul></div>
+    <div class="cons"><h4>Cons of LOC<span class="tag add">not in slides</span></h4><ul>
+      <li>Depends on the programming language</li>
+      <li>Penalises short, well-designed programs</li>
+      <li>Hard to estimate before coding</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="fp">
+  <h2><span class="num">8</span>Function-oriented Metrics (Function Points)</h2>
+  <div class="def"><strong>Function-oriented metrics</strong> use a measure of the <strong>functionality</strong> delivered by the software, the <strong>function point (FP)</strong>. Functionality can't be measured directly, so it's derived from countable direct measures of the <strong>information domain</strong>.</div>
+  <h3>Five information domain values</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Value</th><th>What is counted</th></tr>
+    <tr><td><strong>Number of user inputs</strong></td><td>Each input that supplies distinct application data</td></tr>
+    <tr><td><strong>Number of user outputs</strong></td><td>Each output giving application information: reports, screens, error messages</td></tr>
+    <tr><td><strong>Number of user inquiries</strong></td><td>Each distinct online input that produces an immediate online response</td></tr>
+    <tr><td><strong>Number of files</strong></td><td>Each logical master file (a logical grouping of data)</td></tr>
+    <tr><td><strong>Number of external interfaces</strong></td><td>All machine-readable interfaces used to send information to another system</td></tr>
+  </table></div>
+  <h3>Weighting factors</h3>
+  <p>Each count is graded <strong>simple, average or complex</strong> and multiplied by its weight:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Measurement parameter</th><th>Count</th><th></th><th>Simple</th><th>Average</th><th>Complex</th><th></th></tr>
+    <tr><td>Number of user inputs</td><td>__</td><td>×</td><td>3</td><td>4</td><td>6</td><td>= __</td></tr>
+    <tr><td>Number of user outputs</td><td>__</td><td>×</td><td>4</td><td>5</td><td>7</td><td>= __</td></tr>
+    <tr><td>Number of user inquiries</td><td>__</td><td>×</td><td>3</td><td>4</td><td>6</td><td>= __</td></tr>
+    <tr><td>Number of files</td><td>__</td><td>×</td><td>7</td><td>10</td><td>15</td><td>= __</td></tr>
+    <tr><td>Number of external interfaces</td><td>__</td><td>×</td><td>5</td><td>7</td><td>10</td><td>= __</td></tr>
+    <tr><td><strong>Count total</strong></td><td></td><td></td><td></td><td></td><td></td><td>Σ</td></tr>
+  </table></div>
+  <div class="note">The slide's table mislabels two rows: it lists "Number of inquiries" twice and leaves out external interfaces. The standard weights are shown above: <strong>files 7/10/15</strong> and <strong>external interfaces 5/7/10</strong>.</div>
+  <h3>Computing FP<span class="tag add">not in slides</span></h3>
+  <div class="decl">FP = count total × [0.65 + 0.01 × Σ(Fi)]</div>
+  <p>The <strong>Fi</strong> (i = 1 to 14) are <strong>value adjustment factors</strong>, each rated 0 (no influence) to 5 (essential): questions such as "Is backup required?", "Is performance critical?", "Is the code designed to be reusable?".</p>
+  <h3>Worked example<span class="tag add">not in slides</span></h3>
+<div class="tree">Inputs 3 (avg)      3 × 4  = 12
+Outputs 2 (avg)     2 × 5  = 10
+Inquiries 2 (avg)   2 × 4  =  8
+Files 1 (avg)       1 × 10 = 10
+Interfaces 4 (avg)  4 × 7  = 28
+                    count total = 68
+Σ(Fi) = 46   →   FP = 68 × (0.65 + 0.46) = 68 × 1.11 ≈ 75.5</div>
+  <h3>LOC vs FP<span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>LOC (size-oriented)</th><th>FP (function-oriented)</th></tr>
+    <tr><td>Counts code</td><td>Counts functionality</td></tr>
+    <tr><td>Language-dependent</td><td>Language-independent</td></tr>
+    <tr><td>Known only after coding</td><td>Can be estimated from requirements</td></tr>
+  </table></div>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="quality">
+  <h2><span class="num">9</span>Metrics for Software Quality</h2>
+  <p>The main goal of software engineering is <strong>high-quality software</strong>. Quality factors look at software from three points of view (<strong>McCall's quality triangle</strong>):</p>
+<div class="tree">              PRODUCT REVISION
+        (maintainability, flexibility,
+                 testability)
+                     ▲
+                    ╱ ╲
+                   ╱   ╲
+PRODUCT TRANSITION ─────── PRODUCT OPERATION
+(portability, reusability,  (correctness, reliability,
+ interoperability)           usability, integrity, efficiency)</div>
+  <ul>
+    <li><strong>Product operation:</strong> using it.</li>
+    <li><strong>Product revision:</strong> changing it.</li>
+    <li><strong>Product transition:</strong> moving it to a different environment (porting).</li>
+  </ul>
+  <h3>How the quality framework relates to the process</h3>
+  <ul>
+    <li>Identify which qualities matter (beyond functional correctness and performance).</li>
+    <li>Maintainability and portability have big cost impact.</li>
+    <li>Quantitatively check progress against the quality goals.</li>
+    <li>Quality analysts take part throughout development, and use signs of poor quality to decide which standards to enforce in future.</li>
+  </ul>
+  <h3>Measuring quality</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Attribute</th><th>Definition</th><th>Measure</th></tr>
+    <tr><td><strong>Correctness</strong></td><td>Degree to which the software performs its required function</td><td><strong>Defects per KLOC</strong></td></tr>
+    <tr><td><strong>Maintainability</strong></td><td>Ease of correcting, adapting or enhancing the program (an indirect measure)</td><td><strong>MTTC</strong> (mean time to change): time to analyse the request, design, implement, test and distribute the change</td></tr>
+    <tr><td><strong>Integrity</strong></td><td>Ability to withstand attacks on security (hackers, viruses)</td><td><strong>Integrity = Σ [1 − threat × (1 − security)]</strong></td></tr>
+    <tr><td><strong>Usability</strong></td><td>User-friendliness</td><td>Skill needed to learn it · time to become efficient · productivity gain · users' attitude</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Threat</strong> = probability that an attack of a specific type occurs within a given time.</li>
+    <li><strong>Security</strong> = probability that an attack of that type is repelled.</li>
+  </ul>
+  <h3>Integrity example<span class="tag add">not in slides</span></h3>
+<div class="tree">threat = 0.25, security = 0.95
+integrity = 1 − 0.25 × (1 − 0.95) = 1 − 0.0125 = 0.9875</div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="planning">
+  <h2><span class="num">10</span>Software Project Planning</h2>
+  <div class="def"><strong>Software project planning</strong> provides a framework for the manager to make reasonable <strong>estimates of resources, cost and schedule</strong>. Estimation begins with the <strong>scope</strong>: until the scope is bounded, no meaningful estimate is possible.</div>
+  <h3>How estimation proceeds</h3>
+  <ol>
+    <li>Describe and bound the <strong>scope</strong>.</li>
+    <li><strong>Decompose</strong> the problem into smaller problems.</li>
+    <li>Estimate each one using <strong>historical data and experience</strong>.</li>
+    <li>Consider <strong>complexity and risk</strong> before the final estimate.</li>
+  </ol>
+  <h3>Steps of planning</h3>
+<div class="tree">Define project scope → Estimation → Risk analysis → Scheduling → Control strategy
+                                                                      │
+                                                                      ▼
+                                                      SOFTWARE PROJECT PLAN</div>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="scope">
+  <h2><span class="num">11</span>Software Scope</h2>
+  <div class="def"><strong>Software scope</strong> describes the <strong>functions, performance and constraints</strong> of the software to be built.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Part</th><th>Meaning</th></tr>
+    <tr><td><strong>Functions</strong></td><td>What the software does. They're evaluated and refined, because cost and schedule estimates are function-oriented.</td></tr>
+    <tr><td><strong>Performance</strong></td><td>Processing and response-time requirements.</td></tr>
+    <tr><td><strong>Constraints</strong></td><td>Limits from external hardware, available memory or existing systems.</td></tr>
+  </table></div>
+  <h3>Obtaining the scope: three sets of questions</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Set</th><th>Focus</th><th>Example questions</th></tr>
+    <tr><td><strong>1. Context-free</strong></td><td>Customer, overall goals and benefits</td><td>Who is behind the request? Who will use the solution? What's the economic benefit? Is there another source for the solution?</td></tr>
+    <tr><td><strong>2. Problem understanding</strong></td><td>The problem, and the customer's view of a solution</td><td>What does "good" output look like? What problems will it solve? Can you show me the environment it'll run in? Any special performance issues or constraints?</td></tr>
+    <tr><td><strong>3. Meta-questions</strong></td><td>How effective the meeting itself is</td><td>Are you the right person to answer? Are your answers official? Are my questions relevant? Am I asking too many? Should anyone else be asked? Is there anything else I should ask?</td></tr>
+  </table></div>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="clss">
+  <h2><span class="num">12</span>Scoping Case Study: Conveyor Line Sorting System (CLSS)</h2>
+  <p>The <strong>CLSS</strong> sorts boxes moving along a conveyor line. Each box has a <strong>bar code</strong> with a part number and is sorted into one of <strong>six bins</strong> at the end of the line. Boxes pass a sorting station with a bar code reader and a PC, which drives a <strong>shunt</strong> that pushes boxes into bins. Boxes arrive in random order, evenly spaced, and the line moves at 5 feet per minute.</p>
+<div class="tree">Conveyor ──▶ [Bar code reader] ──▶ ... ──▶ [Shunt] ──▶ Bins 1 2 3 4 5 6
+                    │                           ▲
+                    ▼                           │ control signal
+               Sorting station PC ─────────────┘
+                    ▲
+             Pulse tachometer (line speed)</div>
+  <h3>Further requirements</h3>
+  <ul>
+    <li>Read bar code input at intervals that match the line speed.</li>
+    <li>Decode bar code data into box identification format.</li>
+    <li>Look up the part number in a database (max 1000 entries) to find the right bin.</li>
+    <li>Pass the bin location to the shunt.</li>
+    <li>Keep a record of each box's destination for later recovery and reporting.</li>
+    <li>Read a pulse tachometer to synchronise the shunt's control signal with the box's position.</li>
+  </ul>
+  <h3>Decomposition: the functions extracted</h3>
+  <p>Read bar code input · read pulse tachometer · decode part code data · do database look-up · determine bin location · produce control signal for shunt · maintain record of box destinations.</p>
+  <ul>
+    <li><strong>Performance:</strong> each box must be processed before the next one reaches the reader.</li>
+    <li><strong>Constraints:</strong> the hardware (bar code reader, shunt, PC), available memory, and the line configuration (evenly spaced boxes).</li>
+  </ul>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="resources">
+  <h2><span class="num">13</span>Resources</h2>
+  <div class="def">The second planning task is estimating the <strong>resources</strong> needed: <strong>human resources</strong>, <strong>reusable software components</strong> and the <strong>development environment</strong> (hardware and software tools).</div>
+<div class="tree">              ╱╲
+             ╱  ╲          People (human resources)
+            ╱────╲
+           ╱      ╲        Reusable software components
+          ╱────────╲
+         ╱          ╲      Environment (hardware + software tools)
+        ╱────────────╲</div>
+  <h3>1. Human resources</h3>
+  <p>Evaluate the scope and choose the skills needed, both by position (manager, senior engineer) and specialty (e.g. database engineer). The number of people depends on the estimated effort in person-months.</p>
+  <h3>2. Reusable software resources</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Category</th><th>Meaning</th><th>Risk</th></tr>
+    <tr><td><strong>Off-the-shelf components</strong></td><td>Existing software bought from a third party or built internally, usable with <strong>no modification</strong></td><td>Low</td></tr>
+    <tr><td><strong>Full-experience components</strong></td><td>Past code is similar, and the team has <strong>full experience</strong> in the area</td><td>Acceptable</td></tr>
+    <tr><td><strong>Partial-experience components</strong></td><td>Related code needs <strong>substantial modification</strong>, and the team has limited experience</td><td>High</td></tr>
+    <tr><td><strong>New components</strong></td><td>Must be built <strong>from scratch</strong></td><td>-</td></tr>
+  </table></div>
+  <h3>Guidelines for using reusable components</h3>
+  <ol>
+    <li>If <strong>off-the-shelf</strong> components meet the requirements, <strong>acquire them</strong>. That's almost always cheaper than building, with low risk.</li>
+    <li>If <strong>full-experience</strong> components are available, modification and integration risks are acceptable, so plan to use them.</li>
+    <li>If only <strong>partial-experience</strong> components exist, analyse carefully. Heavy modification is high-risk and can cost <strong>more than building new</strong>.</li>
+  </ol>
+  <h3>3. Environmental resources</h3>
+  <p>The hardware and software tools (the software engineering environment) needed to build the project. The planner must book a time window for them.</p>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="estimation">
+  <h2><span class="num">14</span>Software Project Estimation</h2>
+  <div class="def"><strong>Software project estimation</strong> predicts the <strong>cost and effort</strong> needed to build the software.</div>
+  <h3>Four options for reliable estimates</h3>
+  <ol>
+    <li><strong>Delay estimation until late in the project.</strong> You'd get 100% accuracy after it's finished, but that's not practical.</li>
+    <li><strong>Base estimates on similar completed projects.</strong> This works if the new project and conditions (customer, business, deadlines) are similar.</li>
+    <li><strong>Use decomposition techniques.</strong></li>
+    <li><strong>Use empirical estimation models.</strong></li>
+  </ol>
+  <p>Options 3 and 4 are the practical approaches, and they work best together.</p>
+  <h3>Decomposition techniques</h3>
+  <p>A <strong>"divide and conquer"</strong> approach: break the project into major functions and engineering activities, and estimate cost and effort step by step (by LOC, by FP, or by process task).</p>
+  <h3>Empirical estimation models</h3>
+  <p>Based on <strong>historical data</strong>, in the form:</p>
+  <div class="decl">d = f(vi)</div>
+  <p>where <strong>d</strong> is an estimated value (effort, cost, duration) and <strong>vi</strong> are independent parameters (estimated LOC or FP).</p>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="cocomo">
+  <h2><span class="num">15</span>The COCOMO Model</h2>
+  <div class="def"><strong>COCOMO (COnstructive COst MOdel)</strong>, by Barry Boehm, is an <strong>empirical model</strong> that estimates <strong>effort, development time and staff</strong> from the size of the software in <strong>KLOC</strong>.</div>
+  <h3>Three models</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Model</th><th>Effort is a function of</th></tr>
+    <tr><td><strong>1. Basic COCOMO</strong></td><td>Program size (estimated LOC) only</td></tr>
+    <tr><td><strong>2. Intermediate COCOMO</strong></td><td>Size plus <strong>cost drivers</strong> (assessments of product, hardware, personnel and project attributes)</td></tr>
+    <tr><td><strong>3. Advanced (Detailed) COCOMO</strong></td><td>Everything in Intermediate, plus each cost driver's effect on <strong>each phase</strong> (analysis, design…)</td></tr>
+  </table></div>
+  <h3>Three classes (modes) of project</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Mode</th><th>Description</th><th>Example</th></tr>
+    <tr><td><strong>Organic</strong></td><td>Small, simple project; small experienced team; flexible requirements</td><td>Thermal analysis program</td></tr>
+    <tr><td><strong>Semi-detached</strong></td><td>Medium size and complexity; mixed-experience team; mix of rigid and flexible requirements</td><td>Transaction processing system</td></tr>
+    <tr><td><strong>Embedded</strong></td><td>Must work within tight hardware, software and operational constraints</td><td>Aircraft flight control software</td></tr>
+  </table></div>
+  <h3>Basic COCOMO equations</h3>
+  <div class="decl">E = ab × (KLOC)^bb        effort in person-months
+D = cb × (E)^db           development time in months
+N = E / D                 average number of people</div>
+  <div class="table-wrap"><table>
+    <tr><th>Project</th><th>ab</th><th>bb</th><th>cb</th><th>db</th></tr>
+    <tr><td>Organic</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td></tr>
+    <tr><td>Semi-detached</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td></tr>
+    <tr><td>Embedded</td><td>3.6</td><td>1.20</td><td>2.5</td><td>0.32</td></tr>
+  </table></div>
+  <div class="note">The slide gives organic ab as <strong>24</strong>. It's <strong>2.4</strong> (the decimal point is missing).</div>
+  <h3>Intermediate COCOMO</h3>
+  <div class="decl">E = ai × (KLOC)^bi × EAF
+D = cb × (E)^db
+N = E / D</div>
+  <div class="table-wrap"><table>
+    <tr><th>Project</th><th>ai</th><th>bi</th></tr>
+    <tr><td>Organic</td><td>3.2</td><td>1.05</td></tr>
+    <tr><td>Semi-detached</td><td>3.0</td><td>1.12</td></tr>
+    <tr><td>Embedded</td><td>2.8</td><td>1.20</td></tr>
+  </table></div>
+  <p><strong>EAF (Effort Adjustment Factor)</strong> = the product of 15 cost-driver ratings (product, hardware, personnel and project attributes), typically 0.9 to 1.4.<span class="tag add">not in slides</span></p>
+  <div class="note">The slide writes <code>E = ai * KLOC * bi * EAF</code>. The size is raised to a power: <strong>E = ai × (KLOC)<sup>bi</sup> × EAF</strong>.</div>
+  <h3>Worked example: basic, organic, 32 KLOC<span class="tag add">not in slides</span></h3>
+<div class="tree">E = 2.4 × (32)^1.05 = 2.4 × 38.0 ≈ 91 person-months
+D = 2.5 × (91)^0.38 = 2.5 × 5.56 ≈ 13.9 months
+N = 91 / 13.9       ≈ 6.5 → about 7 people</div>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="equation">
+  <h2><span class="num">16</span>The Software Equation</h2>
+  <div class="def">The <strong>software equation</strong> (Putnam) is a <strong>dynamic multivariable model</strong> that assumes a specific <strong>distribution of effort</strong> over the life of a project.</div>
+  <div class="decl">E = [ LOC × B^0.333 / P ]^3 × ( 1 / t^4 )</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Symbol</th><th>Meaning</th></tr>
+    <tr><td><strong>E</strong></td><td>Effort in person-months or person-years</td></tr>
+    <tr><td><strong>t</strong></td><td>Project duration in months or years</td></tr>
+    <tr><td><strong>B</strong></td><td>Special skills factor: 0.16 for small programs (5–15 KLOC), 0.39 for programs over 70 KLOC</td></tr>
+    <tr><td><strong>P</strong></td><td><strong>Productivity parameter</strong></td></tr>
+  </table></div>
+  <h3>P reflects</h3>
+  <p>Overall process maturity and management practices · how far good SE practices are used · the level of programming language · the state of the software environment · the team's skills and experience · the application's complexity.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Software type</th><th>Typical P</th></tr>
+    <tr><td>Real-time embedded</td><td>2,000</td></tr>
+    <tr><td>Telecom and systems software</td><td>10,000</td></tr>
+    <tr><td>Scientific software</td><td>12,000</td></tr>
+    <tr><td>Business systems</td><td>28,000</td></tr>
+  </table></div>
+  <p>Because effort varies with 1/t<sup>4</sup>, squeezing the schedule a little raises effort a lot.<span class="tag add">not in slides</span></p>
+</section>
+
+<!-- 17 -->
+<section class="topic" id="oo-est">
+  <h2><span class="num">17</span>Estimation for Object-Oriented Projects</h2>
+  <div class="def">The <strong>Object-Oriented Project Size Estimation (Oopsize)</strong> technique predicts how much time is needed to <strong>design, code and test each object</strong>.</div>
+  <ul>
+    <li>Objects are described in a class model (e.g. in Rational Rose): object names, attributes, methods and method parameters.</li>
+    <li>Oopsize reads the class model, calculates <strong>point values</strong> for each object, and plugs them into a <strong>predictive equation</strong> to estimate each object's build time.</li>
+    <li>The equation's parameters start from industry averages and can be tuned to your organisation's own experience.</li>
+  </ul>
+</section>
+
+<!-- 18 -->
+<section class="topic" id="makebuy">
+  <h2><span class="num">18</span>Make/Buy Decision<span class="tag add">not in slides</span></h2>
+  <div class="note">The slide titled "Make/Buy decision" contains unrelated text about mining software repositories. This section gives the standard make/buy content from the textbook.</div>
+  <div class="def">The <strong>make/buy decision</strong> is choosing whether to <strong>build</strong> the software in-house, <strong>reuse</strong> existing components, <strong>buy</strong> an off-the-shelf product, or <strong>contract</strong> the work out, based on cost, time and risk.</div>
+  <h3>Options</h3>
+  <ul>
+    <li><strong>Build</strong> the system from scratch.</li>
+    <li><strong>Reuse</strong> existing partial-experience components.</li>
+    <li><strong>Buy</strong> an available product and modify it.</li>
+    <li><strong>Contract</strong> development to an outside vendor.</li>
+  </ul>
+  <h3>Decision tree method</h3>
+  <p>Draw each option as a branch with possible outcomes (e.g. simple or difficult), each with a probability and cost. Then compute:</p>
+  <div class="decl">expected cost = Σ (path probability)i × (estimated path cost)i</div>
+<div class="tree">Build ──┬─ simple (0.30)    → $380K
+        └─ difficult (0.70) → $450K
+Expected cost(build) = 0.30 × 380 + 0.70 × 450 = 114 + 315 = $429K</div>
+  <p>Do the same for each option, then pick the lowest expected cost, also weighing delivery date, support quality and risk.</p>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring MVC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">AJP Notes</a></div>
+  <div class="sub">Unit 5 · Spring</div>
+  <div class="pages">
+    <a href="unit-1-1.html">1.1</a>
+    <a href="unit-1-2.html">1.2</a>
+    <a href="unit-2-1.html">2.1</a>
+    <a href="unit-2-2.html">2.2</a>
+    <a href="unit-2-3.html">2.3</a>
+    <a href="unit-3-1.html">3.1</a>
+    <a href="unit-3-2.html">3.2</a>
+    <a href="unit-4-1.html">4.1</a>
+    <a href="unit-4-2.html">4.2</a>
+    <a href="unit-5-1.html">5.1</a>
+    <a href="unit-5-2.html">5.2</a>
+    <a class="on" href="unit-5-3.html">5.3</a>
+    <a href="unit-6-1.html">6.1</a>
+    <a href="unit-6-2.html">6.2</a>
+  </div>
+  <ol>
+    <li><a href="#mvc">1. Spring MVC</a></li>
+    <li><a href="#components">2. Model, View, Controller</a></li>
+    <li><a href="#flow">3. Flow of Spring Web MVC</a></li>
+    <li><a href="#advantages">4. Advantages</a></li>
+    <li><a href="#steps">5. Steps to Create the Example</a></li>
+    <li><a href="#model-demo">6. Passing Data to the View</a></li>
+    <li><a href="#annotations">7. Spring MVC Annotations</a></li>
+    <li><a href="#views">8. View Technologies</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 5.3: Spring MVC</h1>
+  <p>Spring's web framework: the Model-View-Controller roles, how DispatcherServlet routes a request, its advantages, and a complete first program.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="mvc">
+  <h2><span class="num">1</span>Spring MVC</h2>
+  <div class="def"><strong>Spring MVC</strong> is a Java framework for building <strong>web applications</strong> that follows the <strong>Model-View-Controller</strong> design pattern. It includes all the core Spring features, such as IoC and dependency injection.</div>
+  <ul>
+    <li>It implements MVC through the <strong>DispatcherServlet</strong>, a class that receives every incoming request and maps it to the right resource: controllers, models and views.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="components">
+  <h2><span class="num">2</span>Spring Web Model-View-Controller</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Component</th><th>Role</th></tr>
+    <tr><td><strong>Model</strong></td><td>Contains the <strong>data</strong> of the application: a single object or a collection of objects.</td></tr>
+    <tr><td><strong>Controller</strong></td><td>Contains the <strong>business logic</strong>. A class is marked as a controller with <code>@Controller</code>.</td></tr>
+    <tr><td><strong>View</strong></td><td>Shows the information in a particular format. Usually <strong>JSP + JSTL</strong>, though Spring also supports Apache Velocity, Thymeleaf and FreeMarker.</td></tr>
+    <tr><td><strong>Front Controller</strong></td><td>The <strong>DispatcherServlet</strong>. It receives every request and manages the flow of the application.</td></tr>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="flow">
+  <h2><span class="num">3</span>Flow of Spring Web MVC</h2>
+<div class="tree">           ① request
+Browser ─────────────▶ DispatcherServlet (Front Controller)
+                          │         ② asks HandlerMapping
+                          │            "which controller?"
+                          ▼
+                       Controller ── ③ returns ModelAndView
+                          │
+                          ▼
+                    DispatcherServlet ── ④ asks ViewResolver
+                          │                 "which view file?"
+                          ▼
+                        View (JSP) ── ⑤ renders the model
+Browser ◀────────────── ⑥ response (HTML)</div>
+  <ol>
+    <li>Every incoming request is intercepted by the <strong>DispatcherServlet</strong>, the front controller.</li>
+    <li>The DispatcherServlet gets the matching <strong>handler mapping</strong> from the XML file (or annotations) and forwards the request to the <strong>controller</strong>.</li>
+    <li>The controller returns a <strong>ModelAndView</strong> object (data plus a view name).</li>
+    <li>The DispatcherServlet checks the <strong>view resolver</strong> entry and calls the specified view component.</li>
+    <li>The view renders the data, and the response goes back to the browser.</li>
+  </ol>
+  <div class="tip"><strong>Remember the order:</strong> DispatcherServlet → HandlerMapping → Controller → ModelAndView → ViewResolver → View.</div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="advantages">
+  <h2><span class="num">4</span>Advantages of Spring MVC</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Advantage</th><th>Explanation</th></tr>
+    <tr><td><strong>Separate roles</strong></td><td>Each role (model, controller, command object, view resolver, DispatcherServlet, validator) is handled by a specialised object.</td></tr>
+    <tr><td><strong>Lightweight</strong></td><td>Uses a lightweight servlet container to develop and deploy.</td></tr>
+    <tr><td><strong>Powerful configuration</strong></td><td>Robust configuration for framework and application classes, with easy references across contexts (e.g. from controllers to business objects and validators).</td></tr>
+    <tr><td><strong>Rapid development</strong></td><td>Supports fast and parallel development.</td></tr>
+    <tr><td><strong>Reusable business code</strong></td><td>Use existing business objects instead of creating new ones.</td></tr>
+    <tr><td><strong>Easy to test</strong></td><td>JavaBean classes let you inject test data through setters.</td></tr>
+    <tr><td><strong>Flexible mapping</strong></td><td>Annotations make it easy to map and redirect pages.</td></tr>
+  </table></div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="steps">
+  <h2><span class="num">5</span>Steps to Create a Spring MVC Program</h2>
+  <ol>
+    <li>Load the Spring jar files, or add the Maven dependencies</li>
+    <li>Create the controller class</li>
+    <li>Add the controller's entry (DispatcherServlet) in web.xml</li>
+    <li>Define the beans in a separate XML file</li>
+    <li>Display the message in a JSP page</li>
+    <li>Start the server and deploy the project</li>
+  </ol>
+  <h3>Directory structure (Maven)</h3>
+<div class="tree">SpringMVC/
+├── pom.xml
+└── src/main/
+    ├── java/com/javatpoint/
+    │   └── HelloController.java
+    └── webapp/
+        ├── index.jsp
+        └── WEB-INF/
+            ├── web.xml
+            └── spring-servlet.xml</div>
+
+  <h3>1. Maven dependencies (pom.xml)</h3>
+<div class="code"><script type="text/plain">
+<dependencies>
+  <dependency>
+    <groupId>org.springframework</groupId>
+    <artifactId>spring-webmvc</artifactId>
+    <version>5.1.1.RELEASE</version>
+  </dependency>
+  <dependency>
+    <groupId>javax.servlet</groupId>
+    <artifactId>servlet-api</artifactId>
+    <version>3.0-alpha-1</version>
+  </dependency>
+</dependencies>
+<build>
+  <finalName>SpringMVC</finalName>
+</build>
+</script></div>
+  <div class="note">The slide writes the tags in lowercase (<code>&lt;groupid&gt;</code>, <code>&lt;artifactid&gt;</code>, <code>&lt;modelversion&gt;</code>). XML is case-sensitive, and Maven only recognises <code>groupId</code>, <code>artifactId</code>, <code>modelVersion</code> and <code>finalName</code>, written as above.</div>
+
+  <h3>2. Controller class</h3>
+  <p><code>@Controller</code> marks the class as a controller. <code>@RequestMapping</code> maps it to a URL.</p>
+<div class="code"><script type="text/plain">
+package com.javatpoint;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class HelloController {
+    @RequestMapping("/")
+    public String display() {
+        return "index";       // view name → index.jsp
+    }
+}
+</script></div>
+
+  <h3>3. web.xml: register the DispatcherServlet</h3>
+  <p>DispatcherServlet is declared as the front controller, and every request (<code>/</code>) is sent to it.</p>
+<div class="code"><script type="text/plain">
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app>
+  <display-name>SpringMVC</display-name>
+  <servlet>
+    <servlet-name>spring</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>spring</servlet-name>
+    <url-pattern>/</url-pattern>
+  </servlet-mapping>
+</web-app>
+</script></div>
+
+  <h3>4. spring-servlet.xml: define the beans</h3>
+  <p>The file is named <strong>&lt;servlet-name&gt;-servlet.xml</strong> and lives in <code>WEB-INF</code>. <code>context:component-scan</code> tells DispatcherServlet which package to search for controllers.</p>
+<div class="code"><script type="text/plain">
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xsi:schemaLocation="
+         http://www.springframework.org/schema/beans
+         http://www.springframework.org/schema/beans/spring-beans.xsd
+         http://www.springframework.org/schema/context
+         http://www.springframework.org/schema/context/spring-context.xsd
+         http://www.springframework.org/schema/mvc
+         http://www.springframework.org/schema/mvc/spring-mvc.xsd">
+
+  <context:component-scan base-package="com.javatpoint" />
+  <mvc:annotation-driven />
+
+  <!-- view resolver: "index" becomes /WEB-INF/views/index.jsp -->
+  <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+    <property name="prefix" value="/WEB-INF/views/" />
+    <property name="suffix" value=".jsp" />
+  </bean>
+</beans>
+</script></div>
+  <p>The <strong>InternalResourceViewResolver</strong> bean isn't on the slide.<span class="tag add">not in slides</span> It's needed when JSP files live in a folder: it turns the view name <code>"index"</code> into the real file path. Without it, the view must sit at the web root, as in the slide.</p>
+
+  <h3>5. index.jsp</h3>
+<div class="code"><script type="text/plain">
+<html>
+<body>
+  <p>Welcome to Spring MVC Tutorial</p>
+</body>
+</html>
+</script></div>
+
+  <h3>6. Start the server and deploy</h3>
+  <p>Run on Tomcat and open <code>http://localhost:8080/SpringMVC/</code>.</p>
+  <div class="out-label">Output</div>
+<div class="tree">Welcome to Spring MVC Tutorial</div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="model-demo">
+  <h2><span class="num">6</span>Passing Data to the View<span class="tag add">not in slides</span></h2>
+  <p>A controller puts data in the <strong>Model</strong>, and the JSP reads it with EL (<code>${...}</code>):</p>
+<div class="code"><script type="text/plain">
+@Controller
+public class GreetController {
+    @RequestMapping("/greet")
+    public String greet(@RequestParam("name") String name, Model model) {
+        model.addAttribute("msg", "Hello " + name);
+        return "greet";                     // greet.jsp
+    }
+}
+</script></div>
+<div class="code"><script type="text/plain">
+<!-- greet.jsp -->
+<html>
+<body>
+  <h2>${msg}</h2>
+</body>
+</html>
+</script></div>
+  <p><code>http://localhost:8080/SpringMVC/greet?name=Riya</code> shows <strong>Hello Riya</strong>.</p>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="annotations">
+  <h2><span class="num">7</span>Spring MVC Annotations<span class="tag add">not in slides</span></h2>
+  <div class="table-wrap"><table>
+    <tr><th>Annotation</th><th>Purpose</th></tr>
+    <tr><td>@Controller</td><td>Marks a class as a web controller</td></tr>
+    <tr><td>@RequestMapping("/path")</td><td>Maps a URL (any HTTP method) to a class or method</td></tr>
+    <tr><td>@GetMapping / @PostMapping</td><td>Shortcuts for GET and POST mappings</td></tr>
+    <tr><td>@RequestParam</td><td>Reads a query or form parameter</td></tr>
+    <tr><td>@PathVariable</td><td>Reads a value from the URL path, e.g. <code>/books/{name}</code></td></tr>
+    <tr><td>@ModelAttribute</td><td>Binds form fields to an object</td></tr>
+    <tr><td>@ResponseBody</td><td>Returns data directly (e.g. JSON) instead of a view</td></tr>
+  </table></div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="views">
+  <h2><span class="num">8</span>View Technologies</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Technology</th><th>Description</th></tr>
+    <tr><td><strong>JSP + JSTL</strong></td><td>The usual choice. JSTL (JSP Standard Tag Library) gives tags for conditions, loops, SQL and internationalisation, so less Java goes in the page.</td></tr>
+    <tr><td><strong>Apache Velocity</strong></td><td>An open-source Java template engine with its own <strong>Velocity Template Language (VTL)</strong>. Keeps presentation separate from business logic.</td></tr>
+    <tr><td><strong>Thymeleaf</strong></td><td>A server-side Java template engine that builds HTML pages. Works especially well with Spring Boot.</td></tr>
+    <tr><td><strong>FreeMarker</strong></td><td>An Apache Java template engine for generating HTML pages in MVC applications.</td></tr>
+  </table></div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

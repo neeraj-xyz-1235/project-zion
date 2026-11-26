@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk, Scheduling and SCM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">SE Notes</a></div>
+  <div class="sub">Unit 6 · Risk, Scheduling &amp; SCM</div>
+  <div class="pages">
+    <a href="unit-1.html">Unit 1</a>
+    <a href="unit-2.html">Unit 2</a>
+    <a href="unit-3.html">Unit 3</a>
+    <a href="unit-4.html">Unit 4</a>
+    <a href="unit-5.html">Unit 5</a>
+    <a class="on" href="unit-6.html">Unit 6</a>
+  </div>
+  <ol>
+    <li><a href="#risk">1. Risk</a></li>
+    <li><a href="#strategies">2. Reactive vs Proactive Strategies</a></li>
+    <li><a href="#types">3. Types of Risk</a></li>
+    <li><a href="#process">4. Risk Management Process</a></li>
+    <li><a href="#identification">5. Risk Identification</a></li>
+    <li><a href="#checklist">6. Risk Item Checklist</a></li>
+    <li><a href="#components">7. Risk Components &amp; Drivers</a></li>
+    <li><a href="#projection">8. Risk Projection (Risk Table)</a></li>
+    <li><a href="#impact">9. Assessing Risk Impact</a></li>
+    <li><a href="#rmmm">10. RMMM</a></li>
+    <li><a href="#scheduling">11. Project Scheduling</a></li>
+    <li><a href="#principles">12. Scheduling Principles</a></li>
+    <li><a href="#rigor">13. Degree of Rigor &amp; Task Sets</a></li>
+    <li><a href="#tss">14. Task Set Selector</a></li>
+    <li><a href="#network">15. Task Network</a></li>
+    <li><a href="#pert">16. PERT &amp; CPM</a></li>
+    <li><a href="#timeline">17. Timeline (Gantt) Charts</a></li>
+    <li><a href="#tracking">18. Tracking the Schedule</a></li>
+    <li><a href="#config">19. Software Configuration</a></li>
+    <li><a href="#scm">20. Software Configuration Management</a></li>
+    <li><a href="#sci">21. Software Configuration Items</a></li>
+    <li><a href="#baseline">22. Baselines</a></li>
+    <li><a href="#scm-process">23. The SCM Process</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 6: Risk Management, Scheduling &amp; SCM</h1>
+  <p>Identifying, analysing and controlling project risks (RMMM), scheduling and tracking with PERT/CPM and Gantt charts, and managing change with software configuration management.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="risk">
+  <h2><span class="num">1</span>Risk</h2>
+  <div class="def">A <strong>risk</strong> is a <strong>potential problem</strong>: it might happen, and it might not.</div>
+  <h3>Conceptual definition</h3>
+  <ul>
+    <li>Risk concerns <strong>future</strong> happenings.</li>
+    <li>Risk involves <strong>change</strong> (in mind, opinion, actions, places…).</li>
+    <li>Risk involves <strong>choice</strong>, and the uncertainty that choice brings.</li>
+  </ul>
+  <h3>Two characteristics of risk</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Characteristic</th><th>Meaning</th></tr>
+    <tr><td><strong>Uncertainty</strong></td><td>The risk may or may not happen; there are no 100% probable risks. (A 100% certain problem is a <strong>constraint</strong>, not a risk.)</td></tr>
+    <tr><td><strong>Loss</strong></td><td>If the risk becomes reality, unwanted consequences or losses occur.</td></tr>
+  </table></div>
+  <p>Risk can't be eliminated completely, but it can be <strong>minimised</strong>.</p>
+  <div class="def"><strong>Risk analysis and management</strong> are actions that help a software team <strong>understand and manage uncertainty</strong>: identify each risk, assess its probability, and estimate its impact.</div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="strategies">
+  <h2><span class="num">2</span>Reactive vs Proactive Risk Strategies</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Reactive</th><th>Proactive</th></tr>
+    <tr><td>"Don't worry, I'll think of something."</td><td>Follows formal risk management steps</td></tr>
+    <tr><td>Nothing is done until something goes wrong</td><td>Risks are identified and planned for <strong>before</strong> work starts</td></tr>
+    <tr><td>The team then rushes to fix it: <strong>fire fighting</strong>, <strong>crisis management</strong></td><td>Main aim is to <strong>avoid</strong> risks, with a <strong>contingency plan</strong> for unavoidable ones</td></tr>
+    <tr><td>Used by most software teams</td><td>The better strategy</td></tr>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="types">
+  <h2><span class="num">3</span>Types of Risk</h2>
+  <h3>By what they threaten</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Type</th><th>Threatens</th><th>Examples</th></tr>
+    <tr><td><strong>Project risk</strong></td><td>The <strong>project plan</strong>: schedule slips and cost rises</td><td>Budget, schedule, personnel, resource, customer and requirements problems</td></tr>
+    <tr><td><strong>Technical risk</strong></td><td>The <strong>quality and timeliness</strong> of the software; implementation may become difficult or impossible</td><td>Design, implementation, interface, verification and maintenance problems</td></tr>
+    <tr><td><strong>Business risk</strong></td><td>The <strong>viability</strong> of the software for the business</td><td>See the top five below</td></tr>
+  </table></div>
+  <h3>Top five business risks</h3>
+  <ol>
+    <li><strong>Market risk:</strong> building an excellent product nobody really wants.</li>
+    <li><strong>Sales risk:</strong> building a product the sales force doesn't know how to sell.</li>
+    <li><strong>Management risk:</strong> losing senior management support due to a change in focus or people.</li>
+    <li><strong>Budget risk:</strong> losing budget or personnel commitment.</li>
+    <li><strong>Strategic risk:</strong> building a product that no longer fits the company's business strategy.</li>
+  </ol>
+  <h3>By how predictable they are</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Type</th><th>Meaning</th></tr>
+    <tr><td><strong>Known risks</strong></td><td>Found by carefully evaluating the project plan, business and technical environment, and other reliable sources (e.g. an unrealistic delivery date).</td></tr>
+    <tr><td><strong>Predictable risks</strong></td><td>Extrapolated from past projects (e.g. staff turnover, poor communication with the customer, staff time lost to maintenance requests).</td></tr>
+    <tr><td><strong>Unpredictable risks</strong></td><td>Can happen, but are extremely hard to identify in advance.</td></tr>
+  </table></div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="process">
+  <h2><span class="num">4</span>Risk Management Process</h2>
+  <div class="def">The <strong>risk management process</strong> (the main risk-related tasks of a project manager) has four steps: <strong>identification, analysis, planning and monitoring</strong>.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Step</th><th>Activity</th></tr>
+    <tr><td><strong>1. Risk identification</strong></td><td>Identify the possible risks.</td></tr>
+    <tr><td><strong>2. Risk analysis</strong></td><td>Determine each risk's likelihood and consequences, and rank risks by probability and impact.</td></tr>
+    <tr><td><strong>3. Risk planning</strong></td><td>Plan how to manage the high-probability, high-impact risks.</td></tr>
+    <tr><td><strong>4. Risk monitoring</strong></td><td>Keep assessing risks and revise the mitigation plans.</td></tr>
+  </table></div>
+  <h3>Risk management paradigm</h3>
+<div class="tree">            IDENTIFY
+           ╱        ╲
+      CONTROL       ANALYZE
+          │   RISK   │
+       TRACK ─────── PLAN</div>
+  <p>A continuous cycle: Identify → Analyze → Plan → Track → Control → (back to Identify).</p>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="identification">
+  <h2><span class="num">5</span>Risk Identification</h2>
+  <div class="def"><strong>Risk identification</strong> is a systematic attempt to <strong>specify threats to the project plan</strong> (estimates, schedule, resources…). By identifying known and predictable risks, the manager can <strong>avoid them when possible and control them when necessary</strong>.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Category</th><th>Meaning</th></tr>
+    <tr><td><strong>Generic risks</strong></td><td>Potential threats to <strong>every</strong> software project.</td></tr>
+    <tr><td><strong>Product-specific risks</strong></td><td>Identified only by understanding the technology, people and environment of <strong>this</strong> project.</td></tr>
+  </table></div>
+  <p>A <strong>risk item checklist</strong> is used to identify risks. It focuses on a subset of known and predictable risks in these categories:</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Checklist category</th><th>Risks associated with</th></tr>
+    <tr><td><strong>Product size</strong></td><td>The overall size of the software to be built or modified</td></tr>
+    <tr><td><strong>Business impact</strong></td><td>Constraints imposed by management or the marketplace</td></tr>
+    <tr><td><strong>Customer characteristics</strong></td><td>The customer's sophistication and the developer's ability to communicate with them on time</td></tr>
+    <tr><td><strong>Process definition</strong></td><td>How well the software process is defined and followed</td></tr>
+    <tr><td><strong>Development environment</strong></td><td>Availability and quality of the tools used</td></tr>
+    <tr><td><strong>Technology to be built</strong></td><td>The system's complexity and the "newness" of its technology</td></tr>
+    <tr><td><strong>Staff size and experience</strong></td><td>The team's overall technical and project experience</td></tr>
+  </table></div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="checklist">
+  <h2><span class="num">6</span>Risk Item Checklist: Questions per Category</h2>
+  <h3>Product size risks</h3>
+  <ul>
+    <li>Estimated size in LOC or FP, and confidence in that estimate</li>
+    <li>Size in number of programs, files and transactions</li>
+    <li>Size of the database created or used</li>
+    <li>Number of users</li>
+    <li>Number of projected requirement changes, before and after delivery</li>
+  </ul>
+  <h3>Business impact risks</h3>
+  <ul>
+    <li>Effect of the product on company revenue</li>
+    <li>Reasonableness of the delivery deadline</li>
+    <li>Number of customers and consistency of their needs</li>
+    <li>Sophistication of end users</li>
+    <li>Amount and quality of documentation to be delivered</li>
+  </ul>
+  <h3>Customer-related risks</h3>
+  <p>Customers aren't all alike: some know what they want, some only what they don't want, and many are contradictory.</p>
+  <ul>
+    <li>Have you worked with this customer before?</li>
+    <li>Does the customer have a solid idea of the requirements, and have they written them down?</li>
+    <li>Will the customer attend formal requirements-gathering meetings?</li>
+    <li>Is the customer willing to take part in reviews?</li>
+  </ul>
+  <h3>Process risks</h3>
+  <p>If the process is ill-defined, or analysis, design and testing are ad hoc, the project is at risk.</p>
+  <ul>
+    <li><strong>Process issues:</strong> Is the process used on other projects? Is there SE training for managers and staff? Are FTRs of requirements, design, code, test procedures and test cases held regularly?</li>
+    <li><strong>Technical issues:</strong> Are specific methods used for analysis, design and test-case design? Are tools used to support testing? Are quality and productivity metrics collected?</li>
+  </ul>
+  <h3>Technology risks</h3>
+  <ul>
+    <li>Is the technology new to the organisation?</li>
+    <li>Does the software interface with new or unproven hardware or vendor software?</li>
+    <li>Do requirements demand new analysis, design or testing methods?</li>
+    <li>Do requirements put excessive performance constraints on the product?</li>
+  </ul>
+  <h3>Development environment risks</h3>
+  <p>"A carpenter with a bent, dull handsaw can't make fine furniture."</p>
+  <ul>
+    <li>Are project management, analysis and design tools available?</li>
+    <li>Are suitable compilers, code generators and testing tools available?</li>
+    <li>Does the environment use a database or repository?</li>
+    <li>Is online help and documentation for the tools adequate?</li>
+  </ul>
+  <h3>Staff size and experience risks</h3>
+  <ul>
+    <li>Are the best people available, with the right mix of skills?</li>
+    <li>Are enough people available?</li>
+    <li>Are staff committed for the whole project?</li>
+    <li>Have staff received the necessary training?</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="components">
+  <h2><span class="num">7</span>Risk Components and Drivers</h2>
+  <p>The project manager identifies the <strong>risk drivers</strong> that affect four <strong>risk components</strong>:</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Component</th><th>Degree of uncertainty that…</th></tr>
+    <tr><td><strong>Performance risk</strong></td><td>…the product will meet its requirements and be fit for its intended use</td></tr>
+    <tr><td><strong>Cost risk</strong></td><td>…the project budget will be maintained</td></tr>
+    <tr><td><strong>Support risk</strong></td><td>…the software will be easy to correct, adapt and enhance</td></tr>
+    <tr><td><strong>Schedule risk</strong></td><td>…the schedule will be maintained and the product delivered on time</td></tr>
+  </table></div>
+  <p>The impact of each driver on each component is rated in one of four <strong>impact categories</strong>: <strong>1 Catastrophic, 2 Critical, 3 Marginal, 4 Negligible</strong>.</p>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="projection">
+  <h2><span class="num">8</span>Risk Projection: the Risk Table</h2>
+  <div class="def"><strong>Risk projection</strong> (risk estimation) rates each risk by its <strong>probability</strong> and the <strong>consequences</strong> if it happens. A <strong>risk table</strong> is built during planning.</div>
+  <h3>Building the risk table</h3>
+  <ol>
+    <li>List <strong>all risks</strong> (from the risk item checklists).</li>
+    <li>Give each a <strong>category</strong> (e.g. PS = project size, BU = business).</li>
+    <li>Enter the <strong>probability</strong> of each, estimated by team members individually and then combined.</li>
+    <li>Assess the <strong>impact</strong>: rate the four components (performance, support, cost, schedule) and average them into one impact value (1–4).</li>
+  </ol>
+  <div class="table-wrap"><table>
+    <tr><th>Risk</th><th>Category</th><th>Probability</th><th>Impact</th><th>RMMM</th></tr>
+    <tr><td>Customer will change requirements</td><td>PS</td><td>80%</td><td>2</td><td>→</td></tr>
+    <tr><td>Less reuse than planned</td><td>PS</td><td>70%</td><td>2</td><td>→</td></tr>
+    <tr><td>Funding will be lost</td><td>CU</td><td>40%</td><td>1</td><td>→</td></tr>
+    <tr><td colspan="5" style="text-align:center;font-weight:600;">─── cut-off line ───</td></tr>
+    <tr><td>End users resist system</td><td>BU</td><td>30%</td><td>3</td><td></td></tr>
+    <tr><td>Staff inexperienced</td><td>ST</td><td>30%</td><td>2</td><td></td></tr>
+  </table></div>
+  <p>Impact: 1 = catastrophic, 2 = critical, 3 = marginal, 4 = negligible.</p>
+  <h3>Using the table</h3>
+  <ul>
+    <li><strong>Sort</strong> the table by probability and impact, so high-probability, high-impact risks are at the top.</li>
+    <li>The manager draws a <strong>cut-off line</strong>. Only risks <strong>above the line</strong> get further attention and must be managed.</li>
+    <li>The <strong>RMMM column</strong> points to the Risk Mitigation, Monitoring and Management plan for each risk above the line.</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="impact">
+  <h2><span class="num">9</span>Assessing Risk Impact &amp; Risk Exposure</h2>
+  <p>Three factors decide the consequences if a risk occurs:</p>
+  <ul>
+    <li><strong>Nature:</strong> the problems likely if it happens.</li>
+    <li><strong>Scope:</strong> how serious it is, and how much of the project (or how many customers) it affects.</li>
+    <li><strong>Timing:</strong> when, and for how long, the impact is felt.</li>
+  </ul>
+  <h3>Risk exposure</h3>
+  <div class="decl">RE = P × C</div>
+  <p><strong>P</strong> = probability the risk occurs · <strong>C</strong> = cost to the project if it occurs.</p>
+  <h3>Worked example<span class="tag add">not in slides</span></h3>
+<div class="tree">Risk: only 70% of planned reusable components can be used;
+      the other 18 components must be built from scratch.
+P = 80%  (0.80)
+C = 18 components × 100 LOC × $14 per LOC = $25,200
+RE = 0.80 × 25,200 = $20,160</div>
+  <p>Adding up the RE of all risks above the cut-off shows how much the project cost estimate may need to grow.</p>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="rmmm">
+  <h2><span class="num">10</span>RMMM: Risk Mitigation, Monitoring &amp; Management</h2>
+  <div class="def"><strong>RMMM</strong> deals with each risk through three activities: <strong>risk avoidance (mitigation)</strong>, <strong>risk monitoring</strong>, and <strong>risk management and contingency planning</strong>.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Activity</th><th>Meaning</th></tr>
+    <tr><td><strong>Mitigation (avoidance)</strong></td><td>Always the best strategy. A plan to <strong>reduce</strong> the risk's probability or impact before it happens.</td></tr>
+    <tr><td><strong>Monitoring</strong></td><td>As the project runs, watch factors showing whether the risk is becoming more or less likely.</td></tr>
+    <tr><td><strong>Management and contingency planning</strong></td><td>Assumes mitigation has <strong>failed</strong> and the risk is real. Carry out the prepared contingency plan.</td></tr>
+  </table></div>
+  <h3>Example: high staff turnover</h3>
+  <p><strong>Mitigation:</strong></p>
+  <ul>
+    <li>Meet current staff to find the causes of turnover (poor working conditions, low pay, competitive job market).</li>
+    <li>Fix causes under management control <strong>before</strong> the project starts.</li>
+    <li>Once the project starts, assume turnover will happen and ensure continuity when people leave.</li>
+    <li>Organise teams so information about each activity is <strong>widely shared</strong>.</li>
+    <li>Define <strong>documentation standards</strong> and make sure documents are produced on time.</li>
+  </ul>
+  <p><strong>Monitoring:</strong> the team's general attitude under pressure · how well the team has "jelled" · interpersonal relationships · problems with pay and benefits · job availability inside and outside the company · whether each document stands on its own, so a newcomer could pick it up mid-project.</p>
+  <p><strong>Management (contingency):</strong> if people leave anyway, reassign work, use the shared knowledge and documentation to get newcomers up to speed, and adjust the schedule.</p>
+  <h3>The RMMM plan<span class="tag add">not in slides</span></h3>
+  <p>All of this is documented in the <strong>RMMM plan</strong>, often as a <strong>Risk Information Sheet (RIS)</strong> per risk: risk ID, date, probability, impact, description, refinement, mitigation and monitoring steps, contingency plan and trigger, current status, and originator.</p>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="scheduling">
+  <h2><span class="num">11</span>Software Project Scheduling</h2>
+  <div class="def"><strong>Software project scheduling</strong> is an activity that <strong>distributes the estimated effort across the planned project duration</strong> by allocating it to specific software engineering tasks.</div>
+  <p>Its objective is to create a set of tasks that lets the job finish <strong>on time</strong>.</p>
+  <h3>Why projects are late</h3>
+  <ul>
+    <li>Unrealistic deadline (set by someone outside the team)</li>
+    <li>Changing requirements not reflected in the schedule</li>
+    <li>Honest underestimate of resources or time</li>
+    <li>Risks not considered</li>
+    <li>Unforeseen technical difficulties</li>
+    <li>Unforeseen human difficulties</li>
+    <li>Miscommunication among staff</li>
+    <li>Management failing to recognise and react to the delay</li>
+  </ul>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="principles">
+  <h2><span class="num">12</span>Basic Principles of Scheduling</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Principle</th><th>Meaning</th></tr>
+    <tr><td><strong>Compartmentalisation</strong></td><td>Break the project into manageable activities and tasks, decomposing both product and process.</td></tr>
+    <tr><td><strong>Interdependency</strong></td><td>Determine dependencies: some tasks must run in sequence, others can run in parallel.</td></tr>
+    <tr><td><strong>Time allocation</strong></td><td>Give each task work units (person-days), a start date and an end date, considering dependencies and full- or part-time work.</td></tr>
+    <tr><td><strong>Effort validation</strong></td><td>Make sure no more than the available number of people are scheduled at any one time.</td></tr>
+    <tr><td><strong>Defined responsibilities</strong></td><td>Assign every task to a specific team member.</td></tr>
+    <tr><td><strong>Defined outcomes</strong></td><td>Every task has a defined outcome, usually a work product, often combined into deliverables.</td></tr>
+    <tr><td><strong>Defined milestones</strong></td><td>Every task or group of tasks is tied to a milestone, reached when work products have been reviewed for quality and approved.</td></tr>
+  </table></div>
+  <div class="tip"><strong>Mnemonic:</strong> "<strong>C</strong>ats <strong>I</strong>n <strong>T</strong>rees <strong>E</strong>at <strong>R</strong>ed <strong>O</strong>live <strong>M</strong>uffins": Compartmentalisation, Interdependency, Time allocation, Effort validation, Responsibilities, Outcomes, Milestones.</div>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="rigor">
+  <h2><span class="num">13</span>Degree of Rigor &amp; Task Sets</h2>
+  <h3>Degree of rigor</h3>
+  <p>How strictly the process is applied to a particular project:</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Degree</th><th>Meaning</th></tr>
+    <tr><td><strong>Casual</strong></td><td>All framework activities, but with a <strong>minimum task set</strong>; documentation is reduced.</td></tr>
+    <tr><td><strong>Structured</strong></td><td>Framework activities and tasks suited to the project type. Quality activities (SQA, SCM, documentation, measurement) are done in a streamlined way.</td></tr>
+    <tr><td><strong>Strict</strong></td><td>The <strong>full process</strong>, with discipline and robust documentation.</td></tr>
+    <tr><td><strong>Quick reaction</strong></td><td>An <strong>emergency</strong>: only the tasks essential to quality are done. <strong>Back-filling</strong> (full documentation, extra reviews) happens after delivery.</td></tr>
+  </table></div>
+  <h3>Adaptation criteria</h3>
+  <p>To choose the right degree of rigor, the manager grades the project (1 to 5) on these criteria:</p>
+  <p>Size of project · number of potential users · mission criticality · application longevity · stability of requirements · ease of customer/developer communication · maturity of technology · performance constraints · embedded/non-embedded · project staffing · reengineering factors.</p>
+  <h3>Types of task set (project types)</h3>
+  <div class="def">A <strong>task set</strong> is a collection of software engineering <strong>work tasks, milestones and deliverables</strong> needed to complete a particular project, with enough discipline to reach high quality.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Project type</th><th>Purpose</th></tr>
+    <tr><td><strong>Concept development</strong></td><td>Explore a new business concept or application</td></tr>
+    <tr><td><strong>New application development</strong></td><td>Build a new application for a specific customer need</td></tr>
+    <tr><td><strong>Application enhancement</strong></td><td>Major modifications to function, performance or interfaces of existing software</td></tr>
+    <tr><td><strong>Application maintenance</strong></td><td>Correct, adapt or extend existing software</td></tr>
+    <tr><td><strong>Reengineering</strong></td><td>Rebuild an existing (legacy) system in whole or in part</td></tr>
+  </table></div>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="tss">
+  <h2><span class="num">14</span>Computing the Task Set Selector (TSS)</h2>
+  <p>Each adaptation criterion gets a <strong>grade</strong> (1–5) and a <strong>weight</strong> (0.8–1.2), multiplied by an <strong>entry-point multiplier</strong> (0 or 1, depending on project type). The products are averaged to give the <strong>TSS value</strong>.</p>
+  <div class="decl">Product = grade × weight × entry-point multiplier
+TSS = Σ products / number of criteria</div>
+  <h3>Example (new development project)</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Adaptation criterion</th><th>Grade</th><th>Weight</th><th>Multiplier</th><th>Product</th></tr>
+    <tr><td>Size of project</td><td>2</td><td>1.2</td><td>1</td><td>2.4</td></tr>
+    <tr><td>Number of users</td><td>3</td><td>1.1</td><td>1</td><td>3.3</td></tr>
+    <tr><td>Business criticality</td><td>4</td><td>1.1</td><td>1</td><td>4.4</td></tr>
+    <tr><td>Stability of requirements</td><td>2</td><td>1.2</td><td>1</td><td>2.4</td></tr>
+    <tr><td>Ease of communication</td><td>2</td><td>0.9</td><td>1</td><td>1.8</td></tr>
+    <tr><td>Maturity of technology</td><td>2</td><td>0.9</td><td>1</td><td>1.8</td></tr>
+    <tr><td>Performance constraints</td><td>3</td><td>0.8</td><td>1</td><td>2.4</td></tr>
+    <tr><td>Embedded / non-embedded</td><td>3</td><td>1.2</td><td>1</td><td>3.6</td></tr>
+    <tr><td>Project staffing</td><td>4</td><td>1.0</td><td>1</td><td>4.0</td></tr>
+    <tr><td>Reengineering factor</td><td>0</td><td>1.2</td><td>0</td><td>0.0</td></tr>
+    <tr><td colspan="4"><strong>TSS</strong> = 26.1 / 10</td><td><strong>2.61</strong></td></tr>
+  </table></div>
+  <div class="note">Several products on the slide don't match grade × weight (e.g. 2 × 1.2 shown as 2.7, 3 × 0.8 as 1.6, 3 × 1.2 as 2.4, 4 × 1.0 as 2.0). The table above recalculates them correctly from the same grades and weights.</div>
+  <h3>Reading the TSS<span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>TSS value</th><th>Degree of rigor</th></tr>
+    <tr><td>below 1.2</td><td>Casual</td></tr>
+    <tr><td>1.0 – 3.0</td><td>Structured</td></tr>
+    <tr><td>above 2.4</td><td>Strict</td></tr>
+  </table></div>
+  <p>The ranges overlap on purpose: in the overlap zone, the manager uses judgement. Here TSS = 2.61, so <strong>structured</strong> or <strong>strict</strong>.</p>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="network">
+  <h2><span class="num">15</span>Defining a Task Network</h2>
+  <div class="def">A <strong>task network</strong> (activity network) is a <strong>graphical representation of the task flow</strong> of a project, showing task sequence and dependencies. It's often the input to automated scheduling tools.</div>
+  <p>Tasks depend on each other in sequence, and with several people, some tasks run <strong>in parallel</strong>. Concurrent tasks must be coordinated.</p>
+<div class="tree">                                 ┌─▶ Design module A ─┐
+Project definition ─▶ Modularisation ┤                    ├─▶ Integrate designs ─▶ Project review
+                                 └─▶ Design module B ─┘   for A, B</div>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="pert">
+  <h2><span class="num">16</span>Scheduling with PERT &amp; CPM</h2>
+  <div class="def"><strong>PERT (Program Evaluation and Review Technique)</strong> and <strong>CPM (Critical Path Method)</strong> are project scheduling methods applied to the task network.</div>
+  <p>They use: effort estimates · decomposition of product functions · the chosen process model and task set · decomposition of tasks.</p>
+  <h3>They determine</h3>
+  <ul>
+    <li>The <strong>critical path</strong>: the chain of tasks that decides the project's duration. A delay on it delays the whole project.</li>
+    <li>The <strong>earliest time</strong> a task can start if all preceding tasks finish as fast as possible.</li>
+    <li>The <strong>latest time</strong> a task can start without delaying the project.</li>
+    <li>The <strong>earliest and latest finish</strong> of the whole project.</li>
+    <li>The <strong>total float</strong> (slack): the maximum a task can slip without delaying the project.</li>
+  </ul>
+  <h3>Formulas<span class="tag add">not in slides</span></h3>
+  <div class="decl">PERT expected time:  te = (o + 4m + p) / 6     (o = optimistic, m = most likely, p = pessimistic)
+Float (slack) = latest start − earliest start</div>
+<div class="tree">Example: o = 2, m = 4, p = 12 days
+te = (2 + 16 + 12) / 6 = 30 / 6 = 5 days</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>PERT</th><th>CPM</th></tr>
+    <tr><td>Probabilistic: three time estimates</td><td>Deterministic: one time estimate</td></tr>
+    <tr><td>Used when task times are uncertain (R&amp;D, new software)</td><td>Used when task times are well known</td></tr>
+    <tr><td>Event-oriented</td><td>Activity-oriented</td></tr>
+  </table></div>
+  <p><strong>Input:</strong> the work breakdown structure (tasks) entered as a task network, with effort, duration and start date for each task. <strong>Output:</strong> a timeline (Gantt) chart.</p>
+</section>
+
+<!-- 17 -->
+<section class="topic" id="timeline">
+  <h2><span class="num">17</span>Timeline (Gantt) Charts</h2>
+  <div class="def">A <strong>timeline chart</strong> (Gantt chart) shows the schedule visually: tasks down the left, time across the top, and a bar for each task's duration.</div>
+<div class="tree">Task                    Wk1  Wk2  Wk3  Wk4  Wk5
+1.1 Identify needs      ████
+1.2 Define scope             ████
+1.3 Scope milestone               ◆
+1.4 Design module A               ████ ████
+1.5 Design module B               ████        ← concurrent with 1.4
+1.6 Review                                 ◆</div>
+  <ul>
+    <li>All tasks are listed in the <strong>left column</strong>.</li>
+    <li><strong>Horizontal bars</strong> show each task's duration.</li>
+    <li>Bars overlapping in time mean the tasks are <strong>concurrent</strong>.</li>
+    <li>A <strong>diamond (◆)</strong> marks a <strong>milestone</strong>.</li>
+  </ul>
+  <p>Scheduling tools also produce <strong>project tables</strong>: a list of all tasks with planned and actual start and end dates, and related information.</p>
+</section>
+
+<!-- 18 -->
+<section class="topic" id="tracking">
+  <h2><span class="num">18</span>Tracking the Schedule</h2>
+  <p>The schedule defines the tasks and milestones to be <strong>tracked and controlled</strong>. Ways to track:</p>
+  <ul>
+    <li>Periodic <strong>status meetings</strong> where each member reports progress and problems.</li>
+    <li>Evaluating the results of all <strong>reviews</strong>.</li>
+    <li>Checking whether formal <strong>milestones</strong> have been reached on time.</li>
+    <li>Comparing <strong>actual start dates with planned start dates</strong> for each task in the project table.</li>
+    <li>Meeting <strong>informally</strong> with practitioners to get their own view of progress.</li>
+  </ul>
+  <p><strong>Control:</strong> when things go well, control is light. When problems occur, the manager steps in to fix them quickly (e.g. adding staff or redeploying people), then <strong>refines the schedule</strong>.</p>
+</section>
+
+<!-- 19 -->
+<section class="topic" id="config">
+  <h2><span class="num">19</span>Software Configuration</h2>
+  <div class="def">The <strong>software configuration</strong> is <strong>all the information produced</strong> as part of the software process, collectively.</div>
+  <p>The output of a software process falls into three categories:</p>
+  <ol>
+    <li><strong>Computer programs</strong>, both source and executable.</li>
+    <li><strong>Work products</strong> that describe the programs, for technical staff and end users.</li>
+    <li><strong>Data</strong>, inside the program or external to it.</li>
+  </ol>
+</section>
+
+<!-- 20 -->
+<section class="topic" id="scm">
+  <h2><span class="num">20</span>Software Configuration Management (SCM)</h2>
+  <div class="def"><strong>Software Configuration Management (SCM)</strong> is the set of activities developed to <strong>manage change throughout the software life cycle</strong>. It's an <strong>umbrella activity</strong> applied across the whole process.</div>
+  <p><strong>Purpose:</strong> systematically control changes to the configuration and keep its <strong>integrity and traceability</strong> throughout the life cycle.</p>
+  <h3>Change can happen at any time, so SCM activities</h3>
+  <ol>
+    <li><strong>Identify</strong> change</li>
+    <li><strong>Control</strong> change</li>
+    <li><strong>Ensure</strong> change is properly implemented</li>
+    <li><strong>Report</strong> change to others who need to know</li>
+  </ol>
+  <h3>SCM vs software support</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Software support (maintenance)</th><th>SCM</th></tr>
+    <tr><td>Activities <strong>after</strong> the software is delivered and in use</td><td>Tracking and control activities that start <strong>when the project begins</strong></td></tr>
+    <tr><td>Fixes and enhances the delivered software</td><td>Manages change throughout the whole life cycle</td></tr>
+  </table></div>
+  <h3>Where changes come from</h3>
+  <ul>
+    <li>New business or <strong>market conditions</strong> change product requirements.</li>
+    <li>New <strong>customer needs</strong> demand changes to functionality.</li>
+    <li><strong>Reorganisation or business growth</strong> changes project priorities or team structure.</li>
+    <li><strong>Budget constraints</strong> change how the system is defined.</li>
+  </ul>
+  <h3>Why change happens</h3>
+  <p>Change is a fact of life in software. Customers want to change requirements, developers the technical approach, managers the project strategy. As the work goes on, everyone learns more about what's needed and how best to do it, and this <strong>new knowledge drives most changes</strong>.</p>
+</section>
+
+<!-- 21 -->
+<section class="topic" id="sci">
+  <h2><span class="num">21</span>Software Configuration Items (SCIs)</h2>
+  <div class="def">A <strong>Software Configuration Item (SCI)</strong> is <strong>information created as part of the software engineering process</strong> that is placed under configuration control.</div>
+  <h3>Examples</h3>
+  <ul>
+    <li>Software project plan</li>
+    <li>Software requirements specification (models, prototypes, requirements)</li>
+    <li>Design document (modules)</li>
+    <li>Source code</li>
+    <li>Test suite</li>
+    <li>Software tools (e.g. compilers), since the exact tool versions matter for rebuilding</li>
+  </ul>
+</section>
+
+<!-- 22 -->
+<section class="topic" id="baseline">
+  <h2><span class="num">22</span>Baselines</h2>
+  <div class="def">A <strong>baseline</strong> (IEEE) is <strong>"a specification or product that has been formally reviewed and agreed upon, that thereafter serves as the basis for further development, and that can be changed only through formal change control procedures."</strong></div>
+  <ul>
+    <li>An SCM concept that helps <strong>control change</strong> without blocking justifiable change.</li>
+    <li>Marks the point where one activity ends and the next begins.</li>
+  </ul>
+  <h3>Project baseline (project database)</h3>
+  <ul>
+    <li>A <strong>central repository</strong> of reviewed and approved artefacts, representing a stable point in development.</li>
+    <li>A <strong>shared database</strong> for the project, kept in a consistent state.</li>
+    <li>Policies let the team keep it consistent and manage the project.</li>
+  </ul>
+  <h3>Baseline process</h3>
+<div class="tree">SE tasks ──produce──▶ SCI ──▶ FTR (review) ──approved──▶ new version number
+                                 ▲                              │
+                                 │                              ▼
+                  modified SCI ◀── check out ◀──── PROJECT DATABASE (baselined SCIs)
+                                   (engineer edits a copy)</div>
+  <ol>
+    <li>Software engineering tasks produce an SCI.</li>
+    <li>The SCI is <strong>reviewed</strong> and possibly approved.</li>
+    <li>The approved SCI gets a <strong>new version number</strong> and is placed in the <strong>project database</strong> (repository).</li>
+    <li>A copy is <strong>checked out</strong>, examined and modified by an engineer.</li>
+    <li>The modified SCI goes back to step 2 for review before it can become the new baseline.</li>
+  </ol>
+</section>
+
+<!-- 23 -->
+<section class="topic" id="scm-process">
+  <h2><span class="num">23</span>The SCM Process</h2>
+  <div class="def">The <strong>SCM process</strong> has five tasks: <strong>identification, version control, change control, configuration auditing and status reporting</strong>. The four <strong>elements of SCM</strong> are configuration identification, control, auditing and status reporting.</div>
+<div class="tree">┌─────────────────────────────────────────┐
+│ Status reporting                        │  outermost layer
+│  ┌───────────────────────────────────┐  │
+│  │ Configuration auditing            │  │
+│  │  ┌─────────────────────────────┐  │  │
+│  │  │ Change control              │  │  │
+│  │  │  ┌───────────────────────┐  │  │  │
+│  │  │  │ Version control       │  │  │  │
+│  │  │  │  ┌─────────────────┐  │  │  │  │
+│  │  │  │  │ Identification  │  │  │  │  │
+│  │  │  │  │     (SCIs)      │  │  │  │  │
+│  │  │  │  └─────────────────┘  │  │  │  │
+│  │  │  └───────────────────────┘  │  │  │
+│  │  └─────────────────────────────┘  │  │
+│  └───────────────────────────────────┘  │
+└─────────────────────────────────────────┘</div>
+
+  <h3>1. Identification</h3>
+  <ul>
+    <li>Gives <strong>labels</strong> to baselines and their updates.</li>
+    <li>An <strong>evolution graph</strong> shows the versions and variants of an object.</li>
+    <li>Two kinds of object:
+      <ul>
+        <li><strong>Basic object:</strong> a unit of information created during analysis, design, code or test (e.g. a section of the SRS, part of a design, one component's source).</li>
+        <li><strong>Aggregate object:</strong> a collection of basic objects and other aggregate objects.</li>
+      </ul>
+    </li>
+    <li>Each object has: an <strong>unambiguous name</strong>, a <strong>description</strong> (SCI type, project ID, change or version info), a <strong>list of resources</strong> it needs, and its <strong>realisation</strong> (the actual document or file).</li>
+  </ul>
+<div class="tree">Evolution graph:   1.0 → 1.1 → 1.2 → 2.0 → 2.1
+                          └─▶ 1.1.1 → 1.1.2        (a variant branch)</div>
+
+  <h3>2. Version control<span class="tag add">not in slides</span></h3>
+  <p>Combines procedures and tools to manage the <strong>different versions</strong> of configuration objects. Each version has attributes, so a particular configuration can be rebuilt by choosing the right versions (e.g. Git, SVN).</p>
+
+  <h3>3. Change control</h3>
+  <p>A procedure that keeps <strong>quality and consistency</strong> when configuration objects change.</p>
+  <ul>
+    <li>A <strong>change request</strong> is submitted to the configuration manager.</li>
+    <li>It's evaluated for <strong>technical merit, side effects and overall impact</strong> on other objects and on cost.</li>
+    <li>A <strong>Configuration Control Board (CCB)</strong> approves or rejects it.</li>
+    <li>Approved changes are made, reviewed and <strong>committed</strong> to the repository. Ad hoc changes are prevented, keeping the environment stable.</li>
+  </ul>
+  <p>The three ingredients of software configuration control:</p>
+  <ol>
+    <li><strong>Documentation</strong> to formally request and define a proposed change.</li>
+    <li>An <strong>organisational body (the CCB)</strong> to formally evaluate and approve or reject it.</li>
+    <li><strong>Procedures</strong> for controlling the changes.</li>
+  </ol>
+<div class="tree">Change request → Evaluated → Change report → CCB decision
+                                                  ├─ rejected → requester informed
+                                                  └─ approved → Engineering Change Order
+                                                       → check out → make change → review
+                                                       → check in → new baseline</div>
+
+  <h3>4. Configuration auditing</h3>
+  <p>Determines how well the <strong>current configuration matches the baseline</strong> and the requirements, so that <strong>what is built is what is delivered</strong>. Auditors check that processes are followed and SCM goals are met. The questions asked:</p>
+  <ul>
+    <li>Has the specified change been made?</li>
+    <li>Has a formal technical review checked its technical correctness?</li>
+    <li>Has the software process been followed and standards applied?</li>
+    <li>Have the SCM procedures for noting, recording and reporting the change been followed?</li>
+    <li>Have all related SCIs been properly updated?</li>
+  </ul>
+
+  <h3>5. Status reporting</h3>
+  <p><strong>Configuration status reporting</strong> keeps a record of <strong>where the system stands</strong> at any point compared with the published baseline documentation. It answers: <strong>What happened? Who did it? When? What else is affected?</strong></p>
+  <p>It's needed because an approved change may take time to start or finish. Status reports show <strong>progress</strong> and <strong>track updates to baselines</strong>.</p>
+  <div class="tip"><strong>Remember the SCM process:</strong> "<strong>I</strong> <strong>V</strong>ery <strong>C</strong>arefully <strong>A</strong>udit <strong>R</strong>eports": Identification, Version control, Change control, Auditing, Reporting.</div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

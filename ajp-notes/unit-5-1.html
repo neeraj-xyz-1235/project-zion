@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Framework</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">AJP Notes</a></div>
+  <div class="sub">Unit 5 · Spring</div>
+  <div class="pages">
+    <a href="unit-1-1.html">1.1</a>
+    <a href="unit-1-2.html">1.2</a>
+    <a href="unit-2-1.html">2.1</a>
+    <a href="unit-2-2.html">2.2</a>
+    <a href="unit-2-3.html">2.3</a>
+    <a href="unit-3-1.html">3.1</a>
+    <a href="unit-3-2.html">3.2</a>
+    <a href="unit-4-1.html">4.1</a>
+    <a href="unit-4-2.html">4.2</a>
+    <a class="on" href="unit-5-1.html">5.1</a>
+    <a href="unit-5-2.html">5.2</a>
+    <a href="unit-5-3.html">5.3</a>
+    <a href="unit-6-1.html">6.1</a>
+    <a href="unit-6-2.html">6.2</a>
+  </div>
+  <ol>
+    <li><a href="#framework">1. What is a Framework?</a></li>
+    <li><a href="#spring">2. Spring Framework</a></li>
+    <li><a href="#ioc">3. IoC &amp; Dependency Injection</a></li>
+    <li><a href="#di-types">4. Types of Dependency Injection</a></li>
+    <li><a href="#di-adv">5. Advantages of DI</a></li>
+    <li><a href="#advantages">6. Advantages of Spring</a></li>
+    <li><a href="#modules">7. Spring Modules</a></li>
+    <li><a href="#container">8. IoC Container</a></li>
+    <li><a href="#steps">9. Steps to Create a Spring App</a></li>
+    <li><a href="#example2">10. Example with ApplicationContext</a></li>
+    <li><a href="#terms">11. Key Terms</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 5.1: Spring Framework</h1>
+  <p>What Spring is, Inversion of Control and Dependency Injection, its advantages and modules, and how to build a first Spring application.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="framework">
+  <h2><span class="num">1</span>What is a Framework?</h2>
+  <div class="def">A <strong>Java framework</strong> is a collection of <strong>pre-written code, libraries and tools</strong> that gives a ready-made structure for building applications. Developers write only the application-specific logic instead of building everything from scratch.</div>
+  <p>In short, a framework is a structure that already solves many common technical problems.</p>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="spring">
+  <h2><span class="num">2</span>Spring Framework</h2>
+  <div class="def"><strong>Spring</strong> is a <strong>lightweight</strong>, open-source Java framework. It's called a <strong>"framework of frameworks"</strong> because it supports many other frameworks, such as Struts, Hibernate, Tapestry, EJB and JSF.</div>
+  <h3>Characteristics</h3>
+  <ul>
+    <li>Its core feature is <strong>Inversion of Control (IoC) / Dependency Injection (DI)</strong>.</li>
+    <li>Made of several <strong>modules</strong>: IoC, AOP (Aspect-Oriented Programming), DAO (Data Access Object), Context, ORM (Object-Relational Mapping), Web MVC and more.</li>
+    <li>Uses plain Java classes (<strong>POJOs</strong>), so it doesn't force you to extend its classes.</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="ioc">
+  <h2><span class="num">3</span>Inversion of Control (IoC) &amp; Dependency Injection (DI)</h2>
+  <div class="def"><strong>IoC</strong> and <strong>DI</strong> are design patterns that <strong>remove dependencies from the code</strong>. Instead of a class creating the objects it needs, those objects are <strong>given (injected) to it from outside</strong>. In Spring, the <strong>IoC container</strong> does the injecting.</div>
+  <h3>Without IoC: tight coupling</h3>
+<div class="code"><script type="text/plain">
+class Employee {
+    Address address;
+    Employee() {
+        address = new Address();    // Employee creates its own Address
+    }
+}
+</script></div>
+  <p>Employee is <strong>tightly coupled</strong> to Address. To use a different Address, you must change Employee's code.</p>
+  <h3>With IoC: loose coupling</h3>
+<div class="code"><script type="text/plain">
+class Employee {
+    Address address;
+    Employee(Address address) {
+        this.address = address;     // Address is supplied from outside
+    }
+}
+</script></div>
+  <p>Now Employee is <strong>loosely coupled</strong>. If the logic moves to a new environment, Employee's code doesn't need to change.</p>
+  <ul>
+    <li>We give the IoC container <strong>metadata</strong> (configuration) through an <strong>XML file</strong> or <strong>annotations</strong>.</li>
+    <li>The container reads it, creates the objects and injects the dependencies.</li>
+  </ul>
+<div class="tree">Without IoC:  Employee ──creates──▶ Address
+With IoC:     IoC container ──creates──▶ Address
+                     └──injects into──▶ Employee</div>
+  <div class="tip"><strong>Remember:</strong> "Inversion of Control" because control of object creation moves <em>from your class to the container</em>. DI is <em>how</em> the container gives the objects to your class.</div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="di-types">
+  <h2><span class="num">4</span>Types of Dependency Injection<span class="tag add">not in slides</span></h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Type</th><th>How</th><th>XML element</th></tr>
+    <tr><td><strong>Constructor injection</strong></td><td>Dependency passed through the constructor</td><td><code>&lt;constructor-arg&gt;</code></td></tr>
+    <tr><td><strong>Setter injection</strong></td><td>Dependency passed through a setter method</td><td><code>&lt;property&gt;</code></td></tr>
+  </table></div>
+<div class="code"><script type="text/plain">
+<!-- constructor injection -->
+<bean id="addr" class="com.example.Address" />
+<bean id="emp" class="com.example.Employee">
+  <constructor-arg ref="addr" />
+</bean>
+
+<!-- setter injection -->
+<bean id="emp2" class="com.example.Employee">
+  <property name="address" ref="addr" />
+</bean>
+</script></div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="di-adv">
+  <h2><span class="num">5</span>Advantages of Dependency Injection</h2>
+  <ul>
+    <li>Makes the code <strong>loosely coupled</strong>, so it's <strong>easy to maintain</strong>.</li>
+    <li>Makes the code <strong>easy to test</strong>: you can inject test (mock) objects.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="advantages">
+  <h2><span class="num">6</span>Advantages of the Spring Framework</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Advantage</th><th>Explanation</th></tr>
+    <tr><td><strong>1. Predefined templates</strong></td><td>Templates for JDBC, Hibernate, JPA and more. With <code>JdbcTemplate</code> you skip the code for connections, statements, exception handling, commits and closing; you write only the query. This saves a lot of JDBC code.</td></tr>
+    <tr><td><strong>2. Loose coupling</strong></td><td>Because of dependency injection.</td></tr>
+    <tr><td><strong>3. Easy to test</strong></td><td>DI makes testing easy, and Spring needs no server to run tests (unlike EJB or Struts).</td></tr>
+    <tr><td><strong>4. Lightweight</strong></td><td>Uses POJOs. It doesn't force you to extend a class or implement an interface, so it's <strong>non-invasive</strong>.</td></tr>
+    <tr><td><strong>5. Fast development</strong></td><td>DI and support for many frameworks make Java EE development quick.</td></tr>
+    <tr><td><strong>6. Powerful abstraction</strong></td><td>Simplifies Java EE APIs such as JMS, JDBC, JPA and JTA.</td></tr>
+    <tr><td><strong>7. Declarative support</strong></td><td>Caching, validation, transactions and formatting are configured with annotations or XML, not written as code.</td></tr>
+  </table></div>
+  <div class="tip"><strong>Mnemonic:</strong> "<strong>P</strong>lease <strong>L</strong>et <strong>E</strong>very <strong>L</strong>earner <strong>F</strong>inish <strong>P</strong>roperly <strong>D</strong>one": Predefined templates, Loose coupling, Easy to test, Lightweight, Fast development, Powerful abstraction, Declarative support.</div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="modules">
+  <h2><span class="num">7</span>Spring Modules</h2>
+  <div class="def">Spring is made of about 20 <strong>modules</strong> (core, beans, context, expression language, AOP, aspects, instrumentation, JDBC, ORM, OXM, JMS, transaction, web, servlet, struts…), grouped into <strong>Test, Core Container, AOP/Aspects/Instrumentation, Data Access/Integration and Web</strong>.</div>
+<div class="tree">┌────────────────────────────────────────────┐
+│ Data Access / Integration                  │
+│   JDBC  ORM  OXM  JMS  Transactions        │
+├────────────────────────────────────────────┤
+│ Web (MVC / Remoting)                       │
+│   Web  Servlet  Struts  Portlet            │
+├────────────────────────────────────────────┤
+│ AOP  ·  Aspects  ·  Instrumentation        │
+├────────────────────────────────────────────┤
+│ Core Container                             │
+│   Beans  Core  Context  Expression Lang.   │
+├────────────────────────────────────────────┤
+│ Test (JUnit, TestNG)                       │
+└────────────────────────────────────────────┘</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Group</th><th>Modules and purpose</th></tr>
+    <tr><td><strong>Test</strong></td><td>Testing with <strong>JUnit</strong> and <strong>TestNG</strong>.</td></tr>
+    <tr><td><strong>Core Container</strong></td><td><strong>Core and Beans:</strong> IoC and DI.<br><strong>Context:</strong> internationalisation (I18N), EJB, JMS, basic remoting.<br><strong>Expression Language (SpEL):</strong> an extension of JSP's EL. Sets and gets properties, calls methods, accesses collections, and supports logical and arithmetic operators.</td></tr>
+    <tr><td><strong>AOP, Aspects, Instrumentation</strong></td><td>Aspect-oriented programming, using <strong>advices</strong> and <strong>pointcuts</strong> to separate cross-cutting code (logging, security). <strong>Aspects</strong> integrates with AspectJ. <strong>Instrumentation</strong> supports class instrumentation and classloaders.</td></tr>
+    <tr><td><strong>Data Access / Integration</strong></td><td><strong>JDBC, ORM, OXM, JMS, Transaction:</strong> working with the database. OXM converts objects to and from XML.</td></tr>
+    <tr><td><strong>Web</strong></td><td><strong>Web, Web-Servlet, Web-Struts, Web-Portlet:</strong> building web applications.</td></tr>
+  </table></div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="container">
+  <h2><span class="num">8</span>IoC Container: BeanFactory vs ApplicationContext<span class="tag add">not in slides</span></h2>
+  <div class="def">The <strong>IoC container</strong> creates objects (beans), wires them together, configures them and manages their life cycle. Spring has two kinds: <strong>BeanFactory</strong> (basic) and <strong>ApplicationContext</strong> (advanced).</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>BeanFactory</th><th>ApplicationContext</th></tr>
+    <tr><td>Basic container</td><td>Extends BeanFactory with more features</td></tr>
+    <tr><td>Creates beans <strong>lazily</strong> (when requested)</td><td>Creates singleton beans <strong>eagerly</strong> (at startup)</td></tr>
+    <tr><td>No I18N, events or AOP integration</td><td>Supports I18N, events, AOP</td></tr>
+    <tr><td><code>XmlBeanFactory</code> (deprecated)</td><td><code>ClassPathXmlApplicationContext</code>, <code>AnnotationConfigApplicationContext</code></td></tr>
+  </table></div>
+  <h3>Common methods</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Description</th></tr>
+    <tr><td>Object getBean(String name)</td><td>Returns the bean with the given id</td></tr>
+    <tr><td>&lt;T&gt; T getBean(String name, Class&lt;T&gt; type)</td><td>Returns the bean already cast to the given type</td></tr>
+    <tr><td>boolean containsBean(String name)</td><td>Checks whether a bean exists</td></tr>
+    <tr><td>boolean isSingleton(String name)</td><td>Checks whether the bean is a singleton</td></tr>
+    <tr><td>void close()</td><td>Closes the context (ClassPathXmlApplicationContext) and releases resources</td></tr>
+  </table></div>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="steps">
+  <h2><span class="num">9</span>Steps to Create a Spring Application</h2>
+<div class="tree">1. Create the class  →  2. Create the XML file  →  3. Create the test class
+                     →  4. Load the Spring jar files  →  5. Run the test class</div>
+
+  <h3>1. Create the Java class (bean)</h3>
+<div class="code"><script type="text/plain">
+package com.javatpoint;
+
+public class Student {
+    private String name;
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public void displayInfo() {
+        System.out.println("Hello: " + name);
+    }
+}
+</script></div>
+  <p>A simple bean with one property (<code>name</code>), its getter and setter, and a <code>displayInfo()</code> method.</p>
+
+  <h3>2. Create the XML file (applicationContext.xml)</h3>
+<div class="code"><script type="text/plain">
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+
+  <bean id="studentbean" class="com.javatpoint.Student">
+    <property name="name" value="Vimal Jaiswal"></property>
+  </bean>
+
+</beans>
+</script></div>
+  <ul>
+    <li><code>&lt;bean&gt;</code> defines a bean for the given class. <code>id</code> is its name.</li>
+    <li><code>&lt;property&gt;</code> sets the <code>name</code> property. The IoC container puts this value into the Student object (setter injection).</li>
+  </ul>
+
+  <h3>3. Create the test class</h3>
+<div class="code"><script type="text/plain">
+package com.javatpoint;
+
+import org.springframework.beans.factory.BeanFactory;
+import org.springframework.beans.factory.xml.XmlBeanFactory;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+
+public class Test {
+    public static void main(String[] args) {
+        Resource resource = new ClassPathResource("applicationContext.xml");
+        BeanFactory factory = new XmlBeanFactory(resource);
+
+        Student student = (Student) factory.getBean("studentbean");
+        student.displayInfo();
+    }
+}
+</script></div>
+  <ul>
+    <li><strong>Resource</strong> represents the applicationContext.xml file. Resource is an interface; <strong>ClassPathResource</strong> implements it.</li>
+    <li><strong>BeanFactory</strong> returns beans. <strong>XmlBeanFactory</strong> is its implementation class.</li>
+    <li><strong>getBean()</strong> returns the object for the given id.</li>
+  </ul>
+  <div class="note"><code>XmlBeanFactory</code> has been <strong>deprecated since Spring 3.1</strong> and was removed in Spring 6. In new code, use <code>ApplicationContext</code>, as in the next example.</div>
+
+  <h3>4. Load the Spring jar files</h3>
+  <p>The core jars needed are: <code>org.springframework.core</code>, <code>org.springframework.beans</code> and <code>commons-logging</code>. With Maven, add the <code>spring-core</code>, <code>spring-beans</code> and <code>spring-context</code> dependencies instead.</p>
+
+  <h3>5. Run the test class</h3>
+  <div class="out-label">Output</div>
+<div class="tree">Hello: Vimal Jaiswal</div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="example2">
+  <h2><span class="num">10</span>Example with ApplicationContext</h2>
+  <p>The modern way, using a Maven project with the <code>spring-core</code>, <code>spring-beans</code> and <code>spring-context</code> dependencies.</p>
+  <h3>MyService.java (the bean)</h3>
+<div class="code"><script type="text/plain">
+package com.example;
+
+public class MyService {
+    private String message;
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+    public void displayMessage() {
+        System.out.println("MyService Message: " + message);
+    }
+}
+</script></div>
+  <h3>applicationContext.xml (in src/main/resources)</h3>
+<div class="code"><script type="text/plain">
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <bean id="myServiceBean" class="com.example.MyService">
+    <property name="message" value="Hello from Spring XML Configuration!" />
+  </bean>
+
+</beans>
+</script></div>
+  <h3>MainApp.java</h3>
+<div class="code"><script type="text/plain">
+package com.example;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class MainApp {
+    public static void main(String[] args) {
+        // load the Spring container from the XML file
+        ApplicationContext context =
+                new ClassPathXmlApplicationContext("applicationContext.xml");
+
+        // get the bean from the container
+        MyService service = (MyService) context.getBean("myServiceBean");
+        service.displayMessage();
+
+        // close the context to release resources
+        ((ClassPathXmlApplicationContext) context).close();
+    }
+}
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">MyService Message: Hello from Spring XML Configuration!</div>
+  <p>Spring creates the MyService object, injects the message into it, and the program prints it. The program never calls <code>new MyService()</code> itself.</p>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="terms">
+  <h2><span class="num">11</span>Key Terms</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td><strong>POJO</strong></td><td>Plain Old Java Object: an ordinary class with no framework requirements.</td></tr>
+    <tr><td><strong>Bean</strong></td><td>An object created and managed by the Spring IoC container.</td></tr>
+    <tr><td><strong>Non-invasive</strong></td><td>The framework doesn't force your classes to extend or implement its types.</td></tr>
+    <tr><td><strong>AOP</strong></td><td>Aspect-Oriented Programming: separates cross-cutting concerns such as logging, security and transactions.</td></tr>
+    <tr><td><strong>Advice / Pointcut</strong></td><td>Advice is the action an aspect takes. A pointcut selects where (which methods) it applies.</td></tr>
+    <tr><td><strong>JPA</strong></td><td>Java Persistence API: the standard for mapping Java objects to database tables (ORM).</td></tr>
+    <tr><td><strong>JMS</strong></td><td>Java Message Service: an API for sending and receiving messages between applications.</td></tr>
+    <tr><td><strong>JTA</strong></td><td>Java Transaction API: manages transactions across several resources (all succeed or all fail).</td></tr>
+    <tr><td><strong>OXM</strong></td><td>Object-XML Mapping: converting objects to XML (marshalling) and back (unmarshalling).</td></tr>
+    <tr><td><strong>SpEL</strong></td><td>Spring Expression Language: queries and manipulates objects at runtime.</td></tr>
+    <tr><td><strong>I18N</strong></td><td>Internationalisation (18 letters between I and N): adapting an app to different languages and regions.</td></tr>
+  </table></div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

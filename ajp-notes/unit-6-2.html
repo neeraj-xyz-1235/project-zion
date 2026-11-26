@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Web Services</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">AJP Notes</a></div>
+  <div class="sub">Unit 6 · Hibernate &amp; Web Services</div>
+  <div class="pages">
+    <a href="unit-1-1.html">1.1</a>
+    <a href="unit-1-2.html">1.2</a>
+    <a href="unit-2-1.html">2.1</a>
+    <a href="unit-2-2.html">2.2</a>
+    <a href="unit-2-3.html">2.3</a>
+    <a href="unit-3-1.html">3.1</a>
+    <a href="unit-3-2.html">3.2</a>
+    <a href="unit-4-1.html">4.1</a>
+    <a href="unit-4-2.html">4.2</a>
+    <a href="unit-5-1.html">5.1</a>
+    <a href="unit-5-2.html">5.2</a>
+    <a href="unit-5-3.html">5.3</a>
+    <a href="unit-6-1.html">6.1</a>
+    <a class="on" href="unit-6-2.html">6.2</a>
+  </div>
+  <ol>
+    <li><a href="#ws">1. Web Service</a></li>
+    <li><a href="#types">2. Types of Web Services</a></li>
+    <li><a href="#features">3. Web Service Features</a></li>
+    <li><a href="#components">4. Components: SOAP, WSDL, UDDI</a></li>
+    <li><a href="#soap">5. SOAP Web Services</a></li>
+    <li><a href="#rest">6. RESTful Web Services</a></li>
+    <li><a href="#soap-rest">7. SOAP vs REST</a></li>
+    <li><a href="#soa">8. Service Oriented Architecture</a></li>
+    <li><a href="#service">9. Service &amp; Service Connections</a></li>
+    <li><a href="#terms">10. SOA Terminologies</a></li>
+    <li><a href="#soa-chars">11. Characteristics of SOA</a></li>
+    <li><a href="#soa-components">12. Components of SOA</a></li>
+    <li><a href="#soa-adv">13. Advantages of SOA</a></li>
+    <li><a href="#java-api">14. Java Web Services API</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 6.2: Java Web Services</h1>
+  <p>How applications talk to each other over a network: web service features, SOAP, WSDL and UDDI, SOAP vs REST, Service Oriented Architecture, and Java's JAX-WS and JAX-RS APIs.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="ws">
+  <h2><span class="num">1</span>Web Service</h2>
+  <div class="def">A <strong>web service</strong> is a <strong>software system for interoperable machine-to-machine communication</strong> over a network: a client-server application component that uses a <strong>collection of standards and protocols</strong> to exchange information between two devices or applications.</div>
+  <h3>A web service can be defined as</h3>
+  <ul>
+    <li>A client-server application or application component for communication.</li>
+    <li>A method of communication between two devices over a network.</li>
+    <li>A software system for interoperable machine-to-machine communication.</li>
+    <li>A collection of standards or protocols for exchanging information.</li>
+  </ul>
+<div class="tree">Java app  ─┐                        ┌─ Java app
+.NET app  ─┼──▶  Web Service  ◀──────┼─ .NET app
+PHP app   ─┘   (over the network)    └─ PHP app</div>
+  <p>A Java application can talk to Java, .NET or PHP applications through a web service, so web services are a <strong>language-independent</strong> way of communicating.</p>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="types">
+  <h2><span class="num">2</span>Types of Web Services</h2>
+  <ol>
+    <li><strong>SOAP web services</strong>: a protocol based on XML.</li>
+    <li><strong>RESTful web services</strong>: an architectural style using HTTP.</li>
+  </ol>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="features">
+  <h2><span class="num">3</span>Web Service Features</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Feature</th><th>Explanation</th></tr>
+    <tr><td><strong>XML-based</strong></td><td>Uses XML to describe and carry data, so there's no tie to any network, OS or platform. This makes web services highly interoperable.</td></tr>
+    <tr><td><strong>Loosely coupled</strong></td><td>The client isn't tied directly to the service. The service can change over time without breaking clients. (In a tightly coupled system, changing one interface forces the other to change.)</td></tr>
+    <tr><td><strong>Coarse-grained</strong></td><td>Instead of exposing many small (fine-grained) methods, a web service offers larger business-level operations that bundle the right amount of logic.</td></tr>
+    <tr><td><strong>Synchronous or asynchronous</strong></td><td><strong>Synchronous:</strong> the client waits until the service finishes. <strong>Asynchronous:</strong> the client starts the task, does other work, and collects the result later. Asynchronous calls help keep systems loosely coupled.</td></tr>
+    <tr><td><strong>Supports Remote Procedure Calls (RPC)</strong></td><td>Clients can call functions and methods on remote objects using an XML-based protocol. A web service can also wrap EJB or .NET components.</td></tr>
+    <tr><td><strong>Supports document exchange</strong></td><td>XML can represent whole documents (an address, a book, a Request for Quotation), and web services transfer them transparently for business integration.</td></tr>
+  </table></div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="components">
+  <h2><span class="num">4</span>Web Service Components: SOAP, WSDL, UDDI</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Component</th><th>Full form</th><th>What it is</th></tr>
+    <tr><td><strong>SOAP</strong></td><td>Simple Object Access Protocol</td><td>An <strong>XML-based protocol</strong> for accessing web services. A W3C recommendation, platform- and language-independent.</td></tr>
+    <tr><td><strong>WSDL</strong></td><td>Web Services Description Language</td><td>An <strong>XML document describing a web service</strong>: method names, parameters and how to access it. Part of UDDI, and acts as the interface between applications. Pronounced "wiz-dull".</td></tr>
+    <tr><td><strong>UDDI</strong></td><td>Universal Description, Discovery and Integration</td><td>An <strong>XML-based directory</strong> for describing, discovering and integrating web services. It lists service interfaces described by WSDL.</td></tr>
+  </table></div>
+<div class="tree">           ① publish (WSDL)
+Provider ───────────────────▶ UDDI registry
+                                   │
+                                   │ ② find service
+                                   ▼
+Consumer ◀───── WSDL ──────────────┘
+    │
+    └──── ③ SOAP request / response ────▶ Provider</div>
+  <div class="tip"><strong>Remember:</strong> SOAP = how to <em>talk</em> · WSDL = what the service <em>offers</em> · UDDI = where to <em>find</em> it.</div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="soap">
+  <h2><span class="num">5</span>SOAP Web Services</h2>
+  <div class="def"><strong>SOAP (Simple Object Access Protocol)</strong> is an <strong>XML-based protocol</strong> for accessing web services, and a <strong>W3C recommendation</strong> for communication between applications. It's platform- and language-independent.</div>
+  <h3>SOAP message structure<span class="tag add">not in slides</span></h3>
+<div class="code"><script type="text/plain">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Header>
+    <!-- optional: security, transaction info -->
+  </soap:Header>
+  <soap:Body>
+    <getStudent>
+      <rollNo>101</rollNo>
+    </getStudent>
+  </soap:Body>
+</soap:Envelope>
+</script></div>
+  <p><strong>Envelope</strong> (required root) → <strong>Header</strong> (optional) → <strong>Body</strong> (required: the actual call or response) → <strong>Fault</strong> (optional: error details).</p>
+  <div class="pc">
+    <div class="pros"><h4>Advantages</h4><ul>
+      <li><strong>WS-Security:</strong> SOAP defines its own security standard</li>
+      <li><strong>Language and platform independent:</strong> write it in any language, run it anywhere</li>
+    </ul></div>
+    <div class="cons"><h4>Disadvantages</h4><ul>
+      <li><strong>Slow:</strong> XML must be parsed and many standards followed, so it uses more bandwidth and resources</li>
+      <li><strong>WSDL dependent:</strong> it has no other way to discover a service</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="rest">
+  <h2><span class="num">6</span>RESTful Web Services</h2>
+  <div class="def"><strong>REST (REpresentational State Transfer)</strong> is an <strong>architectural style, not a protocol</strong>. It's a set of principles for building APIs that communicate over a protocol such as HTTP, without dictating the message format.</div>
+  <h3>HTTP methods in REST<span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>HTTP method</th><th>CRUD operation</th><th>Example</th></tr>
+    <tr><td>GET</td><td>Read</td><td>GET /students/101</td></tr>
+    <tr><td>POST</td><td>Create</td><td>POST /students</td></tr>
+    <tr><td>PUT</td><td>Update</td><td>PUT /students/101</td></tr>
+    <tr><td>DELETE</td><td>Delete</td><td>DELETE /students/101</td></tr>
+  </table></div>
+  <p>Each resource has a <strong>URI</strong>, and data usually travels as <strong>JSON</strong> (JavaScript Object Notation, a light key-value text format):</p>
+<div class="code"><script type="text/plain">
+{ "rollNo": 101, "name": "Riya", "branch": "Computer" }
+</script></div>
+  <h3>Advantages of RESTful web services</h3>
+  <ul>
+    <li><strong>Fast:</strong> no strict specification like SOAP, so less bandwidth and fewer resources.</li>
+    <li><strong>Language and platform independent.</strong></li>
+    <li><strong>Can use SOAP:</strong> a RESTful service can use SOAP services in its implementation.</li>
+    <li><strong>Permits different data formats:</strong> plain text, HTML, XML and <strong>JSON</strong>.</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="soap-rest">
+  <h2><span class="num">7</span>SOAP vs REST</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>SOAP</th><th>REST</th></tr>
+    <tr><td>A <strong>protocol</strong></td><td>An <strong>architectural style</strong></td></tr>
+    <tr><td>Simple Object Access Protocol</td><td>REpresentational State Transfer</td></tr>
+    <tr><td>Can't use REST, because it is a protocol</td><td>Can use SOAP, because it's a concept and can use any protocol (HTTP, SOAP)</td></tr>
+    <tr><td>Exposes business logic through <strong>service interfaces</strong></td><td>Exposes business logic through <strong>URIs</strong></td></tr>
+    <tr><td>Java API: <strong>JAX-WS</strong></td><td>Java API: <strong>JAX-RS</strong></td></tr>
+    <tr><td>Strict standards to follow</td><td>Few standards</td></tr>
+    <tr><td>More bandwidth and resources</td><td>Less bandwidth and resources</td></tr>
+    <tr><td>Defines its own security (WS-Security)</td><td>Inherits security from the transport (e.g. HTTPS)</td></tr>
+    <tr><td><strong>XML only</strong></td><td>Plain text, HTML, XML, <strong>JSON</strong>…</td></tr>
+    <tr><td>Less preferred</td><td>More preferred</td></tr>
+  </table></div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="soa">
+  <h2><span class="num">8</span>Service Oriented Architecture (SOA)</h2>
+  <div class="def"><strong>SOA</strong> is a <strong>design pattern for building distributed systems</strong> that deliver <strong>services</strong> to other applications through a protocol. It's only a <strong>concept</strong>, not tied to any language or platform.</div>
+  <p>Web services are the most common way to build an SOA.</p>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="service">
+  <h2><span class="num">9</span>Service &amp; Service Connections</h2>
+  <div class="def">A <strong>service</strong> is a <strong>well-defined, self-contained function</strong> that represents one unit of functionality.</div>
+  <ul>
+    <li>It can exchange information with other services.</li>
+    <li>It <strong>doesn't depend on the state</strong> of another service.</li>
+    <li>It communicates through a <strong>loosely coupled, message-based</strong> model.</li>
+  </ul>
+  <h3>Service connections</h3>
+<div class="tree">Service consumer ──── service request ────▶ Service provider
+Service consumer ◀─── service response ──── Service provider</div>
+  <p>The connection format is understood by both the consumer and the provider.</p>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="terms">
+  <h2><span class="num">10</span>Service-Oriented Terminologies</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td><strong>Services</strong></td><td>Logical entities defined by one or more published interfaces.</td></tr>
+    <tr><td><strong>Service provider</strong></td><td>A software entity that implements a service specification.</td></tr>
+    <tr><td><strong>Service consumer</strong></td><td>The requestor (client) that calls a provider. It can be another service or an end-user application.</td></tr>
+    <tr><td><strong>Service locator</strong></td><td>A provider that acts as a <strong>registry</strong>: it looks up provider interfaces and service locations.</td></tr>
+    <tr><td><strong>Service broker</strong></td><td>A provider that <strong>passes requests on</strong> to one or more other providers.</td></tr>
+  </table></div>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="soa-chars">
+  <h2><span class="num">11</span>Characteristics of SOA</h2>
+  <ul>
+    <li>Services are <strong>loosely coupled</strong>.</li>
+    <li>They support <strong>interoperability</strong>.</li>
+    <li>They are <strong>location-transparent</strong>: the consumer doesn't need to know where the service runs.</li>
+    <li>They are <strong>self-contained</strong>.</li>
+  </ul>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="soa-components">
+  <h2><span class="num">12</span>Components of SOA</h2>
+  <div class="def">The SOA stack has two parts: <strong>functional aspects</strong> (doing the work) and <strong>quality of service aspects</strong> (doing it reliably and safely).</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Functional aspects</th><th>Quality of service aspects</th></tr>
+    <tr><td><strong>Transport:</strong> carries requests from consumer to provider and responses back</td><td><strong>Policy:</strong> the protocols a provider follows to make and provide services</td></tr>
+    <tr><td><strong>Service communication protocol:</strong> lets provider and consumer talk to each other</td><td><strong>Security:</strong> protocols for identification and authorisation</td></tr>
+    <tr><td><strong>Service description:</strong> describes the service and the data needed to call it</td><td><strong>Transaction:</strong> guarantees consistent results; when several services complete a business function, either all complete or none do</td></tr>
+    <tr><td><strong>Service:</strong> the actual service</td><td><strong>Management:</strong> attributes used to manage the services</td></tr>
+    <tr><td><strong>Business process:</strong> a group of services called in a set order, following rules, to meet a business need</td><td></td></tr>
+    <tr><td><strong>Service registry:</strong> descriptions that providers use to publish their services</td><td></td></tr>
+  </table></div>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="soa-adv">
+  <h2><span class="num">13</span>Advantages of SOA</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Advantage</th><th>Explanation</th></tr>
+    <tr><td><strong>Easy to integrate</strong></td><td>Integration is through a service specification, which hides the implementation.</td></tr>
+    <tr><td><strong>Manages complexity</strong></td><td>Complexity is isolated behind service specifications, so integration is manageable.</td></tr>
+    <tr><td><strong>Platform independence</strong></td><td>Services communicate through a common language, whatever platform they run on.</td></tr>
+    <tr><td><strong>Loose coupling</strong></td><td>A service can be built or changed without affecting other applications or services.</td></tr>
+    <tr><td><strong>Parallel development</strong></td><td>SOA's layer-based structure lets teams work in parallel.</td></tr>
+    <tr><td><strong>Available</strong></td><td>Services are easily available to any requester.</td></tr>
+    <tr><td><strong>Reliable</strong></td><td>Services are small, so they're easier to test and debug.</td></tr>
+  </table></div>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="java-api">
+  <h2><span class="num">14</span>Java Web Services API</h2>
+  <div class="def">Java (since Java EE 6) has <strong>two main APIs</strong> for web services: <strong>JAX-WS</strong> for SOAP web services and <strong>JAX-RS</strong> for RESTful web services. Java web services can be used from other languages such as .NET and PHP, and communicate through <strong>WSDL</strong>.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>JAX-WS</th><th>JAX-RS</th></tr>
+    <tr><td>Java API for XML Web Services</td><td>Java API for RESTful Web Services</td></tr>
+    <tr><td>For <strong>SOAP</strong> services</td><td>For <strong>RESTful</strong> services</td></tr>
+    <tr><td>Two styles: <strong>RPC style</strong> and <strong>Document style</strong></td><td>Two main implementations: <strong>Jersey</strong> and <strong>RESTEasy</strong></td></tr>
+  </table></div>
+  <h3>JAX-WS example (SOAP)<span class="tag add">not in slides</span></h3>
+<div class="code"><script type="text/plain">
+import javax.jws.WebService;
+import javax.jws.WebMethod;
+import javax.xml.ws.Endpoint;
+
+@WebService
+public class HelloService {
+    @WebMethod
+    public String sayHello(String name) {
+        return "Hello " + name;
+    }
+
+    public static void main(String[] args) {
+        // publish; WSDL is at http://localhost:8080/hello?wsdl
+        Endpoint.publish("http://localhost:8080/hello", new HelloService());
+    }
+}
+</script></div>
+  <h3>JAX-RS example (REST)<span class="tag add">not in slides</span></h3>
+<div class="code"><script type="text/plain">
+import javax.ws.rs.GET;
+import javax.ws.rs.Path;
+import javax.ws.rs.PathParam;
+import javax.ws.rs.Produces;
+import javax.ws.rs.core.MediaType;
+
+@Path("/hello")
+public class HelloResource {
+    @GET
+    @Path("/{name}")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String sayHello(@PathParam("name") String name) {
+        return "Hello " + name;          // GET /hello/Riya → Hello Riya
+    }
+}
+</script></div>
+  <div class="table-wrap"><table>
+    <tr><th>JAX-RS annotation</th><th>Purpose</th></tr>
+    <tr><td>@Path</td><td>URI of the resource or method</td></tr>
+    <tr><td>@GET / @POST / @PUT / @DELETE</td><td>The HTTP method handled</td></tr>
+    <tr><td>@PathParam / @QueryParam</td><td>Read values from the URI path or query string</td></tr>
+    <tr><td>@Produces / @Consumes</td><td>Media type returned / accepted (e.g. JSON)</td></tr>
+  </table></div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

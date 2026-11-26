@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hibernate Framework</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">AJP Notes</a></div>
+  <div class="sub">Unit 6 · Hibernate &amp; Web Services</div>
+  <div class="pages">
+    <a href="unit-1-1.html">1.1</a>
+    <a href="unit-1-2.html">1.2</a>
+    <a href="unit-2-1.html">2.1</a>
+    <a href="unit-2-2.html">2.2</a>
+    <a href="unit-2-3.html">2.3</a>
+    <a href="unit-3-1.html">3.1</a>
+    <a href="unit-3-2.html">3.2</a>
+    <a href="unit-4-1.html">4.1</a>
+    <a href="unit-4-2.html">4.2</a>
+    <a href="unit-5-1.html">5.1</a>
+    <a href="unit-5-2.html">5.2</a>
+    <a href="unit-5-3.html">5.3</a>
+    <a class="on" href="unit-6-1.html">6.1</a>
+    <a href="unit-6-2.html">6.2</a>
+  </div>
+  <ol>
+    <li><a href="#hibernate">1. Hibernate</a></li>
+    <li><a href="#orm">2. ORM Tool</a></li>
+    <li><a href="#jpa">3. Java Persistence API (JPA)</a></li>
+    <li><a href="#advantages">4. Advantages of Hibernate</a></li>
+    <li><a href="#jdbc-vs">5. JDBC vs Hibernate</a></li>
+    <li><a href="#architecture">6. Hibernate Architecture</a></li>
+    <li><a href="#elements">7. Elements of the Architecture</a></li>
+    <li><a href="#session-methods">8. Session Methods</a></li>
+    <li><a href="#example">9. Hibernate Example (6 Steps)</a></li>
+    <li><a href="#eclipse">10. Running in Eclipse</a></li>
+    <li><a href="#annotations">11. Annotation-based Mapping</a></li>
+    <li><a href="#hql">12. HQL</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 6.1: Hibernate Framework</h1>
+  <p>Object-relational mapping in Java: what Hibernate and JPA are, why Hibernate beats plain JDBC, its architecture and objects, and a complete first program.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="hibernate">
+  <h2><span class="num">1</span>Hibernate</h2>
+  <div class="def"><strong>Hibernate</strong> is an <strong>open-source, lightweight ORM (Object Relational Mapping) tool</strong> for Java that simplifies how applications interact with a database. It implements the <strong>JPA (Java Persistence API)</strong> specification.</div>
+  <ul>
+    <li>You work with Java <strong>objects</strong>; Hibernate turns them into SQL and table rows for you.</li>
+    <li>It reduces the need to write SQL queries directly.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="orm">
+  <h2><span class="num">2</span>ORM Tool</h2>
+  <div class="def"><strong>ORM (Object Relational Mapping)</strong> is a programming technique that <strong>maps Java objects to database tables</strong>. An ORM tool simplifies creating, manipulating and accessing data, and <strong>internally uses JDBC</strong> to talk to the database.</div>
+<div class="tree">Employee object                    Table: emp1000
+  id        = 101                    id  | firstName | lastName
+  firstName = "Gaurav"   ──ORM──▶    ----+-----------+---------
+  lastName  = "Chawla"               101 | Gaurav    | Chawla
+
+class → table  ·  object → row  ·  field → column</div>
+  <p>Examples of ORM tools: Hibernate, EclipseLink, TopLink, MyBatis.</p>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="jpa">
+  <h2><span class="num">3</span>Java Persistence API (JPA)</h2>
+  <div class="def"><strong>JPA</strong> is a <strong>Java specification</strong> (a set of rules and interfaces) that defines a standard for ORM tools. Its classes and interfaces are in the <code>javax.persistence</code> package (<code>jakarta.persistence</code> in newer versions).</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>JPA</th><th>Hibernate</th></tr>
+    <tr><td>A <strong>specification</strong> (rules only)</td><td>An <strong>implementation</strong> of that specification</td></tr>
+    <tr><td>Can't run by itself</td><td>A working framework</td></tr>
+    <tr><td>Package <code>javax.persistence</code></td><td>Package <code>org.hibernate</code></td></tr>
+  </table></div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="advantages">
+  <h2><span class="num">4</span>Advantages of Hibernate</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Advantage</th><th>Explanation</th></tr>
+    <tr><td><strong>1. Open source and lightweight</strong></td><td>Free under the <strong>LGPL</strong> licence, and lightweight.</td></tr>
+    <tr><td><strong>2. Fast performance</strong></td><td>Uses <strong>caching</strong>. There are two levels: the <strong>first-level cache</strong> (on by default) and the <strong>second-level cache</strong> (optional).</td></tr>
+    <tr><td><strong>3. Database-independent queries</strong></td><td><strong>HQL (Hibernate Query Language)</strong> is the object-oriented version of SQL. It generates queries for whichever database you use, so changing the database doesn't mean rewriting queries.</td></tr>
+    <tr><td><strong>4. Automatic table creation</strong></td><td>Hibernate can create the database tables itself, with no manual table creation.</td></tr>
+    <tr><td><strong>5. Simplifies complex joins</strong></td><td>Fetching data from multiple tables is easy.</td></tr>
+    <tr><td><strong>6. Query statistics and database status</strong></td><td>Supports a <strong>query cache</strong> (stores results of repeated queries) and gives statistics about queries and database status.</td></tr>
+  </table></div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="jdbc-vs">
+  <h2><span class="num">5</span>JDBC vs Hibernate<span class="tag add">not in slides</span></h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>JDBC</th><th>Hibernate</th></tr>
+    <tr><td>Write SQL by hand</td><td>Work with objects; SQL is generated</td></tr>
+    <tr><td>Database-specific SQL</td><td>Database-independent HQL</td></tr>
+    <tr><td>Map ResultSet to objects manually</td><td>Mapping is automatic</td></tr>
+    <tr><td>Create tables yourself</td><td>Can create tables automatically</td></tr>
+    <tr><td>No built-in caching</td><td>First- and second-level caching</td></tr>
+    <tr><td>Checked SQLException everywhere</td><td>Unchecked exceptions, less boilerplate</td></tr>
+  </table></div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="architecture">
+  <h2><span class="num">6</span>Hibernate Architecture</h2>
+  <div class="def">The Hibernate architecture is made of objects such as <strong>persistent objects, SessionFactory, Session, Transaction, TransactionFactory and ConnectionProvider</strong>. It has <strong>four layers</strong>: the Java application layer, the Hibernate framework layer, the backend API layer and the database layer.</div>
+<div class="tree">┌──────────────────────────────────────────────┐
+│ Java Application Layer                       │
+│   your classes + persistent objects          │
+├──────────────────────────────────────────────┤
+│ Hibernate Framework Layer                    │
+│   Configuration (hibernate.cfg.xml)          │
+│   Mapping (*.hbm.xml)                        │
+│   SessionFactory → Session → Transaction     │
+├──────────────────────────────────────────────┤
+│ Backend API Layer                            │
+│   JDBC · JTA · JNDI                          │
+├──────────────────────────────────────────────┤
+│ Database Layer                               │
+│   Oracle · MySQL · PostgreSQL …              │
+└──────────────────────────────────────────────┘</div>
+  <ul>
+    <li>Hibernate uses its own objects (SessionFactory, Session, Transaction) together with existing Java APIs: <strong>JDBC</strong> (database access), <strong>JTA</strong> (Java Transaction API) and <strong>JNDI</strong> (Java Naming and Directory Interface, for looking up resources by name on application servers).</li>
+    <li>A <strong>persistent object</strong> is a POJO linked to a Session that represents a table row. Changes to it are saved to the database when the work is committed.</li>
+  </ul>
+  <div class="note">The slide calls the third layer the "Backhand api layer". It's the <strong>Backend API layer</strong>.</div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="elements">
+  <h2><span class="num">7</span>Elements of the Hibernate Architecture</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Element</th><th>Description</th><th>Required?</th></tr>
+    <tr><td><strong>SessionFactory</strong><br><code>org.hibernate.SessionFactory</code></td><td>A <strong>factory of Session</strong> objects and a client of ConnectionProvider. Heavyweight and thread-safe, usually <strong>one per application</strong>. Holds the optional <strong>second-level cache</strong>.</td><td>Yes</td></tr>
+    <tr><td><strong>Session</strong><br><code>org.hibernate.Session</code></td><td>The <strong>interface between the application and the database</strong>. <strong>Short-lived</strong>, not thread-safe, and wraps a JDBC connection. A factory of Transaction, Query and Criteria. Holds the mandatory <strong>first-level cache</strong>. Has methods to insert, update and delete objects.</td><td>Yes</td></tr>
+    <tr><td><strong>Transaction</strong><br><code>org.hibernate.Transaction</code></td><td>An <strong>atomic unit of work</strong>: all operations succeed (commit) or all are undone (rollback), following ACID.</td><td>Optional</td></tr>
+    <tr><td><strong>ConnectionProvider</strong></td><td>A <strong>factory of JDBC connections</strong>. Hides DriverManager or DataSource from the application.</td><td>Optional</td></tr>
+    <tr><td><strong>TransactionFactory</strong></td><td>A <strong>factory of Transaction</strong> objects.</td><td>Optional</td></tr>
+  </table></div>
+<div class="tree">Configuration ──builds──▶ SessionFactory (one per app)
+                              │ openSession()
+                              ▼
+                           Session (one per unit of work)
+                              │ beginTransaction()
+                              ▼
+                          Transaction ── commit() / rollback()</div>
+  <div class="tip"><strong>Remember:</strong> SessionFactory = heavy, one per app, second-level cache. Session = light, one per task, first-level cache.</div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="session-methods">
+  <h2><span class="num">8</span>Session Methods<span class="tag add">not in slides</span></h2>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Description</th></tr>
+    <tr><td>Transaction beginTransaction()</td><td>Starts a transaction</td></tr>
+    <tr><td>Serializable save(Object o)</td><td>Inserts the object and returns its id (Hibernate 5)</td></tr>
+    <tr><td>void persist(Object o)</td><td>Inserts the object (JPA style, preferred in Hibernate 6)</td></tr>
+    <tr><td>void update(Object o)</td><td>Updates the object's row</td></tr>
+    <tr><td>void saveOrUpdate(Object o)</td><td>Inserts or updates as needed</td></tr>
+    <tr><td>void delete(Object o)</td><td>Deletes the object's row</td></tr>
+    <tr><td>T get(Class&lt;T&gt; c, Serializable id)</td><td>Loads by id, returns null if not found</td></tr>
+    <tr><td>Query createQuery(String hql)</td><td>Creates an HQL query</td></tr>
+    <tr><td>void close()</td><td>Closes the session</td></tr>
+  </table></div>
+  <p>Transaction methods: <code>commit()</code> saves the changes, <code>rollback()</code> undoes them.</p>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="example">
+  <h2><span class="num">9</span>First Hibernate Example (6 Steps)</h2>
+  <ol>
+    <li>Create the persistent class</li>
+    <li>Create the mapping file for the persistent class</li>
+    <li>Create the configuration file</li>
+    <li>Create the class that stores or retrieves the persistent object</li>
+    <li>Load the jar files</li>
+    <li>Run the application</li>
+  </ol>
+
+  <h3>1. Persistent class</h3>
+  <p>Rules for a persistent class:</p>
+  <ul>
+    <li><strong>A no-arg constructor</strong> (at least package visibility), so Hibernate can create objects with <code>newInstance()</code>.</li>
+    <li><strong>An identifier property</strong> (e.g. <code>id</code>), which becomes the primary key.</li>
+    <li><strong>Getters and setters</strong>, which Hibernate uses to read and write fields.</li>
+    <li><strong>Prefer a non-final class.</strong> Hibernate creates <strong>proxy</strong> subclasses for <strong>lazy loading</strong> (loading related data only when it's first used). A final class can't be subclassed, so lazy loading won't work.</li>
+  </ul>
+<div class="code"><script type="text/plain">
+package com.javatpoint.mypackage;
+
+public class Employee {
+    private int id;
+    private String firstName, lastName;
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
+
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
+}
+</script></div>
+
+  <h3>2. Mapping file (employee.hbm.xml)</h3>
+  <p>By convention named <strong>classname.hbm.xml</strong>. It maps the class to a table.</p>
+<div class="code"><script type="text/plain">
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE hibernate-mapping PUBLIC
+  "-//Hibernate/Hibernate Mapping DTD 5.3//EN"
+  "http://hibernate.sourceforge.net/hibernate-mapping-5.3.dtd">
+
+<hibernate-mapping>
+  <class name="com.javatpoint.mypackage.Employee" table="emp1000">
+    <id name="id">
+      <generator class="assigned"></generator>
+    </id>
+    <property name="firstName"></property>
+    <property name="lastName"></property>
+  </class>
+</hibernate-mapping>
+</script></div>
+  <div class="table-wrap"><table>
+    <tr><th>Element</th><th>Meaning</th></tr>
+    <tr><td>&lt;hibernate-mapping&gt;</td><td>Root element that contains all mappings</td></tr>
+    <tr><td>&lt;class&gt;</td><td>Maps the persistent class to a table</td></tr>
+    <tr><td>&lt;id&gt;</td><td>The primary key property</td></tr>
+    <tr><td>&lt;generator&gt;</td><td>How the primary key is generated: <code>assigned</code> (you set it), <code>increment</code>, <code>hilo</code>, <code>sequence</code>, <code>native</code>…</td></tr>
+    <tr><td>&lt;property&gt;</td><td>Maps a field to a column</td></tr>
+  </table></div>
+
+  <h3>3. Configuration file (hibernate.cfg.xml)</h3>
+  <p>Holds the database connection details and lists the mapping files.</p>
+<div class="code"><script type="text/plain">
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+  "-//Hibernate/Hibernate Configuration DTD 5.3//EN"
+  "http://hibernate.sourceforge.net/hibernate-configuration-5.3.dtd">
+
+<hibernate-configuration>
+  <session-factory>
+    <property name="hbm2ddl.auto">update</property>
+    <property name="dialect">org.hibernate.dialect.Oracle9Dialect</property>
+    <property name="connection.url">jdbc:oracle:thin:@localhost:1521:xe</property>
+    <property name="connection.username">system</property>
+    <property name="connection.password">oracle</property>
+    <property name="connection.driver_class">oracle.jdbc.driver.OracleDriver</property>
+    <mapping resource="employee.hbm.xml"/>
+  </session-factory>
+</hibernate-configuration>
+</script></div>
+  <div class="table-wrap"><table>
+    <tr><th>Property</th><th>Meaning</th></tr>
+    <tr><td>hbm2ddl.auto</td><td>Creates or updates tables automatically. Values<span class="tag add">not in slides</span>: <code>create</code> (drop and recreate), <code>update</code> (alter as needed), <code>validate</code> (check only), <code>create-drop</code></td></tr>
+    <tr><td>dialect</td><td>Which SQL flavour to generate (Oracle, MySQL…)</td></tr>
+    <tr><td>connection.url / username / password / driver_class</td><td>Database connection details</td></tr>
+    <tr><td>&lt;mapping resource&gt;</td><td>The mapping file to load</td></tr>
+  </table></div>
+
+  <h3>4. Class that stores the object</h3>
+<div class="code"><script type="text/plain">
+package com.javatpoint.mypackage;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.boot.Metadata;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+
+public class StoreData {
+    public static void main(String[] args) {
+        // read hibernate.cfg.xml
+        StandardServiceRegistry ssr = new StandardServiceRegistryBuilder()
+                .configure("hibernate.cfg.xml").build();
+        Metadata meta = new MetadataSources(ssr).getMetadataBuilder().build();
+
+        SessionFactory factory = meta.getSessionFactoryBuilder().build();
+        Session session = factory.openSession();
+        Transaction t = session.beginTransaction();
+
+        Employee e1 = new Employee();
+        e1.setId(101);
+        e1.setFirstName("Gaurav");
+        e1.setLastName("Chawla");
+
+        session.save(e1);          // INSERT INTO emp1000 ...
+        t.commit();
+        System.out.println("successfully saved");
+
+        session.close();
+        factory.close();
+    }
+}
+</script></div>
+  <div class="note">The slide closes the factory before the session. Close the <strong>session first</strong>, then the factory, as above. Also, <code>session.save()</code> is deprecated in Hibernate 6; use <code>session.persist(e1)</code> there.</div>
+
+  <h3>5. Load the jar files</h3>
+  <p>Add the Hibernate jars (hibernate5.jar and its dependencies) plus the database driver (e.g. <code>ojdbc14.jar</code> for Oracle). With Maven, add the <code>hibernate-core</code> dependency.</p>
+
+  <h3>6. Run without an IDE</h3>
+  <ol>
+    <li>Install the database (the slides use Oracle 10g).</li>
+    <li>Put the Hibernate jars on the classpath.</li>
+    <li>Run: <code>java com.javatpoint.mypackage.StoreData</code></li>
+  </ol>
+  <div class="out-label">Output</div>
+<div class="tree">successfully saved</div>
+  <p>Table <code>emp1000</code> is created automatically (because of <code>hbm2ddl.auto=update</code>) with one row: 101, Gaurav, Chawla.</p>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="eclipse">
+  <h2><span class="num">10</span>Running the Example in Eclipse</h2>
+  <ol>
+    <li><strong>Create a Java project:</strong> File → New → Project → Java Project, named e.g. <code>firsthb</code>.</li>
+    <li><strong>Add the jar files:</strong> right-click the project → Build Path → Add External Archives, and select the Hibernate jars plus <code>ojdbc14.jar</code>.</li>
+    <li><strong>Create the persistent class</strong> (src → New → Class, in package <code>com.javatpoint.mypackage</code>).</li>
+    <li><strong>Create the mapping file</strong> <code>employee.hbm.xml</code> in <code>src</code>, outside the package.</li>
+    <li><strong>Create the configuration file</strong> <code>hibernate.cfg.xml</code> in <code>src</code>.</li>
+    <li><strong>Create the StoreData class.</strong></li>
+    <li><strong>Run:</strong> right-click StoreData → Run As → Java Application.</li>
+  </ol>
+<div class="tree">firsthb/
+└── src/
+    ├── com/javatpoint/mypackage/
+    │   ├── Employee.java
+    │   └── StoreData.java
+    ├── employee.hbm.xml
+    └── hibernate.cfg.xml</div>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="annotations">
+  <h2><span class="num">11</span>Annotation-based Mapping<span class="tag add">not in slides</span></h2>
+  <p>Instead of an .hbm.xml file, the class itself can carry JPA annotations:</p>
+<div class="code"><script type="text/plain">
+import javax.persistence.*;
+
+@Entity
+@Table(name = "emp1000")
+public class Employee {
+    @Id
+    private int id;
+
+    @Column(name = "firstName")
+    private String firstName;
+
+    private String lastName;
+
+    // getters and setters ...
+}
+</script></div>
+  <p>In hibernate.cfg.xml, use <code>&lt;mapping class="com.javatpoint.mypackage.Employee"/&gt;</code> instead of <code>resource</code>.</p>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="hql">
+  <h2><span class="num">12</span>HQL (Hibernate Query Language)<span class="tag add">not in slides</span></h2>
+  <div class="def"><strong>HQL</strong> is the object-oriented version of SQL. It uses <strong>class and property names</strong> instead of table and column names, and works on any database.</div>
+<div class="code"><script type="text/plain">
+List<Employee> list = session
+        .createQuery("from Employee where lastName = :ln", Employee.class)
+        .setParameter("ln", "Chawla")
+        .list();
+
+for (Employee e : list) {
+    System.out.println(e.getId() + " " + e.getFirstName());
+}
+</script></div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>SQL</th><th>HQL</th></tr>
+    <tr><td><code>SELECT * FROM emp1000</code></td><td><code>from Employee</code></td></tr>
+    <tr><td>Uses table and column names</td><td>Uses class and property names</td></tr>
+    <tr><td>Can be database-specific</td><td>Database-independent</td></tr>
+  </table></div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
