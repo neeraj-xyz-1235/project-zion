@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireless Network Technologies</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">RTCN Notes</a></div>
+  <div class="sub">Unit 4 · Wireless Network Technologies</div>
+  <div class="pages">
+    <a href="unit-1.html">Unit 1</a>
+    <a href="unit-2.html">Unit 2</a>
+    <a href="unit-3.html">Unit 3</a>
+    <a class="on" href="unit-4.html">Unit 4</a>
+    <a href="unit-5.html">Unit 5</a>
+    <a href="unit-6.html">Unit 6</a>
+  </div>
+  <ol>
+    <li><a href="#cellular">1. Cellular Telephony</a></li>
+    <li><a href="#reuse">2. Frequency Reuse</a></li>
+    <li><a href="#operation">3. Call Operations, Handoff, Roaming</a></li>
+    <li><a href="#g1">4. 1G (AMPS)</a></li>
+    <li><a href="#g2">5. 2G and 2.5G</a></li>
+    <li><a href="#g3">6. 3G</a></li>
+    <li><a href="#g4">7. 4G</a></li>
+    <li><a href="#g5">8. 5G</a></li>
+    <li><a href="#gcompare">9. 1G to 5G Comparison</a></li>
+    <li><a href="#metrics">10. Network Performance Metrics</a></li>
+    <li><a href="#sdn">11. SDN</a></li>
+    <li><a href="#sdn-arch">12. SDN Architecture</a></li>
+    <li><a href="#sdn-work">13. Working of SDN</a></li>
+    <li><a href="#sdn-apps">14. SDN Applications &amp; Advantages</a></li>
+    <li><a href="#nfv">15. NFV</a></li>
+    <li><a href="#nfv-arch">16. NFV Architecture</a></li>
+    <li><a href="#nfv-work">17. Working of NFV</a></li>
+    <li><a href="#nfv-benefits">18. NFV Benefits &amp; Applications</a></li>
+    <li><a href="#nfv-sdn">19. NFV vs SDN</a></li>
+    <li><a href="#edge">20. Edge Computing &amp; Edge Networking</a></li>
+    <li><a href="#edge-comp">21. Edge Components</a></li>
+    <li><a href="#edge-work">22. Edge Working &amp; Benefits</a></li>
+    <li><a href="#edge-chal">23. Edge Challenges</a></li>
+    <li><a href="#edge-apps">24. Edge Applications &amp; Technologies</a></li>
+    <li><a href="#mm">25. Multimedia Wireless Networks</a></li>
+    <li><a href="#stream">26. Streaming Audio &amp; Video</a></li>
+    <li><a href="#voip">27. VoIP</a></li>
+    <li><a href="#rtp">28. RTP (and RTCP)</a></li>
+    <li><a href="#rtsp">29. RTSP</a></li>
+    <li><a href="#rtp-rtsp">30. RTP + RTSP Together</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 4: Wireless Network Technologies</h1>
+  <p>Cellular telephony and the generations 1G to 5G, Software Defined Networking, Network Functions Virtualization, edge computing, and multimedia over wireless (streaming, VoIP, RTP, RTSP).</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="cellular">
+  <h2><span class="num">1</span>Cellular Telephony</h2>
+  <div class="def"><strong>Cellular telephony</strong> provides communication between two <strong>moving units</strong> (mobile stations, MS), or between a mobile unit and a <strong>stationary land unit</strong>. The provider must <strong>locate and track</strong> the caller, <strong>assign a channel</strong>, and <strong>transfer the channel</strong> from base station to base station as the caller moves.</div>
+  <h3>Components</h3>
+  <ul>
+    <li><strong>Cell:</strong> the service area is divided into small regions called cells. Each has an antenna.</li>
+    <li><strong>Base Station (BS):</strong> the station that controls a cell. It is solar- or AC-powered.</li>
+    <li><strong>Mobile Switching Center (MSC):</strong> a computerised office that controls the base stations and connects them to the telephone central office (PSTN). It <strong>connects calls, records call information and does billing</strong>.</li>
+    <li><strong>Mobile Station (MS):</strong> the user's phone.</li>
+  </ul>
+<div class="tree">  MS ))) [BS cell A] ─┐
+                      ├── MSC ──── Telephone central office (PSTN)
+  MS ))) [BS cell B] ─┘   (connect, record, bill)</div>
+  <h3>Cell size</h3>
+  <ul>
+    <li>Not fixed. The typical radius is <strong>1 to 12 miles</strong>.</li>
+    <li>High-density areas need <strong>more, smaller cells</strong>. Low-density areas use bigger cells.</li>
+    <li>Each cell's transmit power is kept <strong>low</strong> so it doesn't interfere with neighbouring cells.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="reuse">
+  <h2><span class="num">2</span>Frequency Reuse Principle</h2>
+  <div class="def"><strong>Frequency reuse</strong> means the limited set of frequencies is <strong>reused in a planned pattern</strong>. Neighbouring cells get <strong>different</strong> frequency sets to avoid interference, and cells far enough apart reuse the <strong>same</strong> set.</div>
+  <ul>
+    <li><strong>Reuse factor (N):</strong> the number of cells in one pattern. Each cell in the pattern gets a unique frequency set, and the pattern repeats across the network.</li>
+    <li><strong>Reusing cells:</strong> cells that use the same frequency set.</li>
+    <li><strong>N = 4:</strong> one cell separates the reusing cells.</li>
+    <li><strong>N = 7:</strong> two cells separate the reusing cells.</li>
+  </ul>
+<div class="tree">Reuse factor 7 (one cluster):
+        2   3
+      7   1   4        each number = a frequency set
+        6   5          the cluster repeats; another "1"
+                       is two cells away from this "1"</div>
+  <div class="tip"><strong>Remember:</strong> a bigger N means less interference but fewer channels per cell. Each cell gets only 1/N of the total channels.</div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="operation">
+  <h2><span class="num">3</span>Call Operations, Handoff and Roaming</h2>
+  <h3>Transmitting (mobile makes a call)</h3>
+  <ol>
+    <li>The phone sends the dialled number over a <strong>setup channel</strong> to the nearest BS.</li>
+    <li>The BS forwards it to the <strong>MSC</strong>, which connects to the telephone network.</li>
+    <li>If the receiver is available, the MSC assigns a <strong>free voice channel</strong> and tells the MS.</li>
+    <li>Communication starts on that channel.</li>
+  </ol>
+  <h3>Receiving (someone calls the mobile)</h3>
+  <ol>
+    <li>The central office sends the number to the MSC.</li>
+    <li>The MSC finds the phone by sending <strong>paging signals</strong> to all cells.</li>
+    <li>Once the phone responds, the MSC sends a <strong>ringing signal</strong>, and assigns a voice channel when the call is answered.</li>
+  </ol>
+  <h3>Handoff</h3>
+  <div class="def"><strong>Handoff</strong> is transferring an ongoing call to a new base station when the user moves into another cell and the signal weakens. The MSC detects the weak signal and switches the call.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Hard handoff</th><th>Soft handoff</th></tr>
+    <tr><td>The old connection is <strong>broken before</strong> the new one is made ("break before make")</td><td>The MS talks to <strong>two base stations at once</strong> during handoff ("make before break")</td></tr>
+    <tr><td>Talks to one BS at a time</td><td>Continues with the new BS before leaving the old one</td></tr>
+    <tr><td>May cause a short break or rough transition</td><td>Smooth, with no break. Used in newer systems.</td></tr>
+  </table></div>
+  <h3>Roaming</h3>
+  <div class="def"><strong>Roaming</strong> means a user can access the network, or be reached, anywhere there is coverage, even outside their own provider's area. Neighbouring providers give extended coverage through a <strong>roaming contract</strong>.</div>
+  <p>The slides compare it to international post: the delivery charge is shared between the two countries by agreement.</p>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="g1">
+  <h2><span class="num">4</span>First Generation (1G): AMPS</h2>
+  <div class="def"><strong>1G</strong> was the first generation of mobile phones (introduced in <strong>1982</strong>). It was an <strong>analog</strong> system for <strong>voice only</strong>, based on <strong>AMPS (Advanced Mobile Phone System)</strong>, which uses <strong>FDMA</strong> <span class="fx">(Frequency Division Multiple Access)</span> with <strong>30 kHz</strong> channels.</div>
+  <h3>AMPS details</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Item</th><th>Value</th></tr>
+    <tr><td>Type</td><td>Analog cellular</td></tr>
+    <tr><td>Multiple access</td><td>FDMA: each user gets a separate frequency channel</td></tr>
+    <tr><td>Channel bandwidth</td><td>30 kHz</td></tr>
+    <tr><td>Reverse band (MS → BS)</td><td>824 – 849 MHz</td></tr>
+    <tr><td>Forward band (BS → MS)</td><td>869 – 894 MHz</td></tr>
+    <tr><td>Channels</td><td>832 in total (25 MHz ÷ 30 kHz). Two providers get <strong>416 each</strong>: <strong>21 control</strong> and <strong>395 traffic</strong>.</td></tr>
+    <tr><td>Reuse factor</td><td>7, so only 1/7 of the channels are available in each cell</td></tr>
+    <tr><td>Modulation</td><td>Voice uses <strong>FM</strong> <span class="fx">(Frequency Modulation)</span>. Control uses <strong>FSK</strong> <span class="fx">(Frequency Shift Keying)</span>.</td></tr>
+  </table></div>
+  <h3>Features</h3>
+  <ul>
+    <li>Introduced mobile technologies such as MTS <span class="fx">(Mobile Telephone System)</span>, AMTS <span class="fx">(Advanced Mobile Telephone System)</span>, IMTS <span class="fx">(Improved Mobile Telephone Service)</span> and Push to Talk (PTT).</li>
+    <li>Low capacity, unreliable handoff and poor voice links.</li>
+    <li><strong>No security</strong>: calls were analog and could easily be eavesdropped on.</li>
+  </ul>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="g2">
+  <h2><span class="num">5</span>Second Generation (2G) and 2.5G</h2>
+  <div class="def"><strong>2G</strong> is the second generation, based on <strong>GSM</strong> (late 1980s and 1990s). It uses <strong>digital signals</strong> for voice and adds low-speed data services such as <strong>SMS <span class="fx">(Short Message Service)</span> and MMS <span class="fx">(Multimedia Messaging Service)</span></strong>.</div>
+  <h3>2G features</h3>
+  <ul>
+    <li>Digital signals, so better quality, capacity and security than 1G.</li>
+    <li>Data speed up to <strong>64 kbps</strong>. Channel bandwidth is 30 – 200 kHz.</li>
+    <li>Text messages, picture messages and MMS.</li>
+    <li>Cannot handle complex data such as video.</li>
+    <li>Needs a strong digital signal. In weak-coverage areas the signal fades.</li>
+  </ul>
+  <h3>2.5G</h3>
+  <ul>
+    <li>Sits between 2G and 3G. Uses <strong>both packet-switched and circuit-switched</strong> domains.</li>
+    <li>Technologies: <strong>GPRS <span class="fx">(General Packet Radio Service)</span>, EDGE <span class="fx">(Enhanced Data rates for GSM Evolution)</span></strong>, CDMA <span class="fx">(Code Division Multiple Access)</span>.</li>
+    <li>Speed is <strong>64 – 144 kbps</strong>: phone calls, email, web browsing, camera phones.</li>
+    <li>Downloading a 3-minute MP3 <span class="fx">(MPEG-1 Audio Layer 3)</span> took 6 – 9 minutes.</li>
+  </ul>
+  <h3>GSM architecture <span class="tag add">not in slides</span></h3>
+<div class="tree">MS ── BTS ──┐
+            ├── BSC ── MSC ── PSTN / other networks
+MS ── BTS ──┘           │
+                  HLR · VLR · AuC · EIR</div>
+  <ul>
+    <li><strong>BTS</strong> (base transceiver station) handles the radio link. <strong>BSC</strong> (base station controller) manages several BTSs.</li>
+    <li><strong>MSC</strong> switches calls. <strong>HLR/VLR</strong> are the home and visitor subscriber databases. <strong>AuC</strong> handles authentication. <strong>EIR</strong> <span class="fx">(Equipment Identity Register)</span> is the register of phone (equipment) identities.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="g3">
+  <h2><span class="num">6</span>Third Generation (3G)</h2>
+  <div class="def"><strong>3G</strong> (launched around <strong>2000</strong>) aimed to provide <strong>high-speed data</strong> using <strong>packet switching</strong> and wideband wireless. It made smartphones, video calling and mobile internet possible.</div>
+  <ul>
+    <li>Speed is about <strong>2 Mbps</strong>. Later upgrades (HSPA) reached <strong>14 Mbps</strong> and more.</li>
+    <li>Operates around <strong>2100 MHz</strong> with 15 – 20 MHz bandwidth.</li>
+    <li>Standards: <strong>UMTS</strong> (Europe, with <strong>WCDMA</strong> <span class="fx">(Wideband Code Division Multiple Access)</span> air interface), <strong>CDMA2000</strong> (USA), <strong>TD-SCDMA</strong> (China). All are under ITU <span class="fx">(International Telecommunication Union)</span>'s <strong>IMT-2000</strong> <span class="fx">(International Mobile Telecommunications-2000)</span>.</li>
+  </ul>
+  <div class="pc">
+    <div class="pros"><h4>Features</h4><ul>
+      <li>Web browsing, large emails, video conferencing, 3D gaming</li>
+      <li>Mobile TV and streaming</li>
+      <li>Global roaming and better security</li>
+      <li>A 3-minute MP3 downloads in 11 s – 1.5 min</li>
+    </ul></div>
+    <div class="cons"><h4>Drawbacks</h4><ul>
+      <li>Expensive 3G licences</li>
+      <li>Infrastructure was hard to build</li>
+      <li>High bandwidth requirement</li>
+      <li>Expensive, large phones</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="g4">
+  <h2><span class="num">7</span>Fourth Generation (4G)</h2>
+  <div class="def"><strong>4G</strong> is an <strong>all-IP</strong> generation offering speeds of <strong>100 Mbps</strong> (moving) up to <strong>1 Gbps</strong> (stationary). <strong>LTE (Long Term Evolution)</strong> and WiMAX <span class="fx">(Worldwide Interoperability for Microwave Access)</span> are the main 4G technologies.</div>
+  <ul>
+    <li>Has everything 3G has, plus HD <span class="fx">(High Definition)</span> mobile TV, video chat, multimedia newspapers, DVB <span class="fx">(Digital Video Broadcasting)</span> and wireless broadband.</li>
+    <li>Built to meet the <strong>QoS</strong> <span class="fx">(Quality of Service)</span> and data-rate needs of new applications.</li>
+    <li>Voice also travels as IP <span class="fx">(Internet Protocol)</span> packets (VoLTE).<span class="tag add">not in slides</span></li>
+  </ul>
+  <div class="pc">
+    <div class="pros"><h4>Features</h4><ul>
+      <li>10 Mbps – 1 Gbps speed</li>
+      <li>High-quality video streaming</li>
+      <li>Combines Wi-Fi and WiMAX</li>
+      <li>High security and low cost per bit</li>
+      <li>Any service, any time, anywhere</li>
+    </ul></div>
+    <div class="cons"><h4>Drawbacks</h4><ul>
+      <li>High battery use</li>
+      <li>Hard to implement</li>
+      <li>Complicated hardware</li>
+      <li>Expensive equipment</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="g5">
+  <h2><span class="num">8</span>Fifth Generation (5G)</h2>
+  <div class="def"><strong>5G</strong> (from the late 2010s) is the fifth generation, with <strong>very high speed (Gbps, up to about 10 Gbps)</strong>, <strong>high capacity</strong> and <strong>ultra-low latency</strong>. It aims at a "Wireless World Wide Web" (WWWW): complete wireless communication with no limitations.</div>
+  <h3>Features</h3>
+  <ul>
+    <li>Strong support for WWWW <span class="fx">(Wireless World Wide Web)</span>.</li>
+    <li>High speed and capacity, with large data broadcasting in Gbps.</li>
+    <li>HD multimedia and TV, and faster transmission than any earlier generation.</li>
+    <li>Supports interactive multimedia, voice, streaming, internet, IoT <span class="fx">(Internet of Things)</span>, AR/VR and self-driving vehicles.</li>
+  </ul>
+  <h3>Three 5G service types <span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><strong>eMBB</strong> <span class="fx">(enhanced Mobile Broadband)</span></td><td>Enhanced Mobile Broadband: very high data rates</td><td>4K/8K streaming, AR/VR</td></tr>
+    <tr><td><strong>URLLC</strong> <span class="fx">(Ultra-Reliable Low-Latency Communication)</span></td><td>Ultra-Reliable Low-Latency Communication (about 1 ms)</td><td>Remote surgery, autonomous cars</td></tr>
+    <tr><td><strong>mMTC</strong> <span class="fx">(massive Machine-Type Communication)</span></td><td>Massive Machine-Type Communication: millions of devices per km²</td><td>IoT sensors, smart cities</td></tr>
+  </table></div>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="gcompare">
+  <h2><span class="num">9</span>Comparison of 1G, 2G, 3G, 4G and 5G</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Gen</th><th>Technology</th><th>Year</th><th>Speed</th><th>Key features</th><th>Limitations</th></tr>
+    <tr><td><strong>1G</strong></td><td>Analog (AMPS, FDMA)</td><td>1980s</td><td>up to 2.4 kbps</td><td>Voice only, FM</td><td>Poor voice, no data, no security, low capacity</td></tr>
+    <tr><td><strong>2G</strong></td><td>Digital (GSM, CDMA)</td><td>1990s</td><td>up to 64 kbps</td><td>Digital voice, SMS, MMS, better security</td><td>Slow data, limited multimedia</td></tr>
+    <tr><td><strong>3G</strong></td><td>Packet switching (UMTS, CDMA2000)</td><td>2000s</td><td>up to 2 Mbps</td><td>Internet, video calls, mobile TV</td><td>Higher latency, slower than 4G</td></tr>
+    <tr><td><strong>4G</strong></td><td>All-IP (LTE, WiMAX)</td><td>2010s</td><td>100 Mbps – 1 Gbps</td><td>HD streaming, VoIP, online gaming</td><td>High bandwidth and power needs</td></tr>
+    <tr><td><strong>5G</strong></td><td>Advanced IP and cloud-based</td><td>2020s</td><td>up to 10 Gbps+</td><td>Ultra-low latency, IoT, AI <span class="fx">(Artificial Intelligence)</span>, AR/VR</td><td>Expensive setup, limited coverage</td></tr>
+  </table></div>
+  <h3>Architecture comparison: 3G vs 4G vs 5G <span class="tag add">not in slides</span></h3>
+  <p>TLO 4.2 asks for an architecture comparison, so here are the main network parts:</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th></th><th>3G (UMTS)</th><th>4G (LTE)</th><th>5G (NR)</th></tr>
+    <tr><td>Radio node</td><td>NodeB + RNC (controller)</td><td>eNodeB (no separate controller)</td><td>gNodeB (gNB)</td></tr>
+    <tr><td>Core network</td><td>Circuit-switched (voice) + packet-switched (data)</td><td>EPC <span class="fx">(Evolved Packet Core)</span>: fully packet / all-IP</td><td>5GC: cloud-native, service-based, uses SDN/NFV</td></tr>
+    <tr><td>Multiple access</td><td>WCDMA</td><td>OFDMA <span class="fx">(Orthogonal Frequency-Division Multiple Access)</span></td><td>OFDMA (flexible) + massive MIMO <span class="fx">(Multiple Input Multiple Output)</span>, mmWave</td></tr>
+    <tr><td>Latency</td><td>about 100 ms</td><td>about 30 – 50 ms</td><td>about 1 ms</td></tr>
+    <tr><td>Main apps</td><td>Web, email, video calls</td><td>HD video, VoLTE <span class="fx">(Voice over LTE)</span>, gaming</td><td>IoT, AR/VR, autonomous vehicles, smart cities</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember:</strong> 1G = voice, 2G = text, 3G = internet, 4G = HD video, 5G = IoT and things. Speed grows roughly kbps → kbps → Mbps → 100 Mbps → Gbps.</div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="metrics">
+  <h2><span class="num">10</span>Network Performance Metrics <span class="tag add">not in Unit 4 PDF</span></h2>
+  <p>TLO 4.1 asks you to explain and compare performance metrics. The Unit 4 PDF doesn't cover them, but the Unit 5 PDF does in detail, with formulas and examples. See <a href="unit-5.html#params">Unit 5, Network Performance Parameters</a>. A quick summary:</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Metric</th><th>Meaning</th><th>1G → 5G trend</th></tr>
+    <tr><td><strong>Throughput</strong></td><td>Actual data rate achieved (bandwidth is the maximum)</td><td>kbps → Gbps</td></tr>
+    <tr><td><strong>Latency</strong></td><td>Time for a packet to reach the destination</td><td>Hundreds of ms → about 1 ms</td></tr>
+    <tr><td><strong>Jitter</strong></td><td>Variation in packet delay</td><td>Lower in each generation. Critical for VoIP and video.</td></tr>
+    <tr><td><strong>Packet loss</strong></td><td>% of packets that never arrive</td><td>Reduced by better coding and retransmission</td></tr>
+    <tr><td><strong>Availability</strong></td><td>% of time the network is up</td><td>5G URLLC targets 99.999%</td></tr>
+  </table></div>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="sdn">
+  <h2><span class="num">11</span>Software Defined Networking (SDN)</h2>
+  <div class="def"><strong>Software Defined Networking (SDN)</strong> is a modern approach to networking that <strong>separates the control plane</strong> (network decision-making) <strong>from the data plane</strong> (actual traffic forwarding). This makes the network <strong>programmable, flexible and centrally managed</strong>.</div>
+  <h3>Traditional vs SDN <span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Traditional network</th><th>SDN</th></tr>
+    <tr><td>Control and data plane are <strong>in every device</strong></td><td>Control plane moved to a <strong>central controller</strong></td></tr>
+    <tr><td>Each device is configured by hand</td><td>The whole network is programmed through software and APIs <span class="fx">(Application Programming Interfaces)</span></td></tr>
+    <tr><td>Vendor-specific, closed</td><td>Open standards (OpenFlow), vendor-independent</td></tr>
+    <tr><td>Slow to change</td><td>Rules can be changed instantly</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Control plane:</strong> decides <em>where</em> traffic should go (routing logic).</li>
+    <li><strong>Data plane:</strong> actually <em>moves</em> packets according to those decisions.</li>
+  </ul>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="sdn-arch">
+  <h2><span class="num">12</span>SDN Architecture</h2>
+  <p>SDN has a <strong>three-layer architecture</strong>:</p>
+<div class="tree">┌──────────────────────────────────────────┐
+│ APPLICATION LAYER                        │
+│ load balancer · firewall · IDS · routing │
+└──────────────────────────────────────────┘
+            ▲  Northbound API (REST)
+            ▼
+┌──────────────────────────────────────────┐
+│ CONTROL LAYER                            │
+│ SDN Controller (the "brain")             │
+└──────────────────────────────────────────┘
+            ▲  Southbound API (OpenFlow)
+            ▼
+┌──────────────────────────────────────────┐
+│ INFRASTRUCTURE LAYER                     │
+│ physical / virtual switches and routers  │
+└──────────────────────────────────────────┘</div>
+  <ol>
+    <li><strong>Application layer:</strong> network applications such as load balancers, firewalls, intrusion detection and routing apps. They talk to the controller through <strong>northbound APIs</strong>.</li>
+    <li><strong>Control layer:</strong> the <strong>SDN controller</strong>, the brain of the network. It decides how traffic should flow and sends instructions to devices. Examples: <strong>OpenDaylight, ONOS <span class="fx">(Open Network Operating System)</span>, Cisco APIC <span class="fx">(Application Policy Infrastructure Controller)</span>, Ryu</strong>.</li>
+    <li><strong>Infrastructure layer:</strong> physical and virtual switches and routers. They forward traffic based on the controller's instructions and talk to it through <strong>southbound APIs</strong> such as <strong>OpenFlow</strong>.</li>
+  </ol>
+  <div class="tip"><strong>Remember:</strong> <strong>North</strong>bound goes up to apps, <strong>South</strong>bound goes down to switches. OpenFlow is the classic southbound protocol.</div>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="sdn-work">
+  <h2><span class="num">13</span>Working of SDN</h2>
+  <ol>
+    <li><strong>Packet arrival:</strong> a packet arrives at an SDN-enabled switch.</li>
+    <li><strong>Flow table lookup:</strong> the switch checks its flow table for a matching rule.</li>
+    <li><strong>No match? Ask the controller:</strong> the switch sends the packet header to the controller (a "packet-in").</li>
+    <li><strong>Controller decision:</strong> the controller decides to route, drop or modify the packet.</li>
+    <li><strong>Rule installation:</strong> the controller installs a new flow rule in the switch's table.</li>
+    <li><strong>Packet forwarding:</strong> the switch forwards this and all later packets of the same flow by that rule, without contacting the controller again.</li>
+  </ol>
+<div class="tree">packet ─▶ Switch: flow-table match?
+             ├─ yes ─▶ forward
+             └─ no  ─▶ Controller ─▶ decide ─▶ install rule ─▶ forward</div>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="sdn-apps">
+  <h2><span class="num">14</span>SDN Applications and Advantages</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Application</th><th>How SDN helps</th></tr>
+    <tr><td><strong>Data center networks</strong></td><td>Simple large-scale management, automated provisioning and load balancing</td></tr>
+    <tr><td><strong>Network virtualization</strong></td><td>Many virtual networks on one physical infrastructure (cloud)</td></tr>
+    <tr><td><strong>Traffic engineering</strong></td><td>Dynamically optimises paths to reduce congestion and latency</td></tr>
+    <tr><td><strong>Security management</strong></td><td>Centralised firewall and IDS <span class="fx">(Intrusion Detection System)</span>, with quick isolation of infected nodes</td></tr>
+    <tr><td><strong>WAN <span class="fx">(Wide Area Network)</span> optimization (SD-WAN)</strong></td><td>Cheaper and better than traditional MPLS <span class="fx">(Multiprotocol Label Switching)</span> links</td></tr>
+    <tr><td><strong>IoT networks</strong></td><td>Flexible control for rapidly changing demand</td></tr>
+    <tr><td><strong>Research</strong></td><td>Test new protocols and configurations in real time</td></tr>
+  </table></div>
+  <div class="pc">
+    <div class="pros"><h4>Advantages</h4><ul>
+      <li>Centralized control</li>
+      <li>Easier network management</li>
+      <li>Programmable and flexible</li>
+      <li>Vendor-independent</li>
+      <li>Faster innovation and deployment</li>
+    </ul></div>
+    <div class="cons"><h4>Limitations <span class="tag add">not in slides</span></h4><ul>
+      <li>The controller is a single point of failure</li>
+      <li>The controller can be a target for attacks</li>
+      <li>Scalability limits on the controller</li>
+      <li>Migrating from legacy networks is hard</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="nfv">
+  <h2><span class="num">15</span>Network Functions Virtualization (NFV)</h2>
+  <div class="def"><strong>Network Functions Virtualization (NFV)</strong> is a network architecture concept that uses <strong>virtualization</strong> to run network functions (firewalls, routers, load balancers) as <strong>software instances on general-purpose hardware</strong>, instead of on dedicated appliances.</div>
+  <h3>Why NFV?</h3>
+  <ul>
+    <li>Traditionally, every function needed a separate, <strong>specialised hardware box</strong>. That meant high cost, inflexibility and complex management.</li>
+    <li>NFV <strong>decouples network functions from physical devices</strong>.</li>
+    <li>Proposed by <strong>ETSI</strong> (European Telecommunications Standards Institute) in <strong>2012</strong>.</li>
+  </ul>
+  <h3>Main objectives</h3>
+  <ul>
+    <li>Make the network more <strong>flexible, scalable and cost-efficient</strong>.</li>
+    <li>Replace hardware appliances with software <strong>VNFs</strong> that are easy to deploy, scale and update.</li>
+  </ul>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="nfv-arch">
+  <h2><span class="num">16</span>NFV Architecture (ETSI Framework)</h2>
+  <p>Standardised by the <strong>ETSI NFV ISG</strong> (Industry Specification Group). It has three key blocks:</p>
+<div class="tree">┌────────────────────────────────────┐   ┌────────────────┐
+│ VNFs: vRouter · vFirewall · vLB    │◀──│      MANO      │
+├────────────────────────────────────┤   │  NFVO          │
+│ NFVI                               │   │  VNF Manager   │
+│  virtual: vCPU · vStorage · vNet   │◀──│  VIM           │
+│  virtualization layer (hypervisor) │   └────────────────┘
+│  hardware: compute·storage·network │
+└────────────────────────────────────┘</div>
+  <h3>1. NFV Infrastructure (NFVI)</h3>
+  <p>The foundation: the hardware and virtualization environment the VNFs run on.</p>
+  <ul>
+    <li><strong>Physical resources:</strong> compute (CPU, memory), storage (disks, databases), network (NICs, switches).</li>
+    <li><strong>Virtualization layer:</strong> a hypervisor or container runtime that abstracts the hardware. Examples: <strong>VMware ESXi, KVM <span class="fx">(Kernel-based Virtual Machine)</span>, Xen, OpenStack, Docker</strong>.</li>
+    <li><strong>Virtual resources:</strong> virtual CPUs <span class="fx">(Central Processing Units)</span>, storage and networks created by the hypervisor.</li>
+  </ul>
+  <h3>2. Virtualized Network Functions (VNFs)</h3>
+  <p>Software versions of traditional network functions: <strong>vRouter, vFirewall, vLoad Balancer, virtual EPC</strong> (4G/5G core), virtual NAT <span class="fx">(Network Address Translation)</span> and VPN <span class="fx">(Virtual Private Network)</span> gateways.</p>
+  <h3>3. NFV Management and Orchestration (MANO)</h3>
+  <p>The control and management layer that coordinates the whole NFV environment. It has three parts <span class="tag add">expanded</span>, which the slides mention only in the "working" steps:</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Part</th><th>Role</th></tr>
+    <tr><td><strong>NFVO</strong> (NFV Orchestrator)</td><td>Manages whole <strong>network services</strong>: builds the service from VNFs (using the NSD), and does global resource orchestration</td></tr>
+    <tr><td><strong>VNFM</strong> (VNF Manager)</td><td>Manages the <strong>lifecycle of each VNF</strong>: deploy, scale, update, terminate</td></tr>
+    <tr><td><strong>VIM</strong> (Virtualized Infrastructure Manager)</td><td>Manages the <strong>NFVI resources</strong> (compute, storage, network). Example: OpenStack.</td></tr>
+  </table></div>
+</section>
+
+<!-- 17 -->
+<section class="topic" id="nfv-work">
+  <h2><span class="num">17</span>Working of NFV</h2>
+  <ol>
+    <li><strong>Service request:</strong> the admin requests a network service, for example firewall + load balancer.</li>
+    <li><strong>Service design:</strong> the <strong>NFVO</strong> creates a <strong>Network Service Descriptor (NSD)</strong> describing the VNFs and the links between them.</li>
+    <li><strong>Resource allocation:</strong> the <strong>VIM</strong> allocates virtual CPU, memory and bandwidth.</li>
+    <li><strong>VNF deployment:</strong> the <strong>VNFM</strong> deploys the VNFs on VMs <span class="fx">(Virtual Machines)</span> or containers.</li>
+    <li><strong>Service chaining:</strong> the VNFs are linked logically with virtual links, for example firewall → load balancer → router.</li>
+    <li><strong>Orchestration and monitoring:</strong> MANO monitors performance, scaling and fault recovery.</li>
+    <li><strong>Termination:</strong> when the service is no longer needed, MANO tears it down and frees the resources.</li>
+  </ol>
+</section>
+
+<!-- 18 -->
+<section class="topic" id="nfv-benefits">
+  <h2><span class="num">18</span>NFV Benefits and Applications</h2>
+  <h3>Benefits</h3>
+  <ol>
+    <li><strong>Cost reduction:</strong> off-the-shelf servers instead of proprietary hardware, which lowers capital and operating costs (CapEx and OpEx).</li>
+    <li><strong>Flexibility and scalability:</strong> VNFs scale up or down automatically, and new services deploy in minutes rather than weeks.</li>
+    <li><strong>Faster time-to-market:</strong> rollout is software-based.</li>
+    <li><strong>Energy efficiency:</strong> consolidation lowers power and cooling needs.</li>
+    <li><strong>Simplified management:</strong> MANO centralises configuration, updates and faults.</li>
+    <li><strong>Vendor independence:</strong> open standards let you mix vendors.</li>
+    <li><strong>Service innovation:</strong> try new services without changing hardware.</li>
+  </ol>
+  <h3>Applications</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Application</th><th>Description</th></tr>
+    <tr><td><strong>vCPE</strong> (virtual Customer Premises Equipment)</td><td>Replaces routers, firewalls and VPN boxes at customer sites with cloud-hosted VNFs</td></tr>
+    <tr><td><strong>vEPC</strong> (virtual Evolved Packet Core)</td><td>Virtualised 4G/5G mobile core</td></tr>
+    <tr><td><strong>SD-WAN</strong> <span class="fx">(Software-Defined Wide Area Network)</span></td><td>Dynamic WAN services on standard hardware</td></tr>
+    <tr><td><strong>Network security</strong></td><td>Virtual firewall, IDS/IPS and anti-DDoS VNFs</td></tr>
+    <tr><td><strong>Cloud data centers</strong></td><td>Deploy load balancers, gateways and monitors on demand</td></tr>
+    <tr><td><strong>Edge / 5G edge</strong></td><td>VNFs close to users for low latency (IoT, AR/VR)</td></tr>
+    <tr><td><strong>CDNs</strong> <span class="fx">(Content Delivery Networks)</span></td><td>Virtual caching and routing for media streaming</td></tr>
+  </table></div>
+</section>
+
+<!-- 19 -->
+<section class="topic" id="nfv-sdn">
+  <h2><span class="num">19</span>NFV vs SDN</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Feature</th><th>NFV</th><th>SDN</th></tr>
+    <tr><td>Definition</td><td>Virtualizes network functions into software</td><td>Separates the control plane from the data plane</td></tr>
+    <tr><td>Focus</td><td>Function virtualization</td><td>Centralized control and programmability</td></tr>
+    <tr><td>Key element</td><td>VNF, NFVI, MANO</td><td>SDN controller</td></tr>
+    <tr><td>Goal</td><td>Replace hardware appliances</td><td>Enable dynamic traffic control</td></tr>
+    <tr><td>Runs on</td><td>VMs or containers</td><td>Controls switches through APIs (OpenFlow)</td></tr>
+    <tr><td>Origin <span class="tag add">not in slides</span></td><td>ETSI (telecom operators)</td><td>ONF <span class="fx">(Open Networking Foundation)</span> / academia (Stanford)</td></tr>
+    <tr><td>Dependency</td><td>Can work without SDN</td><td>Can help NFV by routing traffic between VNFs</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember:</strong> they're <strong>complementary</strong>. SDN provides <em>programmable connectivity</em> and NFV provides <em>virtualised network services</em>. SDN separates the control and data planes. NFV separates software from hardware.</div>
+</section>
+
+<!-- 20 -->
+<section class="topic" id="edge">
+  <h2><span class="num">20</span>Edge Computing and Edge Networking</h2>
+  <div class="def"><strong>Edge computing</strong> is a <strong>distributed computing paradigm</strong> where data processing and storage happen <strong>close to the data source or end user</strong>, instead of entirely in a central cloud or data center. This cuts <strong>latency and bandwidth usage</strong>.</div>
+  <p><strong>Example:</strong> a self-driving car processes its sensor data in real time on its onboard computer (the "edge") instead of sending it to a remote cloud.</p>
+  <div class="def"><strong>Edge networking</strong> is the <strong>network infrastructure and connectivity</strong> that supports edge computing. It links edge devices, edge servers and cloud resources efficiently, often using <strong>5G, SD-WAN or IoT networks</strong>.</div>
+  <p><strong>Example:</strong> in a smart factory, edge networking connects robots, cameras and sensors to a local edge server that analyses data instantly.</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Cloud computing</th><th>Edge computing <span class="tag add">comparison not in slides</span></th></tr>
+    <tr><td>Centralised, far-away data centers</td><td>Distributed, near the data source</td></tr>
+    <tr><td>Higher latency</td><td>Very low latency</td></tr>
+    <tr><td>All raw data is sent upstream</td><td>Only summaries are sent to the cloud</td></tr>
+    <tr><td>Huge storage and compute</td><td>Limited local resources</td></tr>
+  </table></div>
+</section>
+
+<!-- 21 -->
+<section class="topic" id="edge-comp">
+  <h2><span class="num">21</span>Components of Edge Computing Architecture</h2>
+<div class="tree">        ☁  CLOUD LAYER  (long-term storage, ML training)
+                ▲  only summaries / sync
+        EDGE GATEWAY  (protocol translation, filter, encrypt)
+                ▲
+        EDGE NODES / SERVERS  (local processing, decisions)
+                ▲
+        END DEVICES  (sensors, phones, meters, vehicles)</div>
+  <ol>
+    <li><strong>End devices:</strong> the data generators, such as IoT sensors, smartphones, smart meters and vehicles. They collect data and send it to nearby edge nodes.</li>
+    <li><strong>Edge nodes / edge servers:</strong> located near the source (cell tower, factory floor, local office). They do local processing, analytics, caching and decision-making.</li>
+    <li><strong>Edge gateway:</strong> the bridge between devices and the cloud. It does <strong>protocol translation, filtering, encryption and aggregation</strong>.</li>
+    <li><strong>Cloud layer:</strong> long-term storage, global coordination and ML <span class="fx">(Machine Learning)</span> model training. Edge nodes sync processed data to it periodically.</li>
+  </ol>
+</section>
+
+<!-- 22 -->
+<section class="topic" id="edge-work">
+  <h2><span class="num">22</span>Working and Benefits of Edge Computing</h2>
+  <h3>Working</h3>
+  <ol>
+    <li><strong>Data collection:</strong> sensors and IoT devices generate data (temperature, video).</li>
+    <li><strong>Local processing:</strong> the data goes to a nearby edge server, not the cloud.</li>
+    <li><strong>Decision making:</strong> the edge node analyses it and acts in real time.</li>
+    <li><strong>Cloud communication:</strong> only essential or summarised data goes to the cloud.</li>
+  </ol>
+  <h3>Benefits</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Benefit</th><th>Description</th></tr>
+    <tr><td><strong>Low latency</strong></td><td>Processing near users gives faster responses (real-time apps)</td></tr>
+    <tr><td><strong>Reduced bandwidth</strong></td><td>Less data sent to the cloud, so less congestion</td></tr>
+    <tr><td><strong>Improved reliability</strong></td><td>Works even if the cloud link is lost</td></tr>
+    <tr><td><strong>Enhanced security</strong></td><td>Sensitive data stays local</td></tr>
+    <tr><td><strong>Scalability</strong></td><td>Easy to scale across many locations</td></tr>
+    <tr><td><strong>Cost efficiency</strong></td><td>Lower cloud storage and transmission cost</td></tr>
+  </table></div>
+</section>
+
+<!-- 23 -->
+<section class="topic" id="edge-chal">
+  <h2><span class="num">23</span>Challenges of Edge Computing <span class="tag add">not in PDF</span></h2>
+  <p>The syllabus lists "Challenges" for 4.4, but the PDF doesn't cover them. These are the standard points:</p>
+  <ol>
+    <li><strong>Security and privacy:</strong> many distributed nodes in physically exposed places means a bigger attack surface. Nodes are harder to protect than one guarded data center.</li>
+    <li><strong>Limited resources:</strong> edge nodes have less CPU, memory, storage and power than the cloud.</li>
+    <li><strong>Management complexity:</strong> deploying, updating and monitoring thousands of distributed nodes is hard.</li>
+    <li><strong>Heterogeneity and interoperability:</strong> many device types, vendors and protocols, with few common standards.</li>
+    <li><strong>Network reliability:</strong> connectivity between edge and cloud can be intermittent, so data has to be synchronised.</li>
+    <li><strong>Data consistency:</strong> keeping data in sync between edge nodes and the cloud.</li>
+    <li><strong>Cost of deployment:</strong> building infrastructure at many sites is expensive.</li>
+    <li><strong>Scalability and orchestration:</strong> deciding <em>where</em> each workload should run (edge or cloud) as demand changes.</li>
+  </ol>
+  <div class="tip"><strong>Remember "SLIM-DC":</strong> Security, Limited resources, Interoperability, Management, Data consistency, Cost.</div>
+</section>
+
+<!-- 24 -->
+<section class="topic" id="edge-apps">
+  <h2><span class="num">24</span>Edge Applications and Supporting Technologies</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Domain</th><th>Application</th></tr>
+    <tr><td><strong>Autonomous vehicles</strong></td><td>Real-time image and sensor processing for safe navigation</td></tr>
+    <tr><td><strong>Smart cities</strong></td><td>Traffic lights and surveillance cameras with low latency</td></tr>
+    <tr><td><strong>Industrial IoT</strong></td><td>Predictive maintenance: analyse machine data to prevent failure</td></tr>
+    <tr><td><strong>Healthcare</strong></td><td>Wearables analyse health data locally for instant alerts</td></tr>
+    <tr><td><strong>Retail</strong></td><td>Smart checkout, real-time inventory, personalised ads</td></tr>
+    <tr><td><strong>Agriculture</strong></td><td>Precision farming: soil and crop sensors</td></tr>
+    <tr><td><strong>5G networks</strong></td><td>5G <strong>MEC</strong> (Multi-access Edge Computing) for ultra-low latency</td></tr>
+    <tr><td><strong>Gaming and AR/VR</strong></td><td>Real-time rendering with less lag</td></tr>
+    <tr><td><strong>Energy</strong></td><td>Smart grids: optimise usage and detect faults instantly</td></tr>
+  </table></div>
+  <h3>Supporting technologies</h3>
+  <ul>
+    <li>5G and <strong>MEC</strong> (Multi-access Edge Computing)</li>
+    <li>SDN and NFV</li>
+    <li>Containerization (Docker, Kubernetes)</li>
+    <li>AI/ML at the edge (TinyML, Edge AI)</li>
+    <li>IoT platforms (AWS IoT Greengrass, Azure IoT Edge, Google Edge TPU)</li>
+  </ul>
+</section>
+
+<!-- 25 -->
+<section class="topic" id="mm">
+  <h2><span class="num">25</span>Multimedia Wireless Networks</h2>
+  <div class="def">A <strong>multimedia wireless network</strong> carries <strong>audio, video and voice</strong> over wireless links (Wi-Fi, 4G, 5G, Bluetooth), either <strong>in real time</strong> (live) or <strong>on demand</strong> (stored).</div>
+  <h3>Key characteristics</h3>
+  <ul>
+    <li>Handles both real-time (live) and non-real-time (stored) data.</li>
+    <li>Needs <strong>high bandwidth</strong> and <strong>low latency</strong>.</li>
+    <li>Uses <strong>compression</strong> (MP3, H.264) to save bandwidth.</li>
+    <li>Uses <strong>QoS</strong> mechanisms for smooth playback.</li>
+  </ul>
+  <p><strong>Examples:</strong> YouTube and Netflix (video), Spotify (audio), WhatsApp calls (VoIP).</p>
+</section>
+
+<!-- 26 -->
+<section class="topic" id="stream">
+  <h2><span class="num">26</span>Streaming Audio and Video</h2>
+  <div class="def"><strong>Streaming</strong> is the <strong>continuous transmission</strong> of audio or video from a server to a client, where <strong>playback starts before the whole file has downloaded</strong>.</div>
+  <h3>Working</h3>
+<div class="tree">Capture ─▶ Encode (codec) ─▶ Segment ─▶ Transmit (RTP/RTSP) ─▶ Buffer ─▶ Decode &amp; Play</div>
+  <ol>
+    <li><strong>Content creation:</strong> captured and encoded with a codec (H.264 video, MP3 audio).</li>
+    <li><strong>Segmentation:</strong> split into small chunks or packets.</li>
+    <li><strong>Transmission:</strong> sent using protocols such as RTP and RTSP.</li>
+    <li><strong>Buffering:</strong> the client stores a few seconds ahead for smooth playback (this hides jitter).</li>
+    <li><strong>Decoding and playback:</strong> plays while new packets keep arriving.</li>
+  </ol>
+  <h3>Types</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Live streaming</th><th>On-demand streaming</th></tr>
+    <tr><td>Real-time, as it happens</td><td>Pre-recorded, stored content</td></tr>
+    <tr><td>Live matches, YouTube Live</td><td>Netflix, Spotify</td></tr>
+    <tr><td>Can't pause ahead or seek forward</td><td>Pause, rewind, seek</td></tr>
+  </table></div>
+  <h3>Advantages</h3>
+  <ul>
+    <li>Real-time playback</li>
+    <li>Less storage needed on the client</li>
+    <li>Easy content distribution</li>
+  </ul>
+</section>
+
+<!-- 27 -->
+<section class="topic" id="voip">
+  <h2><span class="num">27</span>Voice over Internet Protocol (VoIP)</h2>
+  <div class="def"><strong>VoIP</strong> transmits <strong>voice over IP-based networks</strong> instead of the traditional <strong>PSTN</strong> <span class="fx">(Public Switched Telephone Network)</span>. It converts the analog voice to digital, compresses it, splits it into packets and sends them over the Internet. The receiver reassembles the packets and converts them back to sound.</div>
+  <h3>Process</h3>
+<div class="tree">Mic ─▶ ADC ─▶ Codec (G.711/G.729/Opus) ─▶ Packetize ─▶ UDP/IP ─▶ Internet
+                                                                   │
+Speaker ◀─ DAC ◀─ Decode ◀─ Reorder by sequence no. ◀──────────────┘</div>
+  <ol>
+    <li>The user speaks. An <strong>ADC</strong> (Analog-to-Digital Converter) digitises the voice.</li>
+    <li>A <strong>codec</strong> (G.711, G.729, Opus) compresses it to save bandwidth.</li>
+    <li>The data is split into small packets and sent over IP, usually <strong>UDP</strong> to avoid delay.</li>
+    <li>The receiver <strong>orders the packets by sequence number</strong> and rebuilds the sound with a <strong>DAC</strong> <span class="fx">(Digital-to-Analog Converter)</span>.</li>
+  </ol>
+  <h3>Features</h3>
+  <p>Video conferencing, call forwarding, voicemail, group calls, IM <span class="fx">(Instant Messaging)</span> integration. Used by Skype, Zoom, WhatsApp and Microsoft Teams.</p>
+  <h3>Challenges in wireless networks</h3>
+  <ul>
+    <li><strong>Latency</strong> (delay), <strong>jitter</strong> (timing variation) and <strong>packet loss</strong> lower audio quality.</li>
+    <li>Fixed by: <strong>RTP</strong> (timing, sequencing), <strong>RTCP</strong> (quality feedback), <strong>SIP</strong> (call setup and teardown).</li>
+  </ul>
+  <div class="tip"><strong>Remember the VoIP protocol team:</strong> SIP <span class="fx">(Session Initiation Protocol)</span> <em>sets up</em> the call, RTP <em>carries</em> the voice, RTCP <em>reports</em> on quality.</div>
+</section>
+
+<!-- 28 -->
+<section class="topic" id="rtp">
+  <h2><span class="num">28</span>Real-time Transport Protocol (RTP)</h2>
+  <div class="def"><strong>RTP (Real-time Transport Protocol)</strong> is the protocol for transmitting <strong>real-time multimedia (audio and video)</strong> over IP networks. It provides end-to-end delivery for time-sensitive data such as streaming, telephony and video conferencing. It runs <strong>over UDP</strong>.</div>
+<div class="tree">Sender                              Receiver
+   ──── RTP packets (over UDP) ────────▶
+   ◀─── RTCP feedback (optional) ──────</div>
+  <h3>Key points</h3>
+  <ul>
+    <li>RTP <strong>does not guarantee delivery</strong> or prevent loss, because UDP is fast but unreliable.</li>
+    <li><strong>Sequence numbers</strong> let the receiver detect loss and restore order.</li>
+    <li><strong>Timestamps</strong> synchronise streams, for example lip-sync between audio and video.</li>
+  </ul>
+  <h3>RTP header fields</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Field</th><th>Bits</th><th>Purpose</th></tr>
+    <tr><td>Version (V)</td><td>2</td><td>RTP version (2)</td></tr>
+    <tr><td>Padding (P)</td><td>1</td><td>Padding bytes at the end</td></tr>
+    <tr><td>Extension (X) <span class="tag add">not in slides</span></td><td>1</td><td>A header extension is present</td></tr>
+    <tr><td>CSRC <span class="fx">(Contributing Source)</span> count (CC) <span class="tag add">not in slides</span></td><td>4</td><td>Number of contributing sources</td></tr>
+    <tr><td>Marker (M) <span class="tag add">not in slides</span></td><td>1</td><td>Marks an important event, such as the start of a frame</td></tr>
+    <tr><td>Payload type (PT) <span class="tag add">not in slides</span></td><td>7</td><td>Encoding (codec) of the payload</td></tr>
+    <tr><td>Sequence number</td><td>16</td><td>Detects loss and reorders packets</td></tr>
+    <tr><td>Timestamp</td><td>32</td><td>Sampling instant, for sync and jitter calculation</td></tr>
+    <tr><td>SSRC <span class="fx">(Synchronization Source)</span></td><td>32</td><td>Synchronization source: identifies the stream</td></tr>
+    <tr><td>Payload</td><td>variable</td><td>The actual audio or video data</td></tr>
+  </table></div>
+  <p>The fixed header is <strong>12 bytes</strong>.<span class="tag add">not in slides</span></p>
+  <h3>RTCP (RTP Control Protocol)</h3>
+  <p>Runs alongside RTP and sends <strong>feedback</strong> on network conditions: <strong>jitter, packet loss, delay</strong>. Applications use it to adjust their sending rate and keep quality up. It carries no media itself.</p>
+  <div class="pc">
+    <div class="pros"><h4>Advantages</h4><ul>
+      <li>Low latency: suits real-time voice and video</li>
+      <li>Synchronization through timestamps</li>
+      <li>Supports QoS</li>
+      <li>Interoperable: widely used</li>
+      <li>Detects errors through sequence numbers</li>
+    </ul></div>
+    <div class="cons"><h4>Applications</h4><ul>
+      <li>VoIP: Skype, Zoom</li>
+      <li>Video conferencing: Meet, Teams</li>
+      <li>Live streaming: YouTube Live, Twitch</li>
+      <li>Telepresence and online gaming</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="topic" id="rtsp">
+  <h2><span class="num">29</span>Real-Time Streaming Protocol (RTSP)</h2>
+  <div class="def"><strong>RTSP (Real-Time Streaming Protocol)</strong> is an <strong>application-layer control protocol</strong> that manages streaming sessions between a client and a server. It does <strong>not carry the media</strong> itself. It works like a <strong>remote control</strong>, with commands to play, pause, stop and seek.</div>
+  <ul>
+    <li>Works <strong>with RTP</strong>: RTP delivers the media, and RTSP controls it.</li>
+    <li>Control messages usually go over <strong>TCP</strong> (reliable, port 554<span class="tag add">not in slides</span>). Media goes over <strong>UDP</strong> via RTP.</li>
+    <li>Can use <strong>SDP</strong> (Session Description Protocol) to describe the session: codecs, ports, timing.</li>
+    <li>Used for video on demand, CCTV <span class="fx">(Closed-Circuit Television)</span> and IP cameras, and IPTV <span class="fx">(Internet Protocol Television)</span>.</li>
+  </ul>
+  <h3>RTSP methods</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Method</th><th>Purpose</th></tr>
+    <tr><td>OPTIONS <span class="tag add">not in slides</span></td><td>Ask which methods the server supports</td></tr>
+    <tr><td>DESCRIBE <span class="tag add">not in slides</span></td><td>Get the media description (SDP)</td></tr>
+    <tr><td><strong>SETUP</strong></td><td>Set up transport for a stream (ports, protocol)</td></tr>
+    <tr><td><strong>PLAY</strong></td><td>Start or resume sending media via RTP</td></tr>
+    <tr><td><strong>PAUSE</strong></td><td>Pause temporarily, keeping the session</td></tr>
+    <tr><td><strong>TEARDOWN</strong></td><td>End the session and free resources</td></tr>
+  </table></div>
+<div class="tree">Client                         Server
+  ── SETUP ──────────────────────▶
+  ◀───────────────── 200 OK (session id)
+  ── PLAY ───────────────────────▶
+  ◀═════════ RTP media stream ═════
+  ── PAUSE ──────────────────────▶
+  ── TEARDOWN ───────────────────▶</div>
+  <div class="pc">
+    <div class="pros"><h4>Advantages</h4><ul>
+      <li>Interactive control: play, pause, stop</li>
+      <li>Efficient streaming together with RTP</li>
+      <li>Scales to large servers</li>
+      <li>Supports both live and on-demand</li>
+      <li>Can use TCP <span class="fx">(Transmission Control Protocol)</span> or UDP</li>
+    </ul></div>
+    <div class="cons"><h4>Applications</h4><ul>
+      <li>Video-on-demand services</li>
+      <li>IP cameras and CCTV</li>
+      <li>Multimedia streaming servers</li>
+      <li>Online education (live lectures)</li>
+      <li>Surveillance and remote monitoring</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="topic" id="rtp-rtsp">
+  <h2><span class="num">30</span>RTP and RTSP Working Together</h2>
+  <ol>
+    <li>The client sends <strong>SETUP</strong> and <strong>PLAY</strong> via <strong>RTSP</strong>.</li>
+    <li>The server streams the media in <strong>RTP</strong> packets.</li>
+    <li><strong>RTCP</strong> periodically exchanges control info: delay, jitter, loss.</li>
+    <li>The client sends <strong>PAUSE</strong> or <strong>TEARDOWN</strong> via RTSP to control playback.</li>
+  </ol>
+  <h3>RTP vs RTSP vs RTCP</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>RTP</th><th>RTCP</th><th>RTSP</th></tr>
+    <tr><td>Role</td><td>Carries the media data</td><td>Quality feedback and statistics</td><td>Session control (remote control)</td></tr>
+    <tr><td>Transport</td><td>UDP</td><td>UDP</td><td>Mostly TCP</td></tr>
+    <tr><td>Carries media?</td><td>Yes</td><td>No</td><td>No</td></tr>
+    <tr><td>Key content</td><td>Sequence no., timestamp, SSRC, payload</td><td>Jitter, loss, delay reports</td><td>SETUP, PLAY, PAUSE, TEARDOWN</td></tr>
+  </table></div>
+  <div class="tip"><strong>Analogy:</strong> RTSP is the TV <em>remote</em>, RTP is the <em>cable</em> carrying the picture, and RTCP is the <em>signal-strength meter</em>.</div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

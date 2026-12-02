@@ -15,6 +15,9 @@
     <a href="unit-1.html">Unit 1</a>
     <a href="unit-2.html">Unit 2</a>
     <a class="on" href="unit-3.html">Unit 3</a>
+    <a href="unit-4.html">Unit 4</a>
+    <a href="unit-5.html">Unit 5</a>
+    <a href="unit-6.html">Unit 6</a>
   </div>
   <ol>
     <li><a href="#transport">1. Transport Layer</a></li>
@@ -63,7 +66,7 @@
 2  Data link    ┐
 1  Physical     ┴────▶  Network access</div>
   <ul>
-    <li>In OSI it is <strong>Layer 4</strong>, above the network layer and below the session layer.</li>
+    <li>In OSI <span class="fx">(Open Systems Interconnection)</span> it is <strong>Layer 4</strong>, above the network layer and below the session layer.</li>
     <li>In TCP/IP it sits between the <strong>Internet layer</strong> and the <strong>Application layer</strong>.</li>
     <li>It hides the complexity of routing and gives applications <strong>end-to-end</strong> delivery.</li>
   </ul>
@@ -117,12 +120,12 @@ DNS     (port 50003) ┘                      └─▶ DNS server  (port 53)</d
   <div class="def">A <strong>port</strong> is a <strong>16-bit number (0 – 65535)</strong> that TCP or UDP uses to identify a particular <strong>application process</strong> on a host.</div>
   <div class="table-wrap"><table class="plain">
     <tr><th>Range</th><th>Name</th><th>Use</th></tr>
-    <tr><td><strong>0 – 1023</strong></td><td>Well-known ports</td><td>Reserved for common services: HTTP 80, HTTPS 443, FTP 21, SSH 22, SMTP 25, DNS 53</td></tr>
-    <tr><td><strong>1024 – 49151</strong></td><td>Registered ports</td><td>Less common applications that need a fixed port. Organisations can register them with <strong>IANA</strong>.</td></tr>
+    <tr><td><strong>0 – 1023</strong></td><td>Well-known ports</td><td>Reserved for common services: HTTP 80, HTTPS <span class="fx">(HyperText Transfer Protocol Secure)</span> 443, FTP <span class="fx">(File Transfer Protocol)</span> 21, SSH <span class="fx">(Secure Shell)</span> 22, SMTP <span class="fx">(Simple Mail Transfer Protocol)</span> 25, DNS <span class="fx">(Domain Name System)</span> 53</td></tr>
+    <tr><td><strong>1024 – 49151</strong></td><td>Registered ports</td><td>Less common applications that need a fixed port. Organisations can register them with <strong>IANA</strong> <span class="fx">(Internet Assigned Numbers Authority)</span>.</td></tr>
     <tr><td><strong>49152 – 65535</strong></td><td>Dynamic / ephemeral / private</td><td>Temporary, short-lived connections (e.g. the client side). Not assigned to anyone.</td></tr>
   </table></div>
   <h3>Socket</h3>
-  <div class="def">A <strong>socket</strong> is a <strong>communication endpoint</strong>, identified by the combination of <strong>IP address + transport protocol + port number</strong>.</div>
+  <div class="def">A <strong>socket</strong> is a <strong>communication endpoint</strong>, identified by the combination of <strong>IP <span class="fx">(Internet Protocol)</span> address + transport protocol + port number</strong>.</div>
   <ul>
     <li>Web server: <code>(192.168.1.10, TCP, 80)</code></li>
     <li>Email on the same host: <code>(192.168.1.10, TCP, 25)</code></li>
@@ -195,7 +198,7 @@ DNS     (port 50003) ┘                      └─▶ DNS server  (port 53)</d
     <tr><td>Sequence number (32)</td><td>Position of the <strong>first data byte</strong> of this segment in the byte stream.</td></tr>
     <tr><td>Acknowledgment number (32)</td><td>The <strong>next byte expected</strong> from the other side.</td></tr>
     <tr><td>Data offset (4)</td><td>Header length.</td></tr>
-    <tr><td>Flags (9)</td><td>Control bits: <strong>SYN</strong> (start connection), <strong>ACK</strong> (acknowledgement valid), <strong>FIN</strong> (finish), <strong>RST</strong> (reset), PSH, URG.</td></tr>
+    <tr><td>Flags (9)</td><td>Control bits: <strong>SYN</strong> (start connection), <strong>ACK</strong> (acknowledgement valid), <strong>FIN</strong> (finish), <strong>RST</strong> (reset), PSH <span class="fx">(Push)</span>, URG <span class="fx">(Urgent)</span>.</td></tr>
     <tr><td>Window size (16)</td><td>Receiver's free buffer space, used for flow control.</td></tr>
     <tr><td>Checksum (16)</td><td>Error detection.</td></tr>
     <tr><td>Urgent pointer (16)</td><td>Marks urgent data when URG is set.</td></tr>
@@ -213,7 +216,7 @@ DNS     (port 50003) ┘                      └─▶ DNS server  (port 53)</d
       │ ── ACK, Seq = 1001, Ack = 5001 ──────────▶ │  3
       │        connection established              │</div>
   <ol>
-    <li><strong>SYN:</strong> the client sends a segment with SYN set and its ISN (x = 1000).</li>
+    <li><strong>SYN <span class="fx">(Synchronize)</span>:</strong> the client sends a segment with SYN set and its ISN (x = 1000).</li>
     <li><strong>SYN-ACK:</strong> the server replies with SYN and ACK set. Ack = x + 1 = 1001, and it sends its own ISN (y = 5000).</li>
     <li><strong>ACK:</strong> the client acknowledges with Ack = y + 1 = 5001. The connection is open.</li>
   </ol>
@@ -287,7 +290,7 @@ As ACKs arrive, the window slides to the right →</div>
     <li>Preserves <strong>message boundaries</strong>: each datagram is independent.</li>
   </ul>
   <h3>When UDP is preferred</h3>
-  <p>Live audio and video streaming · online multiplayer games · <strong>DNS</strong> queries · <strong>VoIP</strong>, wherever speed matters more than perfect delivery.</p>
+  <p>Live audio and video streaming · online multiplayer games · <strong>DNS</strong> queries · <strong>VoIP</strong> <span class="fx">(Voice over Internet Protocol)</span>, wherever speed matters more than perfect delivery.</p>
   <div class="pc">
     <div class="pros"><h4>Advantages</h4><ul>
       <li>Low overhead, minimal delay</li>
@@ -505,7 +508,7 @@ TSN 103 SI 0 SSN 2  TSN 106 SI 1 SSN 1  TSN 109 SI 2 SSN 1
     <tr><td>0</td><td>DATA</td><td>User data</td></tr>
     <tr><td>1</td><td>INIT</td><td>Sets up an association</td></tr>
     <tr><td>2</td><td>INIT ACK</td><td>Acknowledges the INIT chunk</td></tr>
-    <tr><td>3</td><td>SACK</td><td>Selective acknowledgement</td></tr>
+    <tr><td>3</td><td>SACK <span class="fx">(Selective Acknowledgement)</span></td><td>Selective acknowledgement</td></tr>
     <tr><td>4</td><td>HEARTBEAT</td><td>Probes the peer to check it's alive</td></tr>
     <tr><td>5</td><td>HEARTBEAT ACK</td><td>Acknowledges HEARTBEAT</td></tr>
     <tr><td>6</td><td>ABORT</td><td>Aborts an association</td></tr>
@@ -599,7 +602,7 @@ TSN 103 SI 0 SSN 2  TSN 106 SI 1 SSN 1  TSN 109 SI 2 SSN 1
     <tr><td>Multistreaming</td><td>No</td><td>No</td><td><strong>Yes</strong></td></tr>
     <tr><td>Multihoming</td><td>No</td><td>No</td><td><strong>Yes</strong></td></tr>
     <tr><td>Header</td><td>8 bytes</td><td>20–60 bytes</td><td>12-byte general header + chunks</td></tr>
-    <tr><td>Checksum</td><td>16-bit (optional)</td><td>16-bit</td><td>32-bit CRC</td></tr>
+    <tr><td>Checksum</td><td>16-bit (optional)</td><td>16-bit</td><td>32-bit CRC <span class="fx">(Cyclic Redundancy Check)</span></td></tr>
     <tr><td>Setup</td><td>None</td><td>3-way handshake</td><td>4-way handshake (with cookie)</td></tr>
     <tr><td>Data unit</td><td>User datagram</td><td>Segment</td><td>Packet (with chunks)</td></tr>
     <tr><td>Typical use</td><td>DNS, VoIP, streaming</td><td>Web, email, FTP</td><td>Telecom signalling, multimedia</td></tr>

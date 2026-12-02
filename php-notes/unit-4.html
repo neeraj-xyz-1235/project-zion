@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms, Cookies and Sessions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">PHP Notes</a></div>
+  <div class="sub">Unit 4 · Forms, Cookies, Sessions &amp; Exceptions</div>
+  <div class="pages">
+    <a href="unit-1.html">Unit 1</a>
+    <a href="unit-2.html">Unit 2</a>
+    <a href="unit-3.html">Unit 3</a>
+    <a class="on" href="unit-4.html">Unit 4</a>
+    <a href="unit-5.html">Unit 5</a>
+    <a href="unit-6.html">Unit 6</a>
+  </div>
+  <ol>
+    <li><a href="#forms">1. Form Handling</a></li>
+    <li><a href="#form-attr">2. Form Attributes</a></li>
+    <li><a href="#form-elements">3. Form Elements</a></li>
+    <li><a href="#get">4. GET Form</a></li>
+    <li><a href="#post">5. POST Form</a></li>
+    <li><a href="#get-post">6. GET vs POST</a></li>
+    <li><a href="#validation">7. Form Validation</a></li>
+    <li><a href="#upload">8. File Upload</a></li>
+    <li><a href="#inc-req">9. Include &amp; Require</a></li>
+    <li><a href="#include">10. include</a></li>
+    <li><a href="#require">11. require</a></li>
+    <li><a href="#inc-vs-req">12. include vs require</a></li>
+    <li><a href="#cookies">13. Cookies</a></li>
+    <li><a href="#setcookie">14. setcookie()</a></li>
+    <li><a href="#cookie-work">15. Working of Cookies</a></li>
+    <li><a href="#cookie-read">16. Retrieve a Cookie</a></li>
+    <li><a href="#cookie-delete">17. Delete a Cookie</a></li>
+    <li><a href="#sessions">18. Sessions</a></li>
+    <li><a href="#session-work">19. Working of Sessions</a></li>
+    <li><a href="#session-funcs">20. Session Functions</a></li>
+    <li><a href="#cookie-session">21. Cookies vs Sessions</a></li>
+    <li><a href="#exceptions">22. Exception Handling</a></li>
+    <li><a href="#try-catch">23. try, catch, throw, finally</a></li>
+    <li><a href="#divzero">24. Divide-by-Zero Demo</a></li>
+    <li><a href="#custom-ex">25. Multiple catch &amp; Custom Exceptions</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 4: Forms, Include/Require, Cookies, Sessions and Exceptions</h1>
+  <p>Reading user input with GET and POST, reusing files with include and require, remembering users with cookies and sessions, and handling runtime errors with try, catch, throw and finally.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="forms">
+  <h2><span class="num">1</span>Form Handling</h2>
+  <div class="def"><strong>Form handling</strong> is the process of <strong>collecting data a user enters in an HTML form</strong> and <strong>processing it on the server</strong> with PHP, after validating it.</div>
+  <ul>
+    <li>An HTML-only website is <strong>static</strong>. Forms make it <strong>interactive and dynamic</strong>.</li>
+    <li>An <strong>HTML form</strong> is a collection of controls (text fields, checkboxes, radio buttons and so on) that let the user enter or select data.</li>
+    <li>The data is processed either <strong>client-side</strong> (in the browser, with JavaScript) or <strong>server-side</strong> (sent to a PHP script).</li>
+    <li>PHP reads it through the superglobals <strong><code>$_GET</code></strong>, <strong><code>$_POST</code></strong> and <code>$_REQUEST</code>.</li>
+  </ul>
+<div class="tree">User fills form ─▶ Submit ─▶ Browser sends data (GET/POST) ─▶ PHP script
+                                                                  │
+                     Browser shows result ◀── HTML response ◀─────┘ ($_GET / $_POST)</div>
+  <h3>Syntax</h3>
+  <div class="decl">&lt;form action="script.php" method="post"&gt;
+    form controls...
+&lt;/form&gt;</div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="form-attr">
+  <h2><span class="num">2</span>Form Attributes</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Attribute</th><th>Purpose</th><th>Values / example</th></tr>
+    <tr><td><strong>action</strong></td><td>Where the form data is sent on submit (a URL or PHP file)</td><td><code>action="process_form.php"</code></td></tr>
+    <tr><td><strong>method</strong></td><td>HTTP method used to send the data</td><td><code>get</code> (default), <code>post</code>, <code>dialog</code> (inside an HTML5 &lt;dialog&gt;, rare)</td></tr>
+    <tr><td><strong>enctype</strong></td><td>How the data is encoded before sending (mainly with POST)</td><td><code>application/x-www-form-urlencoded</code> (default, key=value)<br><code>multipart/form-data</code> (needed for <strong>file upload</strong>)<br><code>text/plain</code> (debugging only)</td></tr>
+    <tr><td><strong>name</strong></td><td>A unique name for the form (useful with several forms on one page)</td><td><code>name="loginForm"</code></td></tr>
+    <tr><td><strong>target</strong></td><td>Where to show the response</td><td><code>_self</code> (default, same tab), <code>_blank</code> (new tab), <code>_parent</code> (parent frame), <code>_top</code> (full window, breaks out of frames)</td></tr>
+  </table></div>
+  <h3>Submitting to the same page</h3>
+<div class="code"><script type="text/plain">
+<form action="<?php echo htmlentities($_SERVER['PHP_SELF']); ?>" method="post">
+</script></div>
+  <ul>
+    <li><code>$_SERVER['PHP_SELF']</code> returns the name of the current script.</li>
+    <li><code>htmlentities()</code> escapes special characters, which prevents <strong>XSS (cross-site scripting)</strong> attacks.</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="form-elements">
+  <h2><span class="num">3</span>Form Elements</h2>
+  <div class="def"><strong>Form elements (controls)</strong> let the user enter data or choose from options. Most are made with <code>&lt;input&gt;</code>, whose <strong>type</strong> attribute decides what kind of control it is.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Element</th><th>What it is</th><th>Syntax</th></tr>
+    <tr><td><strong>Text</strong></td><td>One-line text box</td><td><code>&lt;input type="text" name="employee"&gt;</code></td></tr>
+    <tr><td><strong>Password</strong></td><td>One-line box that hides the characters</td><td><code>&lt;input type="password" name="pwd"&gt;</code></td></tr>
+    <tr><td><strong>Radio</strong></td><td>Round button, ON/OFF. <strong>Only one</strong> per group (same name) can be chosen.</td><td><code>&lt;input type="radio" name="gender" value="Male"&gt;</code></td></tr>
+    <tr><td><strong>Checkbox</strong></td><td>Square box. <strong>Zero or more</strong> can be chosen. Use <code>name="x[]"</code> to get an array.</td><td><code>&lt;input type="checkbox" name="sports[]" value="Cricket"&gt;</code></td></tr>
+    <tr><td><strong>File</strong></td><td>Button to choose a file to upload. The form needs <code>enctype="multipart/form-data"</code>.</td><td><code>&lt;input type="file" name="file"&gt;</code></td></tr>
+    <tr><td><strong>Select</strong></td><td>Drop-down list. Each choice is an <code>&lt;option&gt;</code>.</td><td><code>&lt;select name="subject"&gt;&lt;option value="math"&gt;Mathematics&lt;/option&gt;&lt;/select&gt;</code></td></tr>
+    <tr><td><strong>Submit</strong> <span class="tag add">not in slides</span></td><td>Button that sends the form</td><td><code>&lt;input type="submit" value="Send"&gt;</code></td></tr>
+  </table></div>
+  <h3>Demo: reading radio, checkbox and select</h3>
+<div class="code"><script type="text/plain">
+<form method="post">
+  <input type="radio" name="gender" value="Male"> Male
+  <input type="radio" name="gender" value="Female"> Female <br>
+  <input type="checkbox" name="sports[]" value="Cricket"> Cricket
+  <input type="checkbox" name="sports[]" value="Football"> Football <br>
+  <select name="subject">
+    <option value="physics">Physics</option>
+    <option value="math">Mathematics</option>
+  </select>
+  <input type="submit" value="Send">
+</form>
+<?php
+if (isset($_POST['gender'])) {
+    echo "Gender: " . $_POST['gender'] . "<br>";
+    echo "Sports: " . implode(", ", $_POST['sports'] ?? []) . "<br>";
+    echo "Subject: " . $_POST['subject'];
+}
+?>
+</script></div>
+  <div class="out-label">Output (after choosing Female, Cricket + Football, Mathematics)</div>
+<div class="tree">Gender: Female
+Sports: Cricket, Football
+Subject: math</div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="get">
+  <h2><span class="num">4</span>PHP GET Form</h2>
+  <div class="def">With <strong>GET</strong>, form data is <strong>appended to the URL</strong> as a query string (<code>?name=John</code>) and read in PHP with the <strong><code>$_GET</code></strong> superglobal. GET is the <strong>default</strong> form method.</div>
+  <h3>Rules</h3>
+  <ul>
+    <li>Data is <strong>visible in the URL</strong>, so it isn't secure. Never use it for passwords.</li>
+    <li>Only a <strong>limited amount</strong> of data can be sent (about 2048 characters).</li>
+    <li>Good for searches and other non-sensitive data. The page can be bookmarked.</li>
+  </ul>
+  <h3>Demo</h3>
+<div class="code"><script type="text/plain">
+<!-- form.html -->
+<form action="welcome.php" method="get">
+  Name: <input type="text" name="name"/>
+  <input type="submit" value="visit"/>
+</form>
+
+<?php
+// welcome.php
+$name = $_GET["name"];   // receiving name field value
+echo "Welcome, $name";
+?>
+</script></div>
+  <div class="out-label">Output (typing Sonoo). URL: welcome.php?name=Sonoo</div>
+<div class="tree">Welcome, Sonoo</div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="post">
+  <h2><span class="num">5</span>PHP POST Form</h2>
+  <div class="def">With <strong>POST</strong>, form data is sent <strong>in the HTTP request body</strong>, not in the URL, and is read in PHP with the <strong><code>$_POST</code></strong> superglobal.</div>
+  <h3>Rules</h3>
+  <ul>
+    <li>Data is <strong>not visible in the URL</strong>.</li>
+    <li><strong>Large amounts</strong> of data can be sent.</li>
+    <li>Used for login and registration forms, and file and image uploads.</li>
+  </ul>
+  <div class="note">The slides call POST "secured". It only <em>hides</em> the data from the URL. The data still travels as plain text unless the site uses <strong>HTTPS</strong>. It's safer than GET, not secure on its own.</div>
+  <h3>Demo</h3>
+<div class="code"><script type="text/plain">
+<!-- form.html -->
+<form action="login.php" method="post">
+  Name: <input type="text" name="name"/> <br>
+  Password: <input type="password" name="password"/> <br>
+  <input type="submit" value="login"/>
+</form>
+
+<?php
+// login.php
+$name = $_POST["name"];
+$password = $_POST["password"];
+echo "Welcome: $name, your password is: $password";
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Welcome: Sonoo, your password is: 1234</div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="get-post">
+  <h2><span class="num">6</span>GET vs POST</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Basis</th><th>GET</th><th>POST</th></tr>
+    <tr><td>Data sent through</td><td>The URL (query string)</td><td>The HTTP request body</td></tr>
+    <tr><td>Visibility</td><td>Visible in the address bar</td><td>Hidden from the URL</td></tr>
+    <tr><td>Data limit</td><td>About 2048 characters (browser-dependent)</td><td>No practical limit</td></tr>
+    <tr><td>Security</td><td>Less secure, not for passwords</td><td>More secure, for sensitive data</td></tr>
+    <tr><td>Bookmarking</td><td>Can be bookmarked</td><td>Cannot be bookmarked</td></tr>
+    <tr><td>Caching</td><td>Can be cached</td><td>Not cached easily</td></tr>
+    <tr><td>File upload <span class="tag add">not in slides</span></td><td>Not possible</td><td>Possible (with multipart/form-data)</td></tr>
+    <tr><td>Typical use</td><td>Retrieving data: search queries</td><td>Submitting data: forms, files</td></tr>
+    <tr><td>PHP access</td><td><code>$_GET['name']</code></td><td><code>$_POST['name']</code></td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember:</strong> GET = "get me something" (read, in the URL). POST = "post (send) something" (write, hidden). <code>$_REQUEST</code> reads both.</div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="validation">
+  <h2><span class="num">7</span>Form Validation <span class="tag add">not in slides</span></h2>
+  <div class="def"><strong>Form validation</strong> checks that submitted data is <strong>present, in the right format and safe</strong> before it's used. The slides mention that PHP "may verify user-provided data prior to processing". This is how.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Function</th><th>Use</th></tr>
+    <tr><td><code>isset($x)</code></td><td>Was the field sent at all?</td></tr>
+    <tr><td><code>empty($x)</code></td><td>Is it blank ("", 0, null)?</td></tr>
+    <tr><td><code>trim($x)</code></td><td>Remove extra spaces</td></tr>
+    <tr><td><code>htmlspecialchars($x)</code></td><td>Escape &lt; &gt; &amp; " to stop XSS</td></tr>
+    <tr><td><code>filter_var($x, FILTER_VALIDATE_EMAIL)</code></td><td>Check an email or number format</td></tr>
+  </table></div>
+<div class="code"><script type="text/plain">
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = trim($_POST["email"]);
+    if (empty($email)) {
+        echo "Email is required";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo "Invalid email format";
+    } else {
+        echo "Valid email: " . htmlspecialchars($email);
+    }
+}
+?>
+</script></div>
+  <div class="out-label">Output (entering abc@xyz)</div>
+<div class="tree">Invalid email format</div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="upload">
+  <h2><span class="num">8</span>File Upload with $_FILES <span class="tag add">not in slides</span></h2>
+  <p>The slides introduce <code>&lt;input type="file"&gt;</code> but not how PHP receives the file. Uploaded files arrive in <strong><code>$_FILES</code></strong>, and <strong><code>move_uploaded_file()</code></strong> saves them.</p>
+<div class="code"><script type="text/plain">
+<form action="upload.php" method="post" enctype="multipart/form-data">
+  <input type="file" name="file">
+  <input type="submit" value="Upload">
+</form>
+
+<?php
+// upload.php
+$name = $_FILES["file"]["name"];       // original file name
+$tmp  = $_FILES["file"]["tmp_name"];   // temporary location
+if (move_uploaded_file($tmp, "uploads/" . $name)) {
+    echo "Uploaded: $name";
+} else {
+    echo "Upload failed";
+}
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Uploaded: notes.pdf</div>
+  <p>Other keys: <code>["size"]</code> (in bytes), <code>["type"]</code> (MIME type), <code>["error"]</code> (0 means OK).</p>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="inc-req">
+  <h2><span class="num">9</span>Include and Require (File Inclusion)</h2>
+  <div class="def"><strong>File inclusion</strong> lets you insert the contents of one PHP or HTML file into another, so that <strong>common code</strong> (header, footer, menu, database config) is <strong>written once and reused</strong> on many pages. PHP has two ways: <strong><code>include</code></strong> and <strong><code>require</code></strong>.</div>
+  <ul>
+    <li>Both work the same way, <strong>except when the file is missing</strong>:
+      <ul>
+        <li><code>include</code> gives a <strong>warning (E_WARNING)</strong> and the script <strong>continues</strong>.</li>
+        <li><code>require</code> gives a <strong>fatal error (E_COMPILE_ERROR)</strong> and the script <strong>stops</strong>.</li>
+      </ul></li>
+  </ul>
+  <h3>Advantages</h3>
+  <ul>
+    <li><strong>Code reusability:</strong> the same HTML or PHP code is used in many scripts.</li>
+    <li><strong>Easy editing:</strong> change the one included file and every page that uses it updates.</li>
+  </ul>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="include">
+  <h2><span class="num">10</span>include</h2>
+  <div class="def"><strong><code>include</code></strong> inserts a file given by a <strong>relative or absolute path</strong>. If the file isn't found, PHP shows a <strong>warning and continues</strong>.</div>
+  <h3>Syntax</h3>
+  <div class="decl">include 'filename';
+include('filename');</div>
+  <h3>Demo</h3>
+<div class="code"><script type="text/plain">
+<!-- footer.html -->
+<p>Copyright 2025 - All rights reserved.</p>
+
+<!-- main.php -->
+<?php include("footer.html"); ?>
+<p>Thank you for learning PHP</p>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Copyright 2025 - All rights reserved.
+Thank you for learning PHP</div>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="require">
+  <h2><span class="num">11</span>require</h2>
+  <div class="def"><strong><code>require</code></strong> also inserts a file, but if the file <strong>isn't found</strong>, PHP raises a <strong>fatal error and stops</strong> the script. Use it for <strong>essential</strong> files such as configuration or database connections.</div>
+  <h3>Syntax</h3>
+  <div class="decl">require 'filename';
+require('filename');</div>
+  <h3>Demo</h3>
+<div class="code"><script type="text/plain">
+<?php
+// config.php
+$servername = "localhost";
+$username = "root";
+$password = "";
+?>
+
+<?php
+// main.php
+require("config.php");
+echo "Database connection initialised for $servername";
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Database connection initialised for localhost</div>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="inc-vs-req">
+  <h2><span class="num">12</span>include vs require</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Basis</th><th>include</th><th>require</th></tr>
+    <tr><td>Purpose</td><td>Include a file</td><td>Include a file</td></tr>
+    <tr><td>File missing</td><td><strong>Warning</strong> (E_WARNING)</td><td><strong>Fatal error</strong> (E_COMPILE_ERROR)</td></tr>
+    <tr><td>Execution</td><td>Continues</td><td>Stops</td></tr>
+    <tr><td>Use for</td><td>Non-essential files: header, menu, footer</td><td>Essential files: config, DB connection</td></tr>
+    <tr><td>Error message</td><td>Warning: include(abc.php): Failed to open stream</td><td>Fatal error: require(): Failed opening required 'abc.php'</td></tr>
+  </table></div>
+  <div class="note">The slides give the require error as <strong>E_COMPILE_ERROR</strong> in one place and <strong>E_ERROR</strong> in the comparison table. The correct one is <strong>E_COMPILE_ERROR</strong>, which is a fatal error, so both slides agree the script stops.</div>
+  <h3>include_once and require_once <span class="tag add">not in slides</span></h3>
+  <p>These work the same way, but they <strong>skip the file if it was already included</strong>. That avoids "function already declared" errors when the same file is included twice.</p>
+  <div class="tip"><strong>Remember:</strong> <strong>require</strong> = "<em>required</em>, can't live without it". The page dies if it's missing.</div>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="cookies">
+  <h2><span class="num">13</span>Cookies</h2>
+  <div class="def">A <strong>cookie</strong> is a <strong>small piece of data</strong> that the web server <strong>stores in the user's browser</strong>. It is used to <strong>identify the user and remember information</strong> between page requests.</div>
+  <h3>Uses</h3>
+  <ul>
+    <li>Login information ("remember me")</li>
+    <li>User preferences, such as theme or language</li>
+    <li>Shopping cart items</li>
+  </ul>
+  <h3>Rules</h3>
+  <ul>
+    <li>Set with <strong><code>setcookie()</code></strong> and read with the <strong><code>$_COOKIE</code></strong> superglobal.</li>
+    <li><code>setcookie()</code> must be called <strong>before any output</strong> (before <code>&lt;html&gt;</code> or any echo), because cookies are sent in the HTTP headers.</li>
+    <li>A cookie set on this request is only available in <code>$_COOKIE</code> from the <strong>next</strong> request.</li>
+    <li>Size limit is about <strong>4 KB</strong> per cookie.</li>
+  </ul>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="setcookie">
+  <h2><span class="num">14</span>setcookie() Function</h2>
+  <div class="def"><code>setcookie()</code> <strong>sends a cookie</strong> to the browser along with the HTTP response.</div>
+  <div class="decl">setcookie(name, value, expire, path, domain, secure, httponly);</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Parameter</th><th>Description</th></tr>
+    <tr><td><code>name</code></td><td>Name of the cookie (required)</td></tr>
+    <tr><td><code>value</code></td><td>Value stored in the cookie</td></tr>
+    <tr><td><code>expire</code></td><td>Expiry time as a Unix timestamp in seconds, such as <code>time() + 3600</code>. If omitted or 0, the cookie is deleted when the browser closes.</td></tr>
+    <tr><td><code>path</code></td><td>Path on the server where the cookie is available (<code>"/"</code> = the whole site)</td></tr>
+    <tr><td><code>domain</code></td><td>Domain the cookie is valid for</td></tr>
+    <tr><td><code>secure</code></td><td>If TRUE, the cookie is only sent over HTTPS</td></tr>
+    <tr><td><code>httponly</code></td><td>If TRUE, JavaScript can't read the cookie (protects against XSS)</td></tr>
+  </table></div>
+  <h3>Examples</h3>
+<div class="code"><script type="text/plain">
+<?php
+setcookie("CookieName", "CookieValue");                  // until the browser closes
+setcookie("Username", "Tech", time() + 3600);            // expires in 1 hour
+setcookie("SessionID", "12345", time() + 86400,
+          "/app/", "example.com", true, true);           // 24 h, HTTPS only, no JS
+?>
+</script></div>
+  <div class="note">The slide's Example 2 has no output written. With <code>echo $_COOKIE["Username"];</code> on the next page load within 1 hour, it prints <strong>Tech</strong>.</div>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="cookie-work">
+  <h2><span class="num">15</span>Working of PHP Cookies</h2>
+<div class="tree">Browser                                         Server
+  │ 1. GET /page.php (no cookie yet)  ─────────────▶ │
+  │ ◀──── 2. page + Set-Cookie: username=xyz ──────── │  setcookie()
+  │   (browser stores the cookie)                     │
+  │ 3. GET /next.php  + Cookie: username=xyz ───────▶ │  $_COOKIE["username"]</div>
+  <ol>
+    <li><strong>Browser sends a request:</strong> a normal HTTP request. No cookie exists yet on a first visit.</li>
+    <li><strong>Server responds with a cookie:</strong> PHP calls <code>setcookie("username", "xyz", time() + 3600, "/");</code> and the cookie travels with the response. The browser stores it.</li>
+    <li><strong>Browser sends the request plus the cookie:</strong> on every later request to the same site, the browser automatically sends the cookie back. PHP reads it with <code>$_COOKIE["username"]</code>.</li>
+  </ol>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="cookie-read">
+  <h2><span class="num">16</span>Retrieve a Cookie</h2>
+  <div class="decl">$value = $_COOKIE["CookieName"];   // returns the cookie value</div>
+  <p>Always check with <code>isset()</code> first, because the cookie may not exist yet.</p>
+<div class="code"><script type="text/plain">
+<?php
+setcookie("user", "Sam");     // must come before any HTML
+?>
+<html>
+<body>
+<?php
+if (!isset($_COOKIE["user"])) {
+    echo "Sorry, cookie is not found!";
+} else {
+    echo "Cookie Value: " . $_COOKIE["user"];
+}
+?>
+</body>
+</html>
+</script></div>
+  <div class="out-label">Output (first visit)</div>
+<div class="tree">Sorry, cookie is not found!</div>
+  <div class="out-label">Output (after refreshing)</div>
+<div class="tree">Cookie Value: Sam</div>
+  <div class="note">The slides split this into <code>cookie1.php</code> and <code>cookie1.html</code>. A <strong>.html</strong> file won't run PHP code, so both parts must be in a <strong>.php</strong> file, as shown above.</div>
+</section>
+
+<!-- 17 -->
+<section class="topic" id="cookie-delete">
+  <h2><span class="num">17</span>Delete a Cookie</h2>
+  <div class="def">To delete a cookie, <strong>set it again with an expiry time in the past</strong>. The browser then removes it.</div>
+<div class="code"><script type="text/plain">
+<?php
+setcookie("username", "", time() - 3600, "/");
+echo "Cookie 'username' deleted.";
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Cookie 'username' deleted.</div>
+  <ul>
+    <li><code>"username"</code> is the cookie to delete.</li>
+    <li><code>""</code> empties the value.</li>
+    <li><code>time() - 3600</code> sets the expiry an hour in the past.</li>
+    <li><code>"/"</code> must match the path the cookie was created with.</li>
+  </ul>
+</section>
+
+<!-- 18 -->
+<section class="topic" id="sessions">
+  <h2><span class="num">18</span>Sessions</h2>
+  <div class="def">A <strong>session</strong> is a way to <strong>store information on the server</strong> and make it <strong>available across multiple pages</strong> for a specific user, until the user closes the browser or the session is destroyed.</div>
+  <h3>Why sessions are needed</h3>
+  <ul>
+    <li><strong>HTTP is stateless:</strong> it doesn't remember anything between page requests.</li>
+    <li>Sessions <strong>maintain the user's state</strong> throughout a visit.</li>
+    <li>Example: after login, the user should stay logged in on every page. Shopping sites keep cart data (username, product code, name, price) from page to page.</li>
+  </ul>
+  <h3>Key points</h3>
+  <ul>
+    <li>Data lives on the <strong>server</strong>. Only a <strong>session ID</strong> is stored on the client, in a cookie called <strong>PHPSESSID</strong>.</li>
+    <li>Read and write the data with the <strong><code>$_SESSION</code></strong> superglobal (an associative array).</li>
+    <li>Every page using sessions must call <strong><code>session_start()</code></strong> at the very top.</li>
+  </ul>
+</section>
+
+<!-- 19 -->
+<section class="topic" id="session-work">
+  <h2><span class="num">19</span>Working of PHP Sessions</h2>
+<div class="tree">User 1 ──1.1 request──▶ ┌────────────────────────┐   session files on server
+                        │ Container (PHP engine) │   sess_a7f3k2… → User 1 data
+User 2 ──2.1 request──▶ │ 1.2 / 2.2 create a     │   sess_9bq1x7… → User 2 data
+                        │ unique session ID each │
+                        └────────────────────────┘
+          ◀── Set-Cookie: PHPSESSID=a7f3k2p9d6s8l0 ──</div>
+  <ol>
+    <li><strong>The user sends a request</strong> with no session information yet.</li>
+    <li><strong>The container receives it:</strong> the web server or PHP engine checks for a session ID cookie. If there isn't one, it's a new session.</li>
+    <li><strong>A unique session ID is created:</strong> a random string, such as <code>a7f3k2p9d6s8l0</code>, one per user.</li>
+    <li><strong>The server stores session data</strong> in a session file (often in <code>/tmp</code>) holding that user's <code>$_SESSION</code> variables.</li>
+    <li><strong>The session ID is sent to the browser</strong> as a cookie: <code>Set-Cookie: PHPSESSID=a7f3k2p9d6s8l0</code>.</li>
+    <li><strong>The user makes another request:</strong> the cookie is sent automatically, and the server finds the matching data.</li>
+    <li><strong>Each user is separate:</strong> different IDs keep User 1's and User 2's data apart.</li>
+    <li><strong>The session ends</strong> when the browser closes, after an inactivity timeout, or when <code>session_destroy()</code> is called.</li>
+  </ol>
+</section>
+
+<!-- 20 -->
+<section class="topic" id="session-funcs">
+  <h2><span class="num">20</span>Session Functions and Demo</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Task</th><th>Code</th></tr>
+    <tr><td>Start or resume a session (at the top of the page)</td><td><code>session_start();</code></td></tr>
+    <tr><td>Store a variable</td><td><code>$_SESSION["username"] = "Vedanti";</code></td></tr>
+    <tr><td>Access a variable</td><td><code>echo $_SESSION["username"];</code></td></tr>
+    <tr><td>Update a variable</td><td><code>$_SESSION["username"] = "Anil";</code></td></tr>
+    <tr><td>Remove one variable</td><td><code>unset($_SESSION["username"]);</code></td></tr>
+    <tr><td>Remove all variables</td><td><code>session_unset();</code></td></tr>
+    <tr><td>Destroy the whole session</td><td><code>session_destroy();</code></td></tr>
+    <tr><td>Get the session ID <span class="tag add">not in slides</span></td><td><code>echo session_id();</code></td></tr>
+  </table></div>
+  <h3>Demo: three pages</h3>
+<div class="code"><script type="text/plain">
+<?php
+// start_session.php
+session_start();
+$_SESSION["username"] = "sam";
+$_SESSION["user_id"] = 101;
+echo "Session variables are set successfully!";
+?>
+
+<?php
+// access_session.php
+session_start();
+echo "Welcome " . $_SESSION["username"] . "<br>";
+echo "Your User ID is: " . $_SESSION["user_id"];
+?>
+
+<?php
+// destroy_session.php
+session_start();
+session_unset();      // remove all session variables
+session_destroy();    // destroy the session
+echo "Session has been destroyed successfully!";
+?>
+</script></div>
+  <div class="out-label">Output (opening the three pages in order)</div>
+<div class="tree">Session variables are set successfully!
+Welcome sam
+Your User ID is: 101
+Session has been destroyed successfully!</div>
+</section>
+
+<!-- 21 -->
+<section class="topic" id="cookie-session">
+  <h2><span class="num">21</span>Cookies vs Sessions</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Basis</th><th>Cookies</th><th>Sessions</th></tr>
+    <tr><td>Storage</td><td>Client's browser</td><td>Server</td></tr>
+    <tr><td>Security</td><td>Less secure: users can view or edit them</td><td>More secure: data isn't exposed</td></tr>
+    <tr><td>Lifetime</td><td>Can last long (even after the browser closes) if an expiry is set</td><td>Until the browser closes or the session is destroyed</td></tr>
+    <tr><td>Size</td><td>About 4 KB per cookie</td><td>Large, limited by the server</td></tr>
+    <tr><td>Access</td><td><code>$_COOKIE</code></td><td><code>$_SESSION</code></td></tr>
+    <tr><td>Start <span class="tag add">not in slides</span></td><td><code>setcookie()</code></td><td><code>session_start()</code></td></tr>
+    <tr><td>Use for</td><td>"Remember me", preferences</td><td>Login state, cart</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember:</strong> a <strong>cookie</strong> is a token in <em>your</em> pocket (browser). A <strong>session</strong> is a locker at the <em>server</em>, and the cookie only holds the locker number (PHPSESSID).</div>
+</section>
+
+<!-- 22 -->
+<section class="topic" id="exceptions">
+  <h2><span class="num">22</span>Exception Handling</h2>
+  <div class="def">An <strong>exception</strong> is an <strong>unexpected result of a program</strong> (a runtime error) that the <strong>program itself can handle</strong>. <strong>Exception handling</strong> is the mechanism (try, catch, throw, finally) that handles it so the <strong>normal flow of the application continues</strong>.</div>
+  <ul>
+    <li>An exception <strong>disrupts the normal flow</strong> of the program.</li>
+    <li><strong>Exception vs error:</strong> an exception <em>can</em> be handled by the program, while an error generally <em>cannot</em>.</li>
+    <li>A classic example is <strong>divide by zero</strong>.</li>
+    <li>When an exception is thrown, PHP <strong>jumps</strong> to the matching <code>catch</code> block and skips the rest of the <code>try</code>.</li>
+  </ul>
+  <div class="note">The slides list "IOException, SQLException, ClassNotFoundException". Those are <strong>Java</strong> exceptions. PHP's built-in ones include <code>Exception</code>, <code>ErrorException</code>, <code>InvalidArgumentException</code>, <code>PDOException</code>, <code>mysqli_sql_exception</code>, and the <code>Error</code> types such as <code>DivisionByZeroError</code> and <code>TypeError</code>.</div>
+  <h3>Exception object methods <span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Method</th><th>Returns</th></tr>
+    <tr><td><code>getMessage()</code></td><td>The error message</td></tr>
+    <tr><td><code>getCode()</code></td><td>The error code</td></tr>
+    <tr><td><code>getFile()</code></td><td>The file where it was thrown</td></tr>
+    <tr><td><code>getLine()</code></td><td>The line number</td></tr>
+  </table></div>
+</section>
+
+<!-- 23 -->
+<section class="topic" id="try-catch">
+  <h2><span class="num">23</span>try, catch, throw and finally</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Keyword</th><th>Role</th><th>Rules</th></tr>
+    <tr><td><strong>try</strong></td><td>Wraps code that <strong>may throw</strong> an exception</td><td>Must be followed by <code>catch</code> and/or <code>finally</code>. Can have <strong>several catch blocks</strong>.</td></tr>
+    <tr><td><strong>catch</strong></td><td><strong>Catches</strong> and handles the exception from the try block. PHP picks the matching catch and puts the object in a variable (<code>$e</code>).</td><td>Can't be used alone. Comes right after try. There can be more than one.</td></tr>
+    <tr><td><strong>throw</strong></td><td>Keyword that <strong>raises</strong> an exception manually: <code>throw new Exception("msg");</code></td><td>Every throw should have a catch somewhere, or PHP gives an "Uncaught exception" fatal error.</td></tr>
+    <tr><td><strong>finally</strong></td><td>Code that <strong>always runs</strong>, whether or not an exception happened</td><td>Used for clean-up: closing DB connections and files. Placed after the catch blocks, or instead of them.</td></tr>
+  </table></div>
+  <div class="decl">try {
+    // risky code; may throw
+} catch (Exception $e) {
+    // handle it
+} finally {
+    // always runs
+}</div>
+  <div class="note">Two slide points are Java-style and not quite right for PHP:<br>
+  • "A try block must have at least one catch block": since PHP 5.5, <code>try { } finally { }</code> with no catch is allowed (the slides also say "catch <em>or</em> finally").<br>
+  • "throw ... lists the exceptions thrown by a function": that describes Java's <code>throws</code> clause. PHP has no <code>throws</code>. It only has the <code>throw</code> statement.</div>
+</section>
+
+<!-- 24 -->
+<section class="topic" id="divzero">
+  <h2><span class="num">24</span>Demo: Divide by Zero</h2>
+  <p>Check the divisor first. If it is zero, <strong>throw</strong> an Exception, which the <strong>catch</strong> block handles, and <strong>finally</strong> always prints its message.</p>
+<div class="code"><script type="text/plain">
+<?php
+function divide($a, $b) {
+    if ($b == 0) {
+        throw new Exception("Error: Division by zero is not allowed!");
+    }
+    return $a / $b;
+}
+
+try {
+    $result = divide(10, 0);
+    echo "Result: " . $result;          // skipped
+} catch (Exception $e) {
+    echo "Exception caught: " . $e->getMessage();
+} finally {
+    echo "<br>Operation Completed.";
+}
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Exception caught: Error: Division by zero is not allowed!
+Operation Completed.</div>
+  <div class="note">The slide says dividing by zero "normally generates a warning and returns INF". That was true in <strong>PHP 7</strong>. In <strong>PHP 8</strong>, <code>10 / 0</code> throws a <strong><code>DivisionByZeroError</code></strong>, which you can catch with <code>catch (DivisionByZeroError $e)</code>. The manual-throw demo above works in both versions.</div>
+</section>
+
+<!-- 25 -->
+<section class="topic" id="custom-ex">
+  <h2><span class="num">25</span>Multiple catch and Custom Exceptions <span class="tag add">not in slides</span></h2>
+  <p>A custom exception is a class that <strong>extends Exception</strong>. With several catch blocks, PHP runs the <strong>first one that matches</strong> the exception's type.</p>
+<div class="code"><script type="text/plain">
+<?php
+class AgeException extends Exception {}
+
+function checkAge($age) {
+    if (!is_numeric($age)) {
+        throw new InvalidArgumentException("Age must be a number");
+    }
+    if ($age < 18) {
+        throw new AgeException("Must be 18 or older");
+    }
+    return "Access granted";
+}
+
+try {
+    echo checkAge(15);
+} catch (AgeException $e) {
+    echo "Age error: " . $e->getMessage();
+} catch (InvalidArgumentException $e) {
+    echo "Input error: " . $e->getMessage();
+}
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Age error: Must be 18 or older</div>
+  <div class="tip"><strong>Order matters:</strong> put the more specific catch blocks (child classes) <em>before</em> the general <code>catch (Exception $e)</code>, otherwise the general one catches everything first.</div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

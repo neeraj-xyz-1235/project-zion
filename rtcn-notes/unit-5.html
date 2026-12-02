@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Management and Monitoring</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">RTCN Notes</a></div>
+  <div class="sub">Unit 5 · Network Management &amp; Monitoring</div>
+  <div class="pages">
+    <a href="unit-1.html">Unit 1</a>
+    <a href="unit-2.html">Unit 2</a>
+    <a href="unit-3.html">Unit 3</a>
+    <a href="unit-4.html">Unit 4</a>
+    <a class="on" href="unit-5.html">Unit 5</a>
+    <a href="unit-6.html">Unit 6</a>
+  </div>
+  <ol>
+    <li><a href="#nm">1. Network Management &amp; Scope</a></li>
+    <li><a href="#role">2. Role &amp; Importance</a></li>
+    <li><a href="#fcaps">3. FCAPS Functions</a></li>
+    <li><a href="#fcaps-ex">4. FCAPS Examples &amp; Tools</a></li>
+    <li><a href="#framework">5. Management Framework</a></li>
+    <li><a href="#elements">6. Framework Elements</a></li>
+    <li><a href="#snmp">7. SNMP</a></li>
+    <li><a href="#snmp-arch">8. SNMP Architecture &amp; Operation</a></li>
+    <li><a href="#snmp-pdu">9. SNMP Messages &amp; Versions</a></li>
+    <li><a href="#mib">10. MIB &amp; SMI</a></li>
+    <li><a href="#cmip">11. CMIP</a></li>
+    <li><a href="#snmp-cmip">12. SNMP vs CMIP</a></li>
+    <li><a href="#monitoring">13. Network Monitoring &amp; Importance</a></li>
+    <li><a href="#mgmt-mon">14. Management vs Monitoring</a></li>
+    <li><a href="#params">15. Performance Parameters</a></li>
+    <li><a href="#throughput">16. Throughput / Bandwidth</a></li>
+    <li><a href="#latency">17. Latency / Delay</a></li>
+    <li><a href="#jitter">18. Jitter</a></li>
+    <li><a href="#loss">19. Packet Loss</a></li>
+    <li><a href="#avail">20. Availability / Uptime</a></li>
+    <li><a href="#active">21. Active Monitoring</a></li>
+    <li><a href="#passive">22. Passive Monitoring</a></li>
+    <li><a href="#hybrid">23. Hybrid Monitoring</a></li>
+    <li><a href="#methods-cmp">24. Comparison of Methods</a></li>
+    <li><a href="#tools">25. Monitoring Tools</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 5: Network Management and Monitoring</h1>
+  <p>Scope and FCAPS functions, the management framework, SNMP and CMIP, network performance parameters with worked numericals, and active, passive and hybrid monitoring with their tools.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="nm">
+  <h2><span class="num">1</span>Network Management and Its Scope</h2>
+  <div class="def"><strong>Network management</strong> is the set of <strong>processes, tools and techniques</strong> used to <strong>monitor, operate, secure and maintain</strong> computer networks, so that they are reliable, perform well and stay secure.</div>
+  <h3>Scope (per Stallings)</h3>
+  <ul>
+    <li>Monitoring and controlling network devices (routers, switches, servers).</li>
+    <li>Maintaining performance metrics such as bandwidth use and latency.</li>
+    <li>Ensuring secure, uninterrupted data communication.</li>
+    <li>Managing configurations, updates and documentation.</li>
+    <li>Detecting, isolating and resolving faults.</li>
+    <li>Capacity planning and forecasting future needs.</li>
+  </ul>
+  <h3>Added scope in modern systems (cloud, IoT, 5G)</h3>
+  <ul>
+    <li>Virtualised network management (SDN/NFV)</li>
+    <li>Automated monitoring and alerting</li>
+    <li>Policy-based traffic control</li>
+    <li>End-to-end QoS management</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="role">
+  <h2><span class="num">2</span>Role and Importance in Modern Communication Systems</h2>
+  <h3>Key roles</h3>
+  <ul>
+    <li><strong>Ensuring availability:</strong> keep the network running with minimal downtime.</li>
+    <li><strong>Performance optimization:</strong> detect congestion, bottlenecks and inefficiency.</li>
+    <li><strong>Security enforcement:</strong> protect against intrusion, malware and unauthorized access.</li>
+    <li><strong>Policy management:</strong> enforce rules for bandwidth use and access control.</li>
+    <li><strong>Automation and orchestration:</strong> dynamic management through tools such as SDN <span class="fx">(Software Defined Networking)</span> controllers.</li>
+  </ul>
+  <h3>Why it is essential</h3>
+  <ul>
+    <li>Modern networks are complex, interconnected and global.</li>
+    <li>QoS-sensitive apps (VoIP, video conferencing, cloud) need real-time monitoring.</li>
+    <li>Cyber threats demand continuous visibility.</li>
+    <li>IoT <span class="fx">(Internet of Things)</span> and mobile users create huge, dynamic traffic.</li>
+  </ul>
+  <h3>Without it, networks suffer</h3>
+  <ul>
+    <li>Congestion and high latency</li>
+    <li>Service outages</li>
+    <li>Vulnerability to attacks</li>
+    <li>Inefficient resource use</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="fcaps">
+  <h2><span class="num">3</span>Network Management Functions: the FCAPS Model</h2>
+  <div class="def"><strong>FCAPS</strong> <span class="fx">(Fault, Configuration, Accounting, Performance, Security)</span> is the <strong>ISO</strong> <span class="fx">(International Organization for Standardization)</span> model that divides network management into five functional areas: <strong>Fault, Configuration, Accounting, Performance and Security</strong> management.</div>
+<div class="tree">                  FCAPS
+   ┌──────┬───────┼────────┬──────────┐
+ Fault  Config  Accounting  Perf.   Security</div>
+  <div class="table-wrap"><table>
+    <tr><th>Area</th><th>What it does</th><th>Key details</th></tr>
+    <tr><td><strong>F</strong>ault</td><td>Detect, log, notify, isolate and <strong>correct</strong> network faults</td><td>Goal: the network is always available and faults are fixed fast. A <strong>fault</strong> is an abnormal condition that needs attention (a cut cable). An <strong>error</strong> is a single event (one bit error).</td></tr>
+    <tr><td><strong>C</strong>onfiguration</td><td>Initialise the network, provision resources, and set, maintain, add and update components and their relationships</td><td>Device and network configuration, done locally or remotely. Automated by <strong>DHCP <span class="fx">(Dynamic Host Configuration Protocol)</span> and DNS <span class="fx">(Domain Name System)</span></strong>.</td></tr>
+    <tr><td><strong>A</strong>ccounting</td><td>Track resource use for <strong>billing</strong> or analysis</td><td>Measure resources consumed, set billing parameters, maintain billing databases, produce usage reports</td></tr>
+    <tr><td><strong>P</strong>erformance</td><td>Evaluate and report the behaviour and effectiveness of the network</td><td>Gather traffic volume, availability, response time, throughput, delay, jitter and loss</td></tr>
+    <tr><td><strong>S</strong>ecurity</td><td>Protect against unauthorized access and attacks</td><td>Authentication, encryption, authorization, <strong>key generation, distribution and storage</strong>, firewalls, IDS <span class="fx">(Intrusion Detection System)</span>, event logs</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember FCAPS:</strong> "<strong>F</strong>ix, <strong>C</strong>onfigure, <strong>A</strong>ccount (bill), <strong>P</strong>erform, <strong>S</strong>ecure."</div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="fcaps-ex">
+  <h2><span class="num">4</span>FCAPS Examples and Management Tools</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Area</th><th>Scenario</th><th>What happens</th></tr>
+    <tr><td>Fault</td><td>A router interface goes down</td><td>An SNMP trap fires an alert. The NMS (such as SolarWinds) shows the interface in red. The log reads "Interface Gig0/1 Down".</td></tr>
+    <tr><td>Configuration</td><td>Change a router hostname</td><td><code>Router(config)# hostname Campus-Router-1</code>. RANCID <span class="fx">(Really Awesome New Cisco confIg Differ)</span> or Ansible backs up the config automatically.</td></tr>
+    <tr><td>Accounting</td><td>Per-user bandwidth billing</td><td>student01: download 1.5 GB, upload 230 MB, total 1.73 GB</td></tr>
+    <tr><td>Performance</td><td>Bandwidth graph</td><td>Track throughput, latency, jitter and loss over time</td></tr>
+    <tr><td>Security</td><td>Unauthorized login attempt</td><td>"Failed login for admin from 10.0.0.45". The account is locked for 15 minutes and the firewall rules or ACLs <span class="fx">(Access Control Lists)</span> are updated.</td></tr>
+  </table></div>
+<div class="tree">2024-11-03 12:45:21 ALERT: Interface GigabitEthernet0/1 DOWN
+2024-11-03 12:45:22 SNMP Trap Received from 192.168.10.1</div>
+  <h3>Network management tools</h3>
+  <ul>
+    <li><strong>SolarWinds NPM <span class="fx">(Network Performance Monitor)</span>:</strong> enterprise-grade monitoring and alerts</li>
+    <li><strong>Nagios / Zabbix:</strong> open-source monitoring</li>
+    <li><strong>Wireshark:</strong> traffic analysis</li>
+    <li><strong>PRTG <span class="fx">(Paessler Router Traffic Grapher)</span>:</strong> bandwidth and performance monitoring</li>
+    <li><strong>Cisco Prime:</strong> device lifecycle management</li>
+  </ul>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="framework">
+  <h2><span class="num">5</span>Network Management Framework</h2>
+  <div class="def">A <strong>network management framework</strong> defines the <strong>architecture, components and standard procedures</strong> used to monitor, control and manage networks. It makes network operations systematic, interoperable and standards-based, so that issues are detected and fixed quickly.</div>
+  <h3>Objectives</h3>
+  <ul>
+    <li><strong>Unified management:</strong> one way to manage devices from many vendors.</li>
+    <li><strong>Automation:</strong> fewer manual tasks such as config updates.</li>
+    <li><strong>Monitoring:</strong> continuous monitoring of performance and faults.</li>
+    <li><strong>Security:</strong> controlled access, authentication and protection.</li>
+    <li><strong>Interoperability:</strong> different devices can communicate with the NMS <span class="fx">(Network Management System)</span>.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="elements">
+  <h2><span class="num">6</span>Elements of the Network Management Framework</h2>
+<div class="tree">┌─────────────────────┐                 ┌───────────────────────┐
+│ MANAGING SERVER     │  management     │ MANAGED DEVICE        │
+│ (in NOC, humans in  │◀═══ protocol ══▶│  agent  +  data (MIB) │
+│  the loop)          │    (SNMP)       │  router/switch/host…  │
+│ + copy of all data  │                 └───────────────────────┘
+└─────────────────────┘</div>
+  <ol>
+    <li><strong>Managing server:</strong> an application, with human network managers in the loop, running in a central station in the <strong>Network Operations Centre (NOC)</strong>. It is the <strong>centre of activity</strong>: it collects, processes and analyses management information and sends out commands. A network may have several.</li>
+    <li><strong>Managed device:</strong> network equipment plus its software, such as a host, router, switch, middlebox, modem or thermometer. It has many manageable <strong>components</strong> (an interface, for example) and <strong>configuration parameters</strong> (such as OSPF <span class="fx">(Open Shortest Path First)</span> settings).</li>
+    <li><strong>Data ("state")</strong> held by each device:
+      <ul>
+        <li><strong>Configuration data:</strong> set by the manager, such as an IP <span class="fx">(Internet Protocol)</span> address or interface speed.</li>
+        <li><strong>Operational data:</strong> learned while operating, such as the list of OSPF neighbours.</li>
+        <li><strong>Device statistics:</strong> counters and status, such as dropped packets or fan speed.</li>
+      </ul>
+      The server can <strong>read</strong> and sometimes <strong>write</strong> this data. It also keeps its own copy plus network-wide data such as the topology.</li>
+    <li><strong>Network management agent:</strong> a software process <strong>on the managed device</strong> that talks to the managing server and takes local actions on its command.</li>
+    <li><strong>Network management protocol:</strong> runs between the server and agents, letting the server query device status and act through the agents. Agents use it to report exceptional events (traps). Examples: <strong>SNMP</strong>, NETCONF/YANG.<span class="tag add">not in this PDF section</span></li>
+  </ol>
+  <div class="tip"><strong>Remember the 5 elements:</strong> <strong>S</strong>erver, <strong>D</strong>evice, <strong>D</strong>ata, <strong>A</strong>gent, <strong>P</strong>rotocol.</div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="snmp">
+  <h2><span class="num">7</span>SNMP (Simple Network Management Protocol)</h2>
+  <div class="def"><strong>SNMP</strong> is an <strong>application-layer protocol</strong> for network management and monitoring. A <strong>manager</strong> and <strong>agents</strong> on managed devices use it to exchange management information, to monitor performance, detect faults and configure devices. It is <strong>widely used in IP networks</strong>.</div>
+  <h3>SNMP framework: four components</h3>
+  <ol>
+    <li><strong>Management station:</strong> hosts the network management applications.</li>
+    <li><strong>Management agent:</strong> provides information from the MIB to the management applications and accepts control commands from the station.</li>
+    <li><strong>Management Information Base (MIB):</strong> defines the information that can be collected and controlled.</li>
+    <li><strong>Network management protocol:</strong> links the station and the agents (SNMP itself).</li>
+  </ol>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="snmp-arch">
+  <h2><span class="num">8</span>SNMP Architecture and Operation</h2>
+<div class="tree">  Manager (NMS)                      Agent (on router)
+ ┌───────────────┐                  ┌───────────────┐
+ │ mgmt app      │                  │ agent process │
+ │ SNMP          │── Get/Set ──────▶│ SNMP     MIB  │
+ │ UDP  port 162 │◀─ Response/Trap ─│ UDP  port 161 │
+ │ IP            │                  │ IP            │
+ └───────────────┘                  └───────────────┘</div>
+  <ol>
+    <li><strong>Manager process (NMS):</strong> monitors and controls devices. It reads or modifies values in the agent's <strong>MIB</strong>. Uses <strong>UDP</strong>.</li>
+    <li><strong>Agent process:</strong> runs on each managed device, collects performance and status data, and answers manager requests. It must implement SNMP and UDP.</li>
+    <li><strong>Connectionless operation:</strong> each manager–agent exchange is a <strong>separate transaction</strong> (UDP). This keeps agents simple and fast to build.</li>
+  </ol>
+  <p>Ports: the agent listens on <strong>UDP 161</strong>, and the manager receives traps on <strong>UDP 162</strong>.<span class="tag add">not in slides</span></p>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="snmp-pdu">
+  <h2><span class="num">9</span>SNMP Messages (PDUs) and Versions <span class="tag add">not in slides</span></h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>PDU <span class="fx">(Protocol Data Unit)</span></th><th>Direction</th><th>Purpose</th></tr>
+    <tr><td><strong>GetRequest</strong></td><td>Manager → Agent</td><td>Read the value of a variable</td></tr>
+    <tr><td><strong>GetNextRequest</strong></td><td>Manager → Agent</td><td>Read the next variable (walk a table)</td></tr>
+    <tr><td><strong>GetBulkRequest</strong></td><td>Manager → Agent</td><td>Read a large block of data (v2+)</td></tr>
+    <tr><td><strong>SetRequest</strong></td><td>Manager → Agent</td><td>Write or change a value (configure)</td></tr>
+    <tr><td><strong>Response</strong></td><td>Agent → Manager</td><td>Reply to Get or Set</td></tr>
+    <tr><td><strong>Trap</strong></td><td>Agent → Manager</td><td>Unsolicited alert about an event (interface down). Not acknowledged.</td></tr>
+    <tr><td><strong>InformRequest</strong></td><td>Agent/Manager → Manager</td><td>Like a trap, but <strong>acknowledged</strong></td></tr>
+  </table></div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Version</th><th>Security</th><th>Notes</th></tr>
+    <tr><td>SNMPv1</td><td>Community string (plain text)</td><td>Original, simple</td></tr>
+    <tr><td>SNMPv2c</td><td>Community string</td><td>Adds GetBulk and Inform</td></tr>
+    <tr><td>SNMPv3</td><td>User-based: authentication + encryption</td><td>Secure, and the recommended version</td></tr>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="mib">
+  <h2><span class="num">10</span>MIB and SMI <span class="tag add">expanded</span></h2>
+  <div class="def">The <strong>MIB (Management Information Base)</strong> is the collection of <strong>managed objects</strong> on a device: interfaces, hardware units, status, configuration and performance counters. The manager queries, modifies or monitors them through the agent.</div>
+  <ul>
+    <li>Each object has a unique <strong>OID (Object Identifier)</strong> in a tree, such as <code>1.3.6.1.2.1.1.5</code> (sysName).</li>
+    <li><strong>SMI (Structure of Management Information)</strong> defines the rules for naming objects and their data types (INTEGER, OCTET STRING, Counter, Gauge).</li>
+    <li>SNMP = <em>how</em> to talk. MIB = <em>what</em> to talk about. SMI = the <em>grammar</em> for describing it.</li>
+  </ul>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="cmip">
+  <h2><span class="num">11</span>CMIP (Common Management Information Protocol)</h2>
+  <div class="def"><strong>CMIP</strong> is a network management protocol defined by <strong>ISO</strong> as part of the <strong>OSI <span class="fx">(Open Systems Interconnection)</span> management framework</strong>. It provides <strong>detailed, object-oriented</strong> management of network resources, with more powerful functions than SNMP. It is used mainly in <strong>telecom</strong> environments.</div>
+  <h3>Architecture</h3>
+<div class="tree">┌──────────────────┐            ┌─────────────────────────┐
+│ MANAGER          │            │ MANAGED SYSTEM          │
+│ Managing process │◀── CMOT ──▶│ Agent process           │
+│ OSI layers       │ (CMIP over │ OSI layers              │
+└──────────────────┘   TCP/IP)  │ Managed objects (MIB)   │
+                                │ interfaces · units · …  │
+                                └─────────────────────────┘</div>
+  <ol>
+    <li><strong>Manager:</strong> the management station. Its <strong>managing process</strong> controls the devices and communicates using OSI protocols, specifically <strong>CMOT (CMIP over TCP/IP)</strong>.</li>
+    <li><strong>Managed system:</strong> the device being managed (router, switch, server). Its <strong>agent process</strong> handles requests from the manager and manages the device's internal data.</li>
+    <li><strong>Managed objects (MIB):</strong> represent the device's resources (interfaces, units, status, configuration, performance). The manager can query, modify or monitor them via the agent.</li>
+    <li><strong>Communication through the OSI layers:</strong> both processes use the OSI stack, so data exchange is reliable and standardised.</li>
+  </ol>
+  <h3>Features</h3>
+  <ul>
+    <li><strong>Object-oriented</strong> modelling of managed resources.</li>
+    <li>Sophisticated operations: <strong>event reporting, notifications, remote actions</strong>.</li>
+    <li>Better for complex environments such as telecom networks and large enterprises.</li>
+    <li>Manages both configuration data and operational data.</li>
+  </ul>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="snmp-cmip">
+  <h2><span class="num">12</span>SNMP vs CMIP <span class="tag add">table not in slides</span></h2>
+  <p>TLO 5.4 asks you to compare SNMP and CMIP. The PDF describes each protocol separately, so this table was put together from those points plus the standard differences.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Basis</th><th>SNMP</th><th>CMIP</th></tr>
+    <tr><td>Defined by</td><td>IETF (Internet)</td><td>ISO / ITU-T (OSI)</td></tr>
+    <tr><td>Transport</td><td><strong>UDP</strong>, connectionless</td><td>OSI stack / TCP (CMOT), <strong>connection-oriented</strong></td></tr>
+    <tr><td>Complexity</td><td>Simple, lightweight</td><td>Complex, heavyweight</td></tr>
+    <tr><td>Data model</td><td>Simple variables in a MIB tree</td><td><strong>Object-oriented</strong> managed objects (with inheritance)</td></tr>
+    <tr><td>Operations</td><td>Get, GetNext, Set, Trap</td><td>Get, Set, Action, Create, Delete, Event-report</td></tr>
+    <tr><td>How data is collected</td><td>Mostly <strong>polling</strong> by the manager</td><td>Mostly <strong>event reporting</strong> by agents</td></tr>
+    <tr><td>Resource needs</td><td>Low memory and CPU <span class="fx">(Central Processing Unit)</span></td><td>High memory and CPU</td></tr>
+    <tr><td>Security</td><td>Weak in v1/v2c, strong in v3</td><td>Built-in access control and authentication</td></tr>
+    <tr><td>Used in</td><td>IP / LAN <span class="fx">(Local Area Network)</span> / enterprise networks (very widely deployed)</td><td>Telecom (TMN) and large carrier networks</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember:</strong> SNMP is "<strong>S</strong>imple" and everywhere. CMIP is powerful but heavy, so it stayed in telecom.</div>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="monitoring">
+  <h2><span class="num">13</span>Network Monitoring and Its Importance <span class="tag add">not in PDF</span></h2>
+  <div class="def"><strong>Network monitoring</strong> is the systematic process of <strong>observing and analysing</strong> network devices, traffic and performance to ensure <strong>availability, reliability and security</strong>.</div>
+  <p>The syllabus (5.3) asks for the "importance" of monitoring, which the PDFs don't list. Standard points:</p>
+  <ol>
+    <li><strong>Early fault detection:</strong> spot failures before users notice, which reduces downtime.</li>
+    <li><strong>Performance optimisation:</strong> find bottlenecks, congestion and overloaded links.</li>
+    <li><strong>Security:</strong> detect unusual traffic, intrusions and DDoS <span class="fx">(Distributed Denial of Service)</span> early.</li>
+    <li><strong>Capacity planning:</strong> trend data shows when to upgrade bandwidth or hardware.</li>
+    <li><strong>SLA <span class="fx">(Service Level Agreement)</span> compliance:</strong> prove uptime and latency targets are met.</li>
+    <li><strong>Faster troubleshooting:</strong> historical data narrows down root causes.</li>
+    <li><strong>Cost savings:</strong> avoids outages and over-provisioning.</li>
+  </ol>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="mgmt-mon">
+  <h2><span class="num">14</span>Network Management vs Network Monitoring <span class="tag add">not in PDF</span></h2>
+  <div class="table-wrap"><table>
+    <tr><th>Basis</th><th>Network monitoring</th><th>Network management</th></tr>
+    <tr><td>Meaning</td><td><strong>Observing</strong> and measuring the network</td><td><strong>Controlling</strong>, configuring and maintaining the network</td></tr>
+    <tr><td>Nature</td><td>Passive: watches and reports</td><td>Active: takes corrective action</td></tr>
+    <tr><td>Scope</td><td>A <strong>subset</strong> of management (mainly the F and P of FCAPS)</td><td>Broader: all five FCAPS areas</td></tr>
+    <tr><td>Output</td><td>Alerts, graphs, reports, metrics</td><td>Config changes, fixes, policies, billing</td></tr>
+    <tr><td>Question answered</td><td>"What is happening?"</td><td>"What should we do about it?"</td></tr>
+    <tr><td>Tools</td><td>Ping, Wireshark, PRTG, NetFlow</td><td>Cisco Prime, Ansible, SDN controllers, SNMP Set</td></tr>
+    <tr><td>Key metrics</td><td>Throughput, latency, jitter, loss, availability</td><td>Uptime, compliance, cost, security posture</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember:</strong> monitoring is the <em>eyes</em>, management is the <em>hands</em>. You monitor in order to manage.</div>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="params">
+  <h2><span class="num">15</span>Network Performance Parameters</h2>
+  <div class="def"><strong>Network performance parameters</strong> are measurable indicators of the <strong>speed, reliability and quality</strong> of data transmission across a network. Together they define the network's <strong>QoS (Quality of Service)</strong>.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Parameter</th><th>Formula</th><th>Unit</th></tr>
+    <tr><td>Throughput</td><td>Data transferred ÷ time</td><td>bps</td></tr>
+    <tr><td>Latency</td><td>Propagation + Transmission + Queuing + Processing</td><td>ms or s</td></tr>
+    <tr><td>Jitter</td><td>|D<sub>i</sub> − D<sub>i−1</sub>|</td><td>ms</td></tr>
+    <tr><td>Packet loss</td><td>(Sent − Received) ÷ Sent × 100</td><td>%</td></tr>
+    <tr><td>Availability</td><td>Uptime ÷ (Uptime + Downtime) × 100</td><td>%</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember "TLJ-PA":</strong> Throughput, Latency, Jitter, Packet loss, Availability.</div>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="throughput">
+  <h2><span class="num">16</span>Throughput or Bandwidth</h2>
+  <div class="def"><strong>Throughput</strong> is the <strong>actual rate</strong> at which data is successfully transferred over a channel. <strong>Bandwidth</strong> is the <strong>maximum capacity</strong> of the link. Throughput ≤ bandwidth, and it depends on congestion, configuration and hardware.</div>
+  <div class="decl">Throughput (bps) = Total data transferred (bits) ÷ Total time (s)</div>
+  <h3>Example 1</h3>
+  <p>A 100 MB file transfers in 40 s.</p>
+<div class="tree">Throughput = (100 × 8 × 10⁶) ÷ 40 = 800 × 10⁶ ÷ 40 = 20 Mbps</div>
+  <h3>Example 2</h3>
+  <p>1 GB in 5 minutes (300 s).</p>
+<div class="tree">Throughput = (1 × 8 × 10⁹) ÷ 300 = 26.67 Mbps</div>
+  <div class="tip"><strong>Watch out:</strong> always convert <strong>bytes to bits (× 8)</strong> and <strong>minutes to seconds</strong> first.</div>
+  <p><strong>Applications:</strong> testing internet speed, monitoring data center and cloud performance, measuring file transfer and streaming efficiency.</p>
+</section>
+
+<!-- 17 -->
+<section class="topic" id="latency">
+  <h2><span class="num">17</span>Latency or Delay</h2>
+  <div class="def"><strong>Latency</strong> is the <strong>total time</strong> a packet takes to travel from source to destination. It shows how responsive the network is, which is critical for gaming and video calls.</div>
+  <h3>Four types of delay</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Delay</th><th>Meaning</th><th>Formula</th></tr>
+    <tr><td><strong>Propagation</strong></td><td>Time for the signal to travel through the medium</td><td>Distance ÷ Propagation speed</td></tr>
+    <tr><td><strong>Transmission</strong></td><td>Time to push all the packet's bits onto the link</td><td>Packet size (bits) ÷ Bandwidth (bps)</td></tr>
+    <tr><td><strong>Queuing</strong></td><td>Waiting time in the router queue</td><td>∝ network load (more traffic, longer queue)</td></tr>
+    <tr><td><strong>Processing</strong></td><td>Router time to read the header, check errors and pick the next hop</td><td>μs to ms</td></tr>
+  </table></div>
+  <div class="decl">Total latency = Propagation + Transmission + Queuing + Processing</div>
+  <h3>Quick examples</h3>
+<div class="tree">Propagation: 2000 km, speed 2×10⁸ m/s
+  = 2×10⁶ m ÷ 2×10⁸ = 0.01 s = 10 ms
+
+Transmission: 1 MB packet on a 10 Mbps link
+  = 8×10⁶ bits ÷ 10×10⁶ = 0.8 s</div>
+  <h3>Worked example 1</h3>
+  <p>2 MB packet, 20 Mbps link, 3000 km, speed 2.5 × 10⁸ m/s, queuing 2 ms, processing 1 ms.</p>
+<div class="tree">Propagation  = 3×10⁶ ÷ 2.5×10⁸      = 0.012 s
+Transmission = 2×8×10⁶ ÷ 20×10⁶     = 0.8   s
+Queuing      =                       0.002 s
+Processing   =                       0.001 s
+                                    ─────────
+Total latency                      = 0.815 s</div>
+  <h3>Worked example 2</h3>
+<div class="tree">10 ms + 5 ms + 4 ms + 1 ms = 20 ms</div>
+  <div class="tip"><strong>Don't mix up:</strong> <em>propagation</em> depends on <strong>distance</strong>. <em>Transmission</em> depends on <strong>packet size and bandwidth</strong>.</div>
+</section>
+
+<!-- 18 -->
+<section class="topic" id="jitter">
+  <h2><span class="num">18</span>Jitter</h2>
+  <div class="def"><strong>Jitter</strong> is the <strong>variation in packet arrival times</strong> (variation in delay). Packets should ideally arrive at regular intervals. High jitter distorts real-time audio and video.</div>
+  <div class="decl">Jitter = |D<sub>i</sub> − D<sub>i−1</sub>|   (D<sub>i</sub> = delay of packet i).   Average jitter = sum of differences ÷ number of differences</div>
+  <h3>Example 1</h3>
+  <p>Delays are 30 ms, 35 ms and 25 ms.</p>
+<div class="tree">|35 − 30| = 5 ms
+|25 − 35| = 10 ms
+Average jitter = (5 + 10) ÷ 2 = 7.5 ms</div>
+  <div class="note">The PDF answers this as just |35 − 30| = 5 ms, which uses only the first pair. That's the jitter between packets 1 and 2. With three packets there are two differences, so the <strong>average jitter is 7.5 ms</strong>. If the exam asks for "jitter" with three values, show both differences and average them.</div>
+  <h3>Example 2</h3>
+<div class="tree">Delays 20, 22, 25 ms
+Average jitter = (|22−20| + |25−22|) ÷ 2 = (2 + 3) ÷ 2 = 2.5 ms</div>
+  <p><strong>Applications:</strong> VoIP <span class="fx">(Voice over Internet Protocol)</span> and streaming quality, QoS measurement, router tuning. A receiver <strong>buffer</strong> (jitter buffer) smooths it out.</p>
+</section>
+
+<!-- 19 -->
+<section class="topic" id="loss">
+  <h2><span class="num">19</span>Packet Loss or Reliability</h2>
+  <div class="def"><strong>Packet loss</strong> happens when one or more packets <strong>fail to reach their destination</strong>. It directly measures the network's <strong>reliability</strong>.</div>
+  <div class="decl">Packet loss (%) = (Packets sent − Packets received) ÷ Packets sent × 100</div>
+<div class="tree">Ex 1: sent 1000, received 950 → (50 ÷ 1000) × 100 = 5%
+Ex 2: 40 lost out of 2000       → (40 ÷ 2000) × 100 = 2%</div>
+  <p><strong>Causes:</strong> congestion (queue overflow), bit errors, faulty hardware, weak wireless signal.<span class="tag add">not in slides</span></p>
+  <p><strong>Applications:</strong> troubleshooting and reliability testing, stable VoIP and video, TCP <span class="fx">(Transmission Control Protocol)</span> retransmission and congestion control.</p>
+</section>
+
+<!-- 20 -->
+<section class="topic" id="avail">
+  <h2><span class="num">20</span>Availability or Uptime</h2>
+  <div class="def"><strong>Availability</strong> is the <strong>percentage of time</strong> a network or system is <strong>operational</strong>, usually stated as uptime %.</div>
+  <div class="decl">Availability (%) = Total uptime ÷ (Total uptime + Downtime) × 100</div>
+<div class="tree">Ex 1: up 860 h out of 876 h → 860 ÷ 876 × 100 = 98.17%
+Ex 2: down 5 h in a year (8760 h)
+      → 8755 ÷ 8760 × 100 = 99.94%</div>
+  <h3>The "nines" <span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Availability</th><th>Downtime per year</th></tr>
+    <tr><td>99% (two nines)</td><td>about 3.65 days</td></tr>
+    <tr><td>99.9% (three nines)</td><td>about 8.76 hours</td></tr>
+    <tr><td>99.99% (four nines)</td><td>about 52.6 minutes</td></tr>
+    <tr><td>99.999% (five nines)</td><td>about 5.26 minutes</td></tr>
+  </table></div>
+  <p><strong>Applications:</strong> data center and cloud monitoring, SLA compliance, designing redundant systems.</p>
+</section>
+
+<!-- 21 -->
+<section class="topic" id="active">
+  <h2><span class="num">21</span>Active Monitoring</h2>
+  <div class="def"><strong>Active monitoring</strong> <strong>injects synthetic (probe) traffic</strong> into the network to measure performance metrics such as latency, jitter, throughput and loss, by watching how the infrastructure responds.</div>
+  <h3>Characteristics</h3>
+  <ul>
+    <li>Generates artificial traffic (ICMP, TCP, UDP probes).</li>
+    <li>Measures end-to-end path performance.</li>
+    <li>Works even when user traffic is low.</li>
+  </ul>
+  <div class="pc">
+    <div class="pros"><h4>Advantages</h4><ul>
+      <li>Controlled, repeatable measurements</li>
+      <li>Useful for SLA verification</li>
+      <li>Good for proactive diagnosis</li>
+    </ul></div>
+    <div class="cons"><h4>Limitations</h4><ul>
+      <li>Adds a little bandwidth overhead</li>
+      <li>Results may differ from real user experience</li>
+    </ul></div>
+  </div>
+  <h3>Tools</h3>
+  <ul>
+    <li><strong>Ping:</strong> ICMP <span class="fx">(Internet Control Message Protocol)</span> round-trip time</li>
+    <li><strong>Traceroute / tracert:</strong> path discovery and per-hop delay</li>
+    <li><strong>iPerf:</strong> bandwidth and throughput testing</li>
+    <li><strong>PathPing:</strong> ping + traceroute with loss analysis</li>
+  </ul>
+<div class="tree">&gt; ping google.com
+Reply from 142.250.72.238: bytes=32 time=18ms TTL=118
+
+&gt; tracert google.com
+1  192.168.1.1      1 ms
+2  10.0.0.1        10 ms
+3  142.250.72.238  18 ms
+
+&gt; iperf3 -c 192.168.1.100
+[ 4] 0.00-10.00 sec  1.05 GBytes  900 Mbits/sec</div>
+  <p><strong>Uses:</strong> SLA verification, path troubleshooting (which hop is slow), bandwidth testing.</p>
+</section>
+
+<!-- 22 -->
+<section class="topic" id="passive">
+  <h2><span class="num">22</span>Passive Monitoring</h2>
+  <div class="def"><strong>Passive monitoring</strong> <strong>observes real network traffic without generating any packets</strong>. It captures live packets, or analyses flow records exported by switches and routers.</div>
+  <h3>Characteristics</h3>
+  <ul>
+    <li>Adds no new traffic.</li>
+    <li>Uses packet capture (PCAP) or NetFlow/sFlow data.</li>
+    <li>Reflects genuine user experience and traffic patterns.</li>
+  </ul>
+  <div class="pc">
+    <div class="pros"><h4>Advantages</h4><ul>
+      <li>No overhead on the network</li>
+      <li>Good for long-term analysis, security and forensics</li>
+      <li>Shows bandwidth use and application behaviour</li>
+    </ul></div>
+    <div class="cons"><h4>Limitations</h4><ul>
+      <li>Needs access to links or SPAN <span class="fx">(Switched Port Analyzer)</span> ports</li>
+      <li>Storage- and compute-heavy</li>
+      <li>May miss issues when traffic is light</li>
+    </ul></div>
+  </div>
+  <h3>Tools</h3>
+  <ul>
+    <li><strong>Wireshark:</strong> deep packet inspection, filter by protocol</li>
+    <li><strong>tcpdump:</strong> command-line capture (<code>sudo tcpdump -i eth0 -n -c 5</code>)</li>
+    <li><strong>NetFlow / IPFIX <span class="fx">(IP Flow Information Export)</span> / sFlow:</strong> flow-level summaries, to find "top talkers"</li>
+    <li><strong>SNMP-based tools:</strong> MRTG <span class="fx">(Multi Router Traffic Grapher)</span>, Cacti, PRTG, for CPU, bandwidth and interface errors</li>
+  </ul>
+<div class="tree">NetFlow sample:
+Source IP     Dest IP        Bytes  Pkts  Proto
+192.168.1.2   172.217.3.78    5120     5  TCP
+192.168.1.3   172.217.3.78   10240    10  TCP
+192.168.1.4   10.0.0.5        2048     4  UDP</div>
+</section>
+
+<!-- 23 -->
+<section class="topic" id="hybrid">
+  <h2><span class="num">23</span>Hybrid Monitoring</h2>
+  <div class="def"><strong>Hybrid monitoring</strong> <strong>combines active and passive</strong> methods. It uses passive analysis as a baseline and <strong>triggers active probes</strong> when anomalies or degradation are detected.</div>
+  <ul>
+    <li>Combines real-traffic analysis with synthetic testing.</li>
+    <li>High accuracy and broad coverage.</li>
+    <li>Suits SDN, cloud and large enterprise networks.</li>
+  </ul>
+  <div class="pc">
+    <div class="pros"><h4>Advantages</h4><ul>
+      <li>Fewer blind spots than either method alone</li>
+      <li>Predictive analytics and automated fault detection</li>
+      <li>Real-time and historical views</li>
+    </ul></div>
+    <div class="cons"><h4>Limitations</h4><ul>
+      <li>More complex to configure and maintain</li>
+      <li>Correlating data sources needs advanced software</li>
+    </ul></div>
+  </div>
+  <h3>Tools</h3>
+  <ul>
+    <li><strong>Nagios XI:</strong> health checks + performance monitoring</li>
+    <li><strong>Zabbix:</strong> SNMP (passive) + active polling</li>
+    <li><strong>SolarWinds NPM:</strong> NetFlow + synthetic tests</li>
+    <li><strong>ThousandEyes:</strong> cloud-based hybrid monitoring</li>
+  </ul>
+</section>
+
+<!-- 24 -->
+<section class="topic" id="methods-cmp">
+  <h2><span class="num">24</span>Comparison of Monitoring Methods</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Method</th><th>Traffic used</th><th>Overhead</th><th>Use cases</th><th>Example tools</th></tr>
+    <tr><td><strong>Active</strong></td><td>Synthetic / test packets</td><td>Low to medium</td><td>SLA testing, fault isolation, real-time performance</td><td>Ping, traceroute, iPerf</td></tr>
+    <tr><td><strong>Passive</strong></td><td>Real network traffic</td><td>None</td><td>Security analysis, usage monitoring, capacity planning</td><td>Wireshark, tcpdump, NetFlow</td></tr>
+    <tr><td><strong>Hybrid</strong></td><td>Both</td><td>Medium</td><td>Enterprise, cloud/SDN, anomaly detection</td><td>Nagios XI, Zabbix, SolarWinds</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember:</strong> Active = <em>ask</em> the network (send a probe). Passive = <em>listen</em> to the network. Hybrid = listen, and ask when something sounds wrong.</div>
+</section>
+
+<!-- 25 -->
+<section class="topic" id="tools">
+  <h2><span class="num">25</span>Monitoring Tools: Open Source, Commercial, Visualization and Reporting <span class="tag add">mostly not in PDF</span></h2>
+  <p>The syllabus (5.4) asks for tools grouped as open source vs commercial, plus visualization and reporting, features and benefits. The PDF only groups tools by method, so here they are regrouped.</p>
+  <h3>Open source vs commercial</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Open source</th><th>Commercial</th></tr>
+    <tr><td>Examples</td><td><strong>Nagios Core, Zabbix, Wireshark, tcpdump, Cacti, MRTG, iPerf</strong>, Prometheus + Grafana</td><td><strong>SolarWinds NPM, PRTG, Cisco Prime, ThousandEyes, Nagios XI</strong>, ManageEngine OpManager</td></tr>
+    <tr><td>Cost</td><td>Free (pay for staff and hardware)</td><td>Licence or subscription fees</td></tr>
+    <tr><td>Support</td><td>Community forums and docs</td><td>Vendor support with SLAs</td></tr>
+    <tr><td>Customisation</td><td>Highly customisable (source code, plugins)</td><td>Limited to vendor features</td></tr>
+    <tr><td>Setup</td><td>Needs more expertise</td><td>Easier, polished UI <span class="fx">(User Interface)</span> and wizards</td></tr>
+    <tr><td>Best for</td><td>Students, small or medium setups, skilled teams</td><td>Large enterprises that need support and compliance</td></tr>
+  </table></div>
+  <h3>Visualization and reporting</h3>
+  <ul>
+    <li><strong>Dashboards:</strong> live status maps, with devices shown green, yellow or red (SolarWinds, PRTG, Grafana).</li>
+    <li><strong>Graphs:</strong> bandwidth, latency and CPU over time (MRTG and Cacti draw traffic graphs).</li>
+    <li><strong>Topology maps:</strong> auto-discovered network diagrams.</li>
+    <li><strong>Alerts:</strong> email, SMS <span class="fx">(Short Message Service)</span> or app notifications when thresholds are crossed.</li>
+    <li><strong>Reports:</strong> scheduled uptime, SLA, capacity and top-talker reports for management.</li>
+  </ul>
+<div class="tree">Interface eth0 (MRTG/PRTG-style log)
+12:00  In: 1.2 MB   Out: 0.8 MB
+12:05  In: 1.5 MB   Out: 0.9 MB
+12:10  In: 2.0 MB   Out: 1.1 MB</div>
+  <h3>Common features</h3>
+  <ul>
+    <li>Auto-discovery of devices</li>
+    <li>SNMP polling, NetFlow and packet analysis</li>
+    <li>Threshold-based alerts</li>
+    <li>Historical data storage and trending</li>
+    <li>Dashboards and reports</li>
+    <li>Multi-vendor support</li>
+  </ul>
+  <h3>Benefits</h3>
+  <ul>
+    <li>Less downtime through early detection</li>
+    <li>Faster troubleshooting</li>
+    <li>Better capacity planning</li>
+    <li>Proof of SLA compliance</li>
+    <li>Better security visibility</li>
+  </ul>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

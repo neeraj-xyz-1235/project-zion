@@ -257,3 +257,6 @@ table.plain td:first-child { font-family: inherit; font-size: inherit; white-spa
   .pc { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
 }
+
+/* acronym full forms */
+.fx { color: var(--muted); font-weight: normal; font-style: normal; }

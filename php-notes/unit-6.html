@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP with MySQL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">PHP Notes</a></div>
+  <div class="sub">Unit 6 · PHP &amp; MySQL</div>
+  <div class="pages">
+    <a href="unit-1.html">Unit 1</a>
+    <a href="unit-2.html">Unit 2</a>
+    <a href="unit-3.html">Unit 3</a>
+    <a href="unit-4.html">Unit 4</a>
+    <a href="unit-5.html">Unit 5</a>
+    <a class="on" href="unit-6.html">Unit 6</a>
+  </div>
+  <ol>
+    <li><a href="#mysql">1. What is MySQL?</a></li>
+    <li><a href="#ways">2. Ways to Connect PHP to MySQL</a></li>
+    <li><a href="#mysqli">3. MySQLi</a></li>
+    <li><a href="#mysql-vs-mysqli">4. MySQL vs MySQLi</a></li>
+    <li><a href="#pdo">5. PDO</a></li>
+    <li><a href="#connect">6. mysqli_connect() &amp; mysqli_close()</a></li>
+    <li><a href="#connect-demo">7. Connect Example</a></li>
+    <li><a href="#create-db">8. Create Database</a></li>
+    <li><a href="#create-table">9. Create Table</a></li>
+    <li><a href="#insert">10. Insert Record</a></li>
+    <li><a href="#update">11. Update Record</a></li>
+    <li><a href="#delete">12. Delete Record</a></li>
+    <li><a href="#select">13. Select Query</a></li>
+    <li><a href="#orderby">14. ORDER BY</a></li>
+    <li><a href="#where">15. WHERE &amp; LIMIT</a></li>
+    <li><a href="#prepared">16. Prepared Statements</a></li>
+    <li><a href="#pdo-demo">17. PDO Example</a></li>
+    <li><a href="#summary">18. Function Summary</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 6: PHP with MySQL</h1>
+  <p>MySQL, MySQLi and PDO, connecting to a database, creating databases and tables, CRUD (insert, update, delete, select), ORDER BY, and safe queries with prepared statements.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="mysql">
+  <h2><span class="num">1</span>What is MySQL?</h2>
+  <div class="def"><strong>MySQL</strong> is an <strong>open-source relational database management system (RDBMS)</strong> that stores data in <strong>tables of rows and columns</strong> and uses <strong>SQL (Structured Query Language)</strong> to manage and query it.</div>
+  <h3>Features</h3>
+  <ul>
+    <li>Widely used in web applications, mobile apps and enterprise systems.</li>
+    <li>Fast and reliable. Works well with PHP, Java, Python and others.</li>
+    <li>Free, with paid enterprise editions too.</li>
+    <li>High performance even with large amounts of data.</li>
+    <li>Cross-platform: Windows, Linux, macOS.</li>
+    <li>The "M" in the <strong>LAMP / XAMPP</strong> stack (Linux/Windows, Apache, MySQL, PHP).<span class="tag add">not in slides</span></li>
+  </ul>
+  <h3>Key terms <span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Database</td><td>A collection of related tables</td></tr>
+    <tr><td>Table</td><td>Data organised in rows and columns. Each table name is unique.</td></tr>
+    <tr><td>Row (record)</td><td>One entry, such as one employee</td></tr>
+    <tr><td>Column (field)</td><td>One attribute, such as name or salary</td></tr>
+    <tr><td>Primary key</td><td>A column that uniquely identifies each row</td></tr>
+  </table></div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="ways">
+  <h2><span class="num">2</span>Ways to Connect PHP to MySQL</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Extension</th><th>Status</th><th>Style</th><th>Databases</th></tr>
+    <tr><td><strong>mysql_*</strong> (old)</td><td>Deprecated in PHP 5.5, <strong>removed in PHP 7.0</strong></td><td>Procedural</td><td>MySQL only</td></tr>
+    <tr><td><strong>MySQLi</strong></td><td>Current</td><td>Procedural + OOP</td><td>MySQL only</td></tr>
+    <tr><td><strong>PDO</strong></td><td>Current</td><td>OOP only</td><td>12+ databases</td></tr>
+  </table></div>
+<div class="tree">PHP script ──▶ MySQLi / PDO ──▶ MySQL server (port 3306) ──▶ database ──▶ tables</div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="mysqli">
+  <h2><span class="num">3</span>MySQLi (MySQL Improved)</h2>
+  <div class="def"><strong>MySQLi</strong> stands for <strong>"MySQL Improved"</strong>. It is a PHP extension used <strong>only for connecting to MySQL databases</strong>, and it supports both <strong>procedural</strong> and <strong>object-oriented</strong> styles.</div>
+  <h3>Characteristics</h3>
+  <ul>
+    <li>Better performance for MySQL operations.</li>
+    <li>Supports <strong>prepared statements</strong>, which help prevent SQL injection.</li>
+    <li>Runs SQL queries such as SELECT, INSERT, UPDATE and DELETE from PHP.</li>
+    <li>Functions include <code>mysqli_connect()</code>, <code>mysqli_query()</code> and <code>mysqli_fetch_assoc()</code>.</li>
+    <li>Works <strong>only with MySQL</strong>, so it isn't suitable if you might switch databases later.</li>
+    <li>Simple and easy for beginners.</li>
+    <li>Errors are checked with <code>mysqli_error()</code> and <code>mysqli_connect_error()</code>.</li>
+  </ul>
+  <h3>Procedural vs object-oriented style <span class="tag add">not in slides</span></h3>
+<div class="code"><script type="text/plain">
+<?php
+// Procedural
+$conn = mysqli_connect("localhost", "root", "", "test");
+$result = mysqli_query($conn, "SELECT * FROM emp4");
+
+// Object-oriented
+$conn = new mysqli("localhost", "root", "", "test");
+$result = $conn->query("SELECT * FROM emp4");
+?>
+</script></div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="mysql-vs-mysqli">
+  <h2><span class="num">4</span>MySQL vs MySQLi Extension</h2>
+  <div class="table-wrap"><table>
+    <tr><th>MySQL (old mysql_* extension)</th><th>MySQLi</th></tr>
+    <tr><td>Older extension</td><td>Improved, modern extension</td></tr>
+    <tr><td>Deprecated, and <strong>removed in PHP 7+</strong></td><td>Fully supported and recommended</td></tr>
+    <tr><td>Works with older MySQL server versions</td><td>Supports the latest MySQL versions</td></tr>
+    <tr><td>Procedural only</td><td>Procedural <strong>and</strong> object-oriented</td></tr>
+    <tr><td>No prepared statements</td><td><strong>Prepared statements</strong></td></tr>
+    <tr><td>Prone to SQL injection</td><td>Prevents SQL injection when prepared statements are used</td></tr>
+    <tr><td>One query per call</td><td>Multi-query execution</td></tr>
+    <tr><td>No transactions</td><td>Transactions (commit, rollback)</td></tr>
+    <tr><td>Basic error handling</td><td>Advanced error handling, including exceptions</td></tr>
+  </table></div>
+  <div class="note">The slide says MySQLi "prevents SQL injection". It only does so when you use <strong>prepared statements</strong> (topic 16). Putting user input directly into a <code>mysqli_query()</code> string is still unsafe.</div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="pdo">
+  <h2><span class="num">5</span>PDO (PHP Data Objects)</h2>
+  <div class="def"><strong>PDO</strong> stands for <strong>"PHP Data Objects"</strong>. It is a <strong>database abstraction layer</strong> that gives one consistent API for <strong>many databases</strong>: MySQL, PostgreSQL, SQLite, Oracle, SQL Server and more.</div>
+  <h3>Characteristics</h3>
+  <ul>
+    <li><strong>Object-oriented only.</strong></li>
+    <li>Switching database type needs little code change, mainly the connection string (DSN).</li>
+    <li>Prepared statements give very strong protection against SQL injection.</li>
+    <li>Uses <strong>exceptions</strong> (<code>PDOException</code>) for errors, which makes code cleaner.</li>
+    <li>Methods: <code>prepare()</code>, <code>execute()</code>, <code>fetch()</code>, <code>fetchAll()</code>, <code>query()</code>, <code>exec()</code>.</li>
+    <li>Recommended for large projects and modern frameworks.</li>
+  </ul>
+  <h3>MySQLi vs PDO <span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>Basis</th><th>MySQLi</th><th>PDO</th></tr>
+    <tr><td>Databases</td><td>MySQL only</td><td>12+ databases</td></tr>
+    <tr><td>Style</td><td>Procedural + OOP</td><td>OOP only</td></tr>
+    <tr><td>Prepared statements</td><td>Yes (<code>?</code> placeholders)</td><td>Yes (<code>?</code> and <code>:named</code> placeholders)</td></tr>
+    <tr><td>Error handling</td><td>Functions such as mysqli_error(), or exceptions</td><td>Exceptions (PDOException)</td></tr>
+    <tr><td>Best for</td><td>Small MySQL-only projects, beginners</td><td>Large or portable projects</td></tr>
+  </table></div>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="connect">
+  <h2><span class="num">6</span>mysqli_connect() and mysqli_close()</h2>
+  <div class="def"><code>mysqli_connect()</code> <strong>opens a connection</strong> to a MySQL server. <code>mysqli_close()</code> <strong>closes</strong> it.</div>
+  <h3>mysqli_connect()</h3>
+  <div class="decl">mysqli_connect(server, username, password [, dbname [, port]])</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Parameter</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td>server</td><td>Hostname or IP of the MySQL server</td><td><code>"localhost"</code> or <code>"localhost:3306"</code></td></tr>
+    <tr><td>username</td><td>MySQL user account</td><td><code>"root"</code></td></tr>
+    <tr><td>password</td><td>That user's password</td><td><code>""</code> (empty by default in XAMPP)</td></tr>
+    <tr><td>dbname (optional)</td><td>Database to select</td><td><code>"test"</code></td></tr>
+  </table></div>
+  <p><strong>Returns:</strong> a connection object on success, or <strong>FALSE</strong> on failure.</p>
+  <h3>mysqli_close()</h3>
+  <div class="decl">bool mysqli_close(mysqli $link)</div>
+  <p>Returns TRUE if the connection closed, otherwise FALSE.</p>
+  <div class="note">The slides say mysqli_connect() "returns resource ... or null". In current PHP it returns a <strong>mysqli object</strong> on success and <strong>false</strong> on failure, so <code>if (!$conn)</code> works either way.</div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="connect-demo">
+  <h2><span class="num">7</span>PHP MySQL Connect Example</h2>
+<div class="code"><script type="text/plain">
+<?php
+$host = 'localhost:3306';
+$user = 'root';
+$pass = '';
+$conn = mysqli_connect($host, $user, $pass);
+if (!$conn) {
+    die('Could not connect: ' . mysqli_connect_error());
+}
+echo 'Connected successfully';
+mysqli_close($conn);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Connected successfully</div>
+  <div class="note">The slide uses <code>mysqli_error()</code> with no argument after a failed connect. <code>mysqli_error()</code> needs a connection (<code>mysqli_error($conn)</code>), and there isn't one yet. For connection errors, use <strong><code>mysqli_connect_error()</code></strong>, as the later slides do.</div>
+  <h3>Rules</h3>
+  <ul>
+    <li><code>die()</code> prints the message and <strong>stops</strong> the script if the connection fails.</li>
+    <li>Always close the connection with <code>mysqli_close()</code> when you're done.</li>
+    <li>In practice, put the connection code in <code>config.php</code> and pull it in with <code>require</code> (see <a href="unit-4.html#require">Unit 4</a>).</li>
+  </ul>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="create-db">
+  <h2><span class="num">8</span>Create Database</h2>
+  <div class="def">A database is created by sending the SQL statement <strong><code>CREATE DATABASE name</code></strong> through <strong><code>mysqli_query()</code></strong>, or through PDO's <code>exec()</code>.</div>
+  <p>The old <code>mysql_create_db()</code> function has been deprecated since PHP 4.3.</p>
+  <div class="decl">mysqli_query(connection, sql)   // TRUE/FALSE for CREATE, INSERT, UPDATE, DELETE; a result set for SELECT</div>
+<div class="code"><script type="text/plain">
+<?php
+$conn = mysqli_connect('localhost:3306', 'root', '');
+if (!$conn) {
+    die('Could not connect: ' . mysqli_connect_error());
+}
+echo 'Connected successfully<br/>';
+
+$sql = 'CREATE DATABASE mydb';
+if (mysqli_query($conn, $sql)) {
+    echo "Database mydb created successfully.";
+} else {
+    echo "Sorry, database creation failed " . mysqli_error($conn);
+}
+mysqli_close($conn);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Connected successfully
+Database mydb created successfully.</div>
+  <div class="note">The slide lists the PDO alternative as "PDO::__query()". The real methods are <strong><code>PDO::query()</code></strong> (for SELECT) and <strong><code>PDO::exec()</code></strong> (for CREATE, INSERT, UPDATE and DELETE).</div>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="create-table">
+  <h2><span class="num">9</span>Create Table</h2>
+  <div class="def">A <strong>table</strong> structures data in <strong>vertical columns and horizontal rows</strong>. It is created with the SQL <strong><code>CREATE TABLE</code></strong> statement, which defines the table name, its columns, their <strong>data types</strong> and <strong>attributes</strong>.</div>
+  <h3>Column attributes</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Attribute</th><th>Meaning</th></tr>
+    <tr><td><strong>NOT NULL</strong></td><td>The column can't be empty or NULL</td></tr>
+    <tr><td><strong>DEFAULT</strong></td><td>A value used automatically if none is given on INSERT</td></tr>
+    <tr><td><strong>UNSIGNED</strong></td><td>Numbers only: no negatives, just 0 and above</td></tr>
+    <tr><td><strong>AUTO_INCREMENT</strong></td><td>Automatically generates the next number for each new row (numeric columns, usually id)</td></tr>
+    <tr><td><strong>PRIMARY KEY</strong></td><td>Uniquely identifies each record, usually the id</td></tr>
+  </table></div>
+  <h3>Common data types <span class="tag add">not in slides</span></h3>
+  <p><code>INT</code> (whole numbers), <code>VARCHAR(n)</code> (text up to n characters), <code>DECIMAL(p,s)</code> (money), <code>DATE</code>, <code>DATETIME</code>, <code>TEXT</code> (long text).</p>
+<div class="code"><script type="text/plain">
+<?php
+$conn = mysqli_connect('localhost:3306', 'root', '', 'test');
+if (!$conn) {
+    die('Could not connect: ' . mysqli_connect_error());
+}
+echo 'Connected successfully<br/>';
+
+$sql = "CREATE TABLE emp4 (
+    id INT AUTO_INCREMENT,
+    name VARCHAR(20) NOT NULL,
+    salary INT NOT NULL,
+    PRIMARY KEY (id)
+)";
+if (mysqli_query($conn, $sql)) {
+    echo "Table emp4 created successfully";
+} else {
+    echo "Could not create table: " . mysqli_error($conn);
+}
+mysqli_close($conn);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Connected successfully
+Table emp4 created successfully</div>
+  <div class="note">The slides create table <strong>emp5 (id, name, emp_salary)</strong>, but the Insert, Delete and Select slides use <strong>emp4 (id, name, salary)</strong>, and Update uses <strong>emp1</strong>. Run them as written and the later queries fail with "table doesn't exist" or "unknown column". These notes use <strong>emp4 (id, name, salary)</strong> throughout so every example works together.</div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="insert">
+  <h2><span class="num">10</span>Insert Record</h2>
+  <div class="def">Rows are added with the SQL <strong><code>INSERT INTO</code></strong> statement, run through <code>mysqli_query()</code>. The old <code>mysql_query()</code> was deprecated in PHP 5.5 and removed in 7.0.</div>
+  <div class="decl">INSERT INTO table_name (col1, col2) VALUES (val1, val2);</div>
+<div class="code"><script type="text/plain">
+<?php
+$conn = mysqli_connect('localhost:3306', 'root', '', 'test');
+if (!$conn) {
+    die('Could not connect: ' . mysqli_connect_error());
+}
+echo 'Connected successfully<br/>';
+
+$sql = "INSERT INTO emp4 (name, salary) VALUES ('sonoo', 9000)";
+if (mysqli_query($conn, $sql)) {
+    echo "Record inserted successfully. New id: " . mysqli_insert_id($conn);
+} else {
+    echo "Could not insert record: " . mysqli_error($conn);
+}
+mysqli_close($conn);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Connected successfully
+Record inserted successfully. New id: 1</div>
+  <ul>
+    <li><code>id</code> is left out because AUTO_INCREMENT fills it in.</li>
+    <li><code>mysqli_insert_id($conn)</code> returns the id just generated.<span class="tag add">not in slides</span></li>
+    <li>Several rows at once: <code>VALUES ('a', 1), ('b', 2), ('c', 3)</code>.</li>
+  </ul>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="update">
+  <h2><span class="num">11</span>Update Record</h2>
+  <div class="def">Existing rows are changed with the SQL <strong><code>UPDATE</code></strong> statement. The <strong>WHERE</strong> clause picks which rows to change.</div>
+  <div class="decl">UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition;</div>
+<div class="code"><script type="text/plain">
+<?php
+$conn = mysqli_connect('localhost:3306', 'root', '', 'test');
+if (!$conn) {
+    die('Could not connect: ' . mysqli_connect_error());
+}
+echo 'Connected successfully<br/>';
+
+$id = 2;
+$name = "John";
+$salary = 9000;
+$sql = "UPDATE emp4 SET name='$name', salary=$salary WHERE id=$id";
+if (mysqli_query($conn, $sql)) {
+    echo "Record updated successfully";
+} else {
+    echo "Could not update record: " . mysqli_error($conn);
+}
+mysqli_close($conn);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Connected successfully
+Record updated successfully</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>id</th><th>name (before → after)</th><th>salary (before → after)</th></tr>
+    <tr><td>1</td><td>Alice</td><td>7000</td></tr>
+    <tr><td><strong>2</strong></td><td>Bob → <strong>John</strong></td><td>6000 → <strong>9000</strong></td></tr>
+    <tr><td>3</td><td>Samuel</td><td>8000</td></tr>
+  </table></div>
+  <div class="note">The slide writes <code>"UPDATE emp1 SET name="$name", ..."</code>. The inner double quotes <strong>end the PHP string early</strong>, which causes a syntax error. Text values in SQL need <strong>single quotes</strong> inside the double-quoted PHP string: <code>name='$name'</code>.</div>
+  <div class="tip"><strong>Warning:</strong> an UPDATE <em>without</em> WHERE changes <strong>every row</strong> in the table.</div>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="delete">
+  <h2><span class="num">12</span>Delete Record</h2>
+  <div class="def">Rows are removed with the SQL <strong><code>DELETE FROM</code></strong> statement, through <code>mysqli_query()</code> (MySQLi) or <code>PDO::exec()</code> (PDO).</div>
+  <div class="decl">DELETE FROM table_name WHERE condition;</div>
+<div class="code"><script type="text/plain">
+<?php
+$conn = mysqli_connect('localhost:3306', 'root', '', 'test');
+if (!$conn) {
+    die('Could not connect: ' . mysqli_connect_error());
+}
+echo 'Connected successfully<br/>';
+
+$id = 2;
+$sql = "DELETE FROM emp4 WHERE id=$id";
+if (mysqli_query($conn, $sql)) {
+    echo "Record deleted successfully";
+} else {
+    echo "Could not delete record: " . mysqli_error($conn);
+}
+mysqli_close($conn);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Connected successfully
+Record deleted successfully</div>
+  <div class="tip"><strong>Warning:</strong> leaving out WHERE deletes <strong>ALL</strong> records. Use <code>mysqli_affected_rows($conn)</code> to see how many rows were removed.<span class="tag add">not in slides</span></div>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="select">
+  <h2><span class="num">13</span>Select Query</h2>
+  <div class="def">The SQL <strong><code>SELECT</code></strong> statement <strong>fetches data</strong> from a table. In PHP, <code>mysqli_query()</code> returns a <strong>result set</strong>, which is read one row at a time.</div>
+  <div class="decl">SELECT column1, column2 FROM table_name;
+SELECT * FROM table_name;          -- * means all columns</div>
+  <h3>Result functions</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Function</th><th>Returns</th></tr>
+    <tr><td><code>mysqli_num_rows($result)</code></td><td>The number of rows in the result</td></tr>
+    <tr><td><code>mysqli_fetch_assoc($result)</code></td><td>The next row as an <strong>associative array</strong> (keys are column names), or NULL when there are no more rows</td></tr>
+    <tr><td><code>mysqli_fetch_array($result)</code> <span class="tag add">not in slides</span></td><td>A row with both numeric and name keys</td></tr>
+    <tr><td><code>mysqli_fetch_row($result)</code> <span class="tag add">not in slides</span></td><td>A row with numeric keys only (<code>$row[0]</code>)</td></tr>
+    <tr><td><code>mysqli_fetch_all($result, MYSQLI_ASSOC)</code> <span class="tag add">not in slides</span></td><td>All rows at once</td></tr>
+  </table></div>
+<div class="code"><script type="text/plain">
+<?php
+$conn = mysqli_connect('localhost:3306', 'root', '', 'test');
+if (!$conn) {
+    die('Could not connect: ' . mysqli_connect_error());
+}
+echo 'Connected successfully<br/>';
+
+$sql = 'SELECT * FROM emp4';
+$retval = mysqli_query($conn, $sql);
+if (mysqli_num_rows($retval) > 0) {
+    while ($row = mysqli_fetch_assoc($retval)) {
+        echo "EMP ID : {$row['id']} <br>" .
+             "EMP NAME : {$row['name']} <br>" .
+             "EMP SALARY : {$row['salary']} <br>" .
+             "--------------------------------<br>";
+    }
+} else {
+    echo "0 results";
+}
+mysqli_close($conn);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Connected successfully
+EMP ID : 1
+EMP NAME : ray
+EMP SALARY : 9000
+--------------------------------
+EMP ID : 2
+EMP NAME : karl
+EMP SALARY : 40000
+--------------------------------
+EMP ID : 3
+EMP NAME : jay
+EMP SALARY : 90000
+--------------------------------</div>
+  <div class="tip"><strong>How the loop works:</strong> each call to <code>mysqli_fetch_assoc()</code> returns the next row. When the rows run out it returns NULL, which is false, so the <code>while</code> loop stops.</div>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="orderby">
+  <h2><span class="num">14</span>ORDER BY</h2>
+  <div class="def">The <strong>ORDER BY</strong> clause sorts a SELECT result by one or more columns, in <strong>ascending (ASC)</strong> or <strong>descending (DESC)</strong> order. The default is <strong>ASC</strong>.</div>
+  <div class="decl">SELECT column_name(s) FROM table_name ORDER BY column_name(s) ASC|DESC;</div>
+  <ul>
+    <li><code>SELECT</code> picks the columns (<code>*</code> for all).</li>
+    <li><code>FROM</code> names the table.</li>
+    <li><code>ORDER BY</code> names the sort column(s). You can sort by several: <code>ORDER BY dept, salary DESC</code>.</li>
+    <li><code>ASC</code> sorts ascending (A→Z, 1→9). <code>DESC</code> sorts descending.</li>
+  </ul>
+<div class="code"><script type="text/plain">
+<?php
+$conn = mysqli_connect('localhost:3306', 'root', '', 'test');
+if (!$conn) {
+    die('Could not connect: ' . mysqli_connect_error());
+}
+$sql = "SELECT * FROM emp4 ORDER BY name";
+$retval = mysqli_query($conn, $sql);
+while ($row = mysqli_fetch_assoc($retval)) {
+    echo "EMP ID : {$row['id']}, NAME : {$row['name']}, SALARY : {$row['salary']} <br>";
+}
+mysqli_close($conn);
+?>
+</script></div>
+  <div class="out-label">Output (table rows: 1 Rahul 25000, 2 Sneha 30000, 3 Amit 28000)</div>
+<div class="tree">EMP ID : 3, NAME : Amit, SALARY : 28000
+EMP ID : 1, NAME : Rahul, SALARY : 25000
+EMP ID : 2, NAME : Sneha, SALARY : 30000</div>
+  <div class="note">The slide's output lists Rahul, Sneha, Amit, which is <strong>not sorted by name</strong>. With <code>ORDER BY name</code> (ascending), Amit comes first, then Rahul, then Sneha, as shown above. <code>ORDER BY salary DESC</code> would give Sneha (30000), Amit (28000), Rahul (25000).</div>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="where">
+  <h2><span class="num">15</span>WHERE and LIMIT <span class="tag add">not in slides</span></h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Clause</th><th>Example</th><th>Meaning</th></tr>
+    <tr><td>WHERE</td><td><code>SELECT * FROM emp4 WHERE salary &gt; 26000</code></td><td>Only rows matching the condition</td></tr>
+    <tr><td>AND / OR</td><td><code>WHERE salary &gt; 20000 AND name LIKE 'A%'</code></td><td>Combine conditions. <code>LIKE 'A%'</code> means "starts with A".</td></tr>
+    <tr><td>LIMIT</td><td><code>SELECT * FROM emp4 ORDER BY salary DESC LIMIT 2</code></td><td>Only the first 2 rows (the top 2 earners)</td></tr>
+  </table></div>
+  <div class="out-label">Output of the LIMIT query (same three rows)</div>
+<div class="tree">Sneha 30000
+Amit  28000</div>
+  <div class="tip"><strong>Clause order:</strong> SELECT → FROM → WHERE → ORDER BY → LIMIT. Remember it as "<strong>S</strong>ome <strong>F</strong>riends <strong>W</strong>ant <strong>O</strong>rdered <strong>L</strong>unch".</div>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="prepared">
+  <h2><span class="num">16</span>Prepared Statements (Preventing SQL Injection) <span class="tag add">not in slides</span></h2>
+  <div class="def">A <strong>prepared statement</strong> sends the SQL <strong>with placeholders (<code>?</code>)</strong> first, then sends the <strong>values separately</strong>. User input is never treated as SQL code, which blocks <strong>SQL injection</strong>.</div>
+  <p>The slides mention prepared statements as MySQLi's main security advantage. Here is how they look:</p>
+<div class="code"><script type="text/plain">
+<?php
+$conn = mysqli_connect('localhost', 'root', '', 'test');
+
+$name = $_POST['name'];      // user input, possibly malicious
+$salary = 15000;
+
+$stmt = mysqli_prepare($conn, "INSERT INTO emp4 (name, salary) VALUES (?, ?)");
+mysqli_stmt_bind_param($stmt, "si", $name, $salary);   // s = string, i = integer
+mysqli_stmt_execute($stmt);
+
+echo "Inserted rows: " . mysqli_stmt_affected_rows($stmt);
+mysqli_stmt_close($stmt);
+mysqli_close($conn);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Inserted rows: 1</div>
+  <ul>
+    <li>Type letters for bind_param: <strong>s</strong> = string, <strong>i</strong> = integer, <strong>d</strong> = double, <strong>b</strong> = blob.</li>
+    <li>Steps: <strong>prepare → bind → execute → close</strong>.</li>
+  </ul>
+  <div class="tip"><strong>Why it matters:</strong> with plain string building, an input like <code>' OR 1=1 --</code> can change the meaning of the query. With prepared statements, it is stored as harmless text.</div>
+</section>
+
+<!-- 17 -->
+<section class="topic" id="pdo-demo">
+  <h2><span class="num">17</span>PDO Example <span class="tag add">not in slides</span></h2>
+<div class="code"><script type="text/plain">
+<?php
+try {
+    $pdo = new PDO("mysql:host=localhost;dbname=test", "root", "");
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    $stmt = $pdo->prepare("SELECT name, salary FROM emp4 WHERE salary > :min");
+    $stmt->execute([':min' => 26000]);
+
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        echo $row['name'] . " - " . $row['salary'] . "<br>";
+    }
+} catch (PDOException $e) {
+    echo "Error: " . $e->getMessage();
+}
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Sneha - 30000
+Amit - 28000</div>
+  <ul>
+    <li><code>"mysql:host=...;dbname=..."</code> is the <strong>DSN</strong> (Data Source Name). To switch to PostgreSQL, change <code>mysql:</code> to <code>pgsql:</code>.</li>
+    <li><code>:min</code> is a <strong>named placeholder</strong>.</li>
+    <li>Errors are thrown as <code>PDOException</code>, so try/catch from <a href="unit-4.html#try-catch">Unit 4</a> applies.</li>
+  </ul>
+</section>
+
+<!-- 18 -->
+<section class="topic" id="summary">
+  <h2><span class="num">18</span>Function Summary</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Task</th><th>MySQLi (procedural)</th><th>PDO</th></tr>
+    <tr><td>Connect</td><td><code>mysqli_connect($h, $u, $p, $db)</code></td><td><code>new PDO($dsn, $u, $p)</code></td></tr>
+    <tr><td>Run a query</td><td><code>mysqli_query($conn, $sql)</code></td><td><code>$pdo-&gt;query($sql)</code> / <code>exec($sql)</code></td></tr>
+    <tr><td>Fetch a row</td><td><code>mysqli_fetch_assoc($res)</code></td><td><code>$stmt-&gt;fetch()</code></td></tr>
+    <tr><td>Count rows</td><td><code>mysqli_num_rows($res)</code></td><td><code>$stmt-&gt;rowCount()</code></td></tr>
+    <tr><td>Last insert id</td><td><code>mysqli_insert_id($conn)</code></td><td><code>$pdo-&gt;lastInsertId()</code></td></tr>
+    <tr><td>Connection error</td><td><code>mysqli_connect_error()</code></td><td>PDOException</td></tr>
+    <tr><td>Query error</td><td><code>mysqli_error($conn)</code></td><td>PDOException</td></tr>
+    <tr><td>Close</td><td><code>mysqli_close($conn)</code></td><td><code>$pdo = null;</code></td></tr>
+  </table></div>
+  <div class="tip"><strong>The CRUD pattern every slide follows:</strong> connect → check the connection (die on failure) → write the SQL → <code>mysqli_query()</code> → check the result (success or <code>mysqli_error</code>) → close.</div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

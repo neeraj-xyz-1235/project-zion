@@ -15,6 +15,9 @@
     <a href="unit-1.html">Unit 1</a>
     <a class="on" href="unit-2.html">Unit 2</a>
     <a href="unit-3.html">Unit 3</a>
+    <a href="unit-4.html">Unit 4</a>
+    <a href="unit-5.html">Unit 5</a>
+    <a href="unit-6.html">Unit 6</a>
   </div>
   <ol>
     <li><a href="#router">1. Router</a></li>
@@ -45,10 +48,10 @@
 <!-- 1 -->
 <section class="topic" id="router">
   <h2><span class="num">1</span>Router</h2>
-  <div class="def">A <strong>router</strong> is a specialised network device that <strong>forwards data packets between different networks</strong>, based on the <strong>destination IP address</strong> in each packet. It works at the <strong>Network Layer (Layer 3)</strong> of the OSI model.</div>
+  <div class="def">A <strong>router</strong> is a specialised network device that <strong>forwards data packets between different networks</strong>, based on the <strong>destination IP <span class="fx">(Internet Protocol)</span> address</strong> in each packet. It works at the <strong>Network Layer (Layer 3)</strong> of the OSI <span class="fx">(Open Systems Interconnection)</span> model.</div>
   <h3>Characteristics</h3>
   <ul>
-    <li>Connects <strong>multiple distinct networks</strong> (e.g. a home network to the Internet, or offices in different cities). Switches and hubs work only inside one LAN.</li>
+    <li>Connects <strong>multiple distinct networks</strong> (e.g. a home network to the Internet, or offices in different cities). Switches and hubs work only inside one LAN <span class="fx">(Local Area Network)</span>.</li>
     <li>Reads the packet header and checks its <strong>routing table</strong> to choose the <strong>next hop</strong>.</li>
     <li>Picks the most efficient path for each packet.</li>
     <li>Also handles <strong>fragmentation</strong>, <strong>error detection</strong>, and security such as <strong>ACLs</strong> (access control lists) and traffic filtering.</li>
@@ -60,8 +63,8 @@
   <h2><span class="num">2</span>Router vs Switch vs Hub</h2>
   <ul>
     <li><strong>Hub (Layer 1):</strong> a repeater that <strong>broadcasts</strong> every signal to all devices, with no filtering. This causes collisions, so hubs are now obsolete.</li>
-    <li><strong>Switch (Layer 2):</strong> forwards frames <strong>only to the destination</strong> device using <strong>MAC addresses</strong>. Each port is its own collision domain.</li>
-    <li><strong>Router (Layer 3):</strong> routes packets <strong>between networks</strong> using <strong>IP addresses</strong> and routing protocols. It often also provides firewall, NAT and DHCP.</li>
+    <li><strong>Switch (Layer 2):</strong> forwards frames <strong>only to the destination</strong> device using <strong>MAC <span class="fx">(Media Access Control)</span> addresses</strong>. Each port is its own collision domain.</li>
+    <li><strong>Router (Layer 3):</strong> routes packets <strong>between networks</strong> using <strong>IP addresses</strong> and routing protocols. It often also provides firewall, NAT <span class="fx">(Network Address Translation)</span> and DHCP <span class="fx">(Dynamic Host Configuration Protocol)</span>.</li>
   </ul>
   <div class="table-wrap"><table class="plain">
     <tr><th>Parameter</th><th>Hub</th><th>Switch</th><th>Router</th></tr>
@@ -72,7 +75,7 @@
     <tr><td>Broadcast domains</td><td>One</td><td>One</td><td>Many (it segments them)</td></tr>
     <tr><td>Intelligence</td><td>None</td><td>Low (MAC learning)</td><td>High (routing algorithms)</td></tr>
     <tr><td>Security</td><td>None</td><td>Basic (VLANs)</td><td>Advanced (ACLs, NAT, firewall)</td></tr>
-    <tr><td>Typical use</td><td>Legacy, small networks</td><td>LANs</td><td>WANs, internetworks</td></tr>
+    <tr><td>Typical use</td><td>Legacy, small networks</td><td>LANs</td><td>WANs <span class="fx">(Wide Area Networks)</span>, internetworks</td></tr>
   </table></div>
   <div class="tip"><strong>Remember:</strong> Hub = 1 (shouts to all) · Switch = 2 (knows MACs) · Router = 3 (knows IPs and networks).</div>
 </section>
@@ -85,7 +88,7 @@
     <li><strong>Maintains routing tables</strong> and picks the best route using metrics such as hop count, bandwidth, delay or policy.</li>
     <li><strong>Fault tolerance:</strong> can choose new routes dynamically when a link fails.</li>
     <li><strong>Segmentation and security:</strong> isolates broadcast domains and applies traffic policies.</li>
-    <li>Supports <strong>VPNs</strong> and <strong>QoS</strong> (Quality of Service) in enterprises.</li>
+    <li>Supports <strong>VPNs</strong> <span class="fx">(Virtual Private Networks)</span> and <strong>QoS</strong> (Quality of Service) in enterprises.</li>
   </ul>
   <h3>Example: router in a computer lab</h3>
 <div class="tree">Internet
@@ -99,9 +102,9 @@ Lab-1 Switch
    ├── PC 1
    └── PC 2</div>
   <ul>
-    <li><strong>ISP modem:</strong> modulates and demodulates signals. It's the gateway to the ISP.</li>
+    <li><strong>ISP <span class="fx">(Internet Service Provider)</span> modem:</strong> modulates and demodulates signals. It's the gateway to the ISP.</li>
     <li><strong>Router:</strong> its WAN port goes to the modem, and its LAN port goes to the switch. It routes between the Internet and the lab, and manages IP addresses.</li>
-    <li><strong>Lab-1 switch:</strong> connects the PCs. PC-to-PC traffic stays on the switch and never reaches the router.</li>
+    <li><strong>Lab-1 switch:</strong> connects the PCs <span class="fx">(Personal Computers)</span>. PC-to-PC traffic stays on the switch and never reaches the router.</li>
     <li><strong>Traffic flow:</strong> inbound goes Internet → modem → router WAN → router LAN → switch → PC. Outbound is the reverse.</li>
   </ul>
 </section>
@@ -208,7 +211,7 @@ Lab-1 Switch
     <tr><th>Static Routing</th><th>Dynamic Routing</th></tr>
     <tr><td>Routes <strong>configured manually</strong> by the administrator</td><td>Routes <strong>learned automatically</strong> through routing protocols</td></tr>
     <tr><td>Doesn't adapt to failures or changes</td><td>Adapts to topology changes</td></tr>
-    <tr><td>Low overhead (no protocol traffic)</td><td>More CPU, memory and bandwidth</td></tr>
+    <tr><td>Low overhead (no protocol traffic)</td><td>More CPU <span class="fx">(Central Processing Unit)</span>, memory and bandwidth</td></tr>
     <tr><td>Good for small, stable networks</td><td>Good for large or changing networks</td></tr>
     <tr><td>More secure (nothing advertised)</td><td>Examples: RIP (distance vector), OSPF (link state), BGP (path vector)</td></tr>
   </table></div>
@@ -268,7 +271,7 @@ Others: Flooding, Hierarchical routing</div>
     <tr><td>Path vector</td><td>Shares the full path</td><td>BGP</td><td>Scalable, loop-free</td><td>Complex, slow updates</td></tr>
     <tr><td>Flooding</td><td>Sends on all links</td><td>-</td><td>Guaranteed delivery</td><td>Redundancy, congestion</td></tr>
     <tr><td>Hierarchical</td><td>Regions and levels</td><td>-</td><td>Smaller tables</td><td>Complex setup</td></tr>
-    <tr><td>Hybrid</td><td>DV + LS</td><td>EIGRP</td><td>Efficient, scalable</td><td>More complex</td></tr>
+    <tr><td>Hybrid</td><td>DV <span class="fx">(Distance Vector)</span> + LS <span class="fx">(Link State)</span></td><td>EIGRP</td><td>Efficient, scalable</td><td>More complex</td></tr>
   </table></div>
   <h3>Distance vector vs link state<span class="tag add">not in slides</span></h3>
   <div class="table-wrap"><table class="plain">
@@ -336,8 +339,8 @@ Others: Flooding, Hierarchical routing</div>
   <h3>Variants</h3>
   <ul>
     <li><strong>RIP v1:</strong> classful, with no subnet masks. Updates are broadcast.</li>
-    <li><strong>RIP v2:</strong> classless (supports CIDR and VLSM) and supports authentication. Updates are multicast to 224.0.0.9.</li>
-    <li><strong>RIPng:</strong> RIP for IPv6.</li>
+    <li><strong>RIP v2:</strong> classless (supports CIDR <span class="fx">(Classless Inter-Domain Routing)</span> and VLSM) and supports authentication. Updates are multicast to 224.0.0.9.</li>
+    <li><strong>RIPng:</strong> RIP for IPv6 <span class="fx">(Internet Protocol version 6)</span>.</li>
   </ul>
   <div class="pc">
     <div class="pros"><h4>Advantages</h4><ul>
@@ -358,7 +361,7 @@ Others: Flooding, Hierarchical routing</div>
 <!-- 12 -->
 <section class="topic" id="ospf">
   <h2><span class="num">12</span>Open Shortest Path First (OSPF)</h2>
-  <div class="def"><strong>OSPF</strong> is a <strong>link state</strong> routing protocol that builds a full map of the network and uses <strong>Dijkstra's shortest path algorithm</strong>. It is designed for <strong>large, hierarchical networks</strong> and supports <strong>VLSM and CIDR</strong>.</div>
+  <div class="def"><strong>OSPF</strong> is a <strong>link state</strong> routing protocol that builds a full map of the network and uses <strong>Dijkstra's shortest path algorithm</strong>. It is designed for <strong>large, hierarchical networks</strong> and supports <strong>VLSM <span class="fx">(Variable Length Subnet Masking)</span> and CIDR</strong>.</div>
   <h3>Working principle</h3>
   <ol>
     <li>Each router collects information about its <strong>directly connected links and neighbours</strong>.</li>
@@ -444,7 +447,7 @@ Others: Flooding, Hierarchical routing</div>
     <li>It uses <strong>policy-based routing</strong> on <strong>path attributes</strong> rather than simple metrics like hop count.</li>
     <li><strong>iBGP (internal BGP):</strong> between routers in the <strong>same AS</strong>.</li>
     <li><strong>eBGP (external BGP):</strong> between routers in <strong>different ASes</strong>.</li>
-    <li>It exchanges <strong>reachability</strong> information, not the full topology. It runs over <strong>TCP port 179</strong>.<span class="tag add">not in slides</span></li>
+    <li>It exchanges <strong>reachability</strong> information, not the full topology. It runs over <strong>TCP <span class="fx">(Transmission Control Protocol)</span> port 179</strong>.<span class="tag add">not in slides</span></li>
   </ul>
 <div class="tree">┌──── AS 100 ────┐               ┌──── AS 200 ────┐
 │ R1 ──iBGP── R2 │ ════eBGP════  │ R3 ──iBGP── R4 │

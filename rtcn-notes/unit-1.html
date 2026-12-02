@@ -15,6 +15,9 @@
     <a class="on" href="unit-1.html">Unit 1</a>
     <a href="unit-2.html">Unit 2</a>
     <a href="unit-3.html">Unit 3</a>
+    <a href="unit-4.html">Unit 4</a>
+    <a href="unit-5.html">Unit 5</a>
+    <a href="unit-6.html">Unit 6</a>
   </div>
   <ol>
     <li><a href="#basics">1. Network &amp; Internet</a></li>
@@ -65,7 +68,7 @@
 Customer Customer Customer        Customer    Customer  ← Level 3 (homes, schools, businesses)</div>
   <div class="table-wrap"><table class="plain">
     <tr><th>Level</th><th>Description</th><th>Examples</th></tr>
-    <tr><td><strong>1. Backbone networks</strong></td><td>Large networks owned by major communication companies. Connected to each other through complex switching systems called <strong>peering points</strong>. Also called <strong>international ISPs</strong>.</td><td>Sprint, Verizon (MCI), AT&amp;T, NTT</td></tr>
+    <tr><td><strong>1. Backbone networks</strong></td><td>Large networks owned by major communication companies. Connected to each other through complex switching systems called <strong>peering points</strong>. Also called <strong>international ISPs</strong>.</td><td>Sprint, Verizon (MCI), AT&amp;T, NTT <span class="fx">(Nippon Telegraph and Telephone)</span></td></tr>
     <tr><td><strong>2. Provider networks</strong></td><td>Smaller networks that <strong>pay backbones</strong> for Internet service. They connect to backbones and sometimes to other providers. Also called <strong>national or regional ISPs</strong>.</td><td>Regional ISPs</td></tr>
     <tr><td><strong>3. Customer networks</strong></td><td>Networks at the <strong>edge</strong> of the Internet that use its services. They <strong>pay provider networks</strong> for access.</td><td>Home, business and school networks</td></tr>
   </table></div>
@@ -81,7 +84,7 @@ Customer Customer Customer        Customer    Customer  ← Level 3 (homes, scho
     <tr><th>Function</th><th>Description</th></tr>
     <tr><td><strong>Internet connectivity</strong></td><td>Provides broadband, fibre-optic or wireless connections.</td></tr>
     <tr><td><strong>IP address allocation</strong></td><td>Assigns each device a unique IP address, dynamically or statically.</td></tr>
-    <tr><td><strong>DNS service</strong></td><td>Runs DNS servers that convert domain names into IP addresses.</td></tr>
+    <tr><td><strong>DNS <span class="fx">(Domain Name System)</span> service</strong></td><td>Runs DNS servers that convert domain names into IP addresses.</td></tr>
     <tr><td><strong>Email and hosting</strong></td><td>Many ISPs offer web hosting and email.</td></tr>
     <tr><td><strong>Network management</strong></td><td>Maintains routers, switches and servers for uninterrupted connectivity.</td></tr>
   </table></div>
@@ -95,9 +98,9 @@ Customer Customer Customer        Customer    Customer  ← Level 3 (homes, scho
     <li>The <strong>backbone</strong> connects ISPs across countries and continents.</li>
   </ul>
   <h3>Types of ISP connection</h3>
-  <p>DSL · Wi-Fi broadband · Mobile broadband · Fibre-optic broadband · Cable broadband</p>
+  <p>DSL <span class="fx">(Digital Subscriber Line)</span> · Wi-Fi broadband · Mobile broadband · Fibre-optic broadband · Cable broadband</p>
   <h3>Examples</h3>
-  <p>Reliance Jio, Vodafone Idea, Airtel, BSNL, Hathway, ACT</p>
+  <p>Reliance Jio, Vodafone Idea, Airtel, BSNL <span class="fx">(Bharat Sanchar Nigam Limited)</span>, Hathway, ACT</p>
   <div class="pc">
     <div class="pros"><h4>Advantages</h4><ul>
       <li>Customer doesn't handle the technical or financial side of connectivity</li>
@@ -132,8 +135,8 @@ Customer Customer Customer        Customer    Customer  ← Level 3 (homes, scho
   <h3>How an intranet works</h3>
   <ul>
     <li>A <strong>web server</strong> handles requests for data and delivers files to users. A <strong>content management system</strong> controls the content.</li>
-    <li>It may be many interlinked <strong>LANs</strong> plus leased lines to WAN resources. It uses <strong>TCP/IP and HTTP</strong>, like the Internet.</li>
-    <li>Employees need a <strong>network password</strong> and a connection to the company LAN. Remote employees use a <strong>VPN</strong>.</li>
+    <li>It may be many interlinked <strong>LANs</strong> <span class="fx">(Local Area Networks)</span> plus leased lines to WAN <span class="fx">(Wide Area Network)</span> resources. It uses <strong>TCP/IP and HTTP <span class="fx">(HyperText Transfer Protocol)</span></strong>, like the Internet.</li>
+    <li>Employees need a <strong>network password</strong> and a connection to the company LAN. Remote employees use a <strong>VPN</strong> <span class="fx">(Virtual Private Network)</span>.</li>
     <li>A <strong>firewall</strong> sits between the Internet and the intranet. It checks all packets and blocks unauthorised requests and malware.</li>
   </ul>
 <div class="tree">Employees ── LAN ── Web server + CMS ── Firewall ── Internet
@@ -174,7 +177,7 @@ Remote employee ─────── VPN ────────────�
   <div class="table-wrap"><table class="plain">
     <tr><th>Function</th><th>Description</th></tr>
     <tr><td><strong>DNS management</strong></td><td>Oversees top-level domains such as .com, .org, .in and .edu.</td></tr>
-    <tr><td><strong>IP address allocation</strong></td><td>Allocates IP address blocks to <strong>Regional Internet Registries</strong> (APNIC, ARIN, RIPE NCC).</td></tr>
+    <tr><td><strong>IP address allocation</strong></td><td>Allocates IP address blocks to <strong>Regional Internet Registries</strong> (APNIC, ARIN <span class="fx">(American Registry for Internet Numbers)</span>, RIPE NCC).</td></tr>
     <tr><td><strong>Registrar accreditation</strong></td><td>Authorises companies such as GoDaddy and Namecheap to sell domain names.</td></tr>
     <tr><td><strong>Global coordination</strong></td><td>Makes sure each domain name and IP address stays <strong>unique and globally resolvable</strong>.</td></tr>
   </table></div>
@@ -192,7 +195,7 @@ ICANN ──▶ Accredited registrars (GoDaddy, Namecheap)   ──▶ Domain ow
   <div class="def"><strong>IP</strong> is an <strong>unreliable, connectionless datagram protocol</strong> that gives a <strong>best-effort delivery</strong> service. It does its best to deliver each packet but gives no guarantee, and does no error checking or tracking.</div>
   <h3>Characteristics</h3>
   <ul>
-    <li><strong>Best effort:</strong> no error checking or tracking. If reliability matters, IP is paired with <strong>TCP</strong>.</li>
+    <li><strong>Best effort:</strong> no error checking or tracking. If reliability matters, IP is paired with <strong>TCP</strong> <span class="fx">(Transmission Control Protocol)</span>.</li>
     <li><strong>Connectionless:</strong> no call setup and no virtual circuits. Each <strong>datagram</strong> is sent separately.</li>
     <li>Datagrams can take <strong>different routes</strong>, and can arrive <strong>out of order or duplicated</strong>. IP doesn't reorder them.</li>
     <li>This limited functionality is a strength: applications add only the reliability they need, which keeps things efficient.</li>
@@ -238,7 +241,7 @@ ICANN ──▶ Accredited registrars (GoDaddy, Namecheap)   ──▶ Domain ow
     <tr><td>Destination address (32)</td><td>IP address of the final receiver.</td></tr>
     <tr><td>Options (variable)</td><td>Extra functions: routing, timing, management, alignment.</td></tr>
   </table></div>
-  <div class="tip"><strong>Remember:</strong> header = 20 bytes minimum, 60 maximum. TTL counts hops, not seconds, in practice. The checksum covers the header only.</div>
+  <div class="tip"><strong>Remember:</strong> header = 20 bytes minimum, 60 maximum. TTL <span class="fx">(Time to Live)</span> counts hops, not seconds, in practice. The checksum covers the header only.</div>
 </section>
 
 <!-- 8 -->
@@ -281,7 +284,7 @@ Physical layer     │ cables, signals</div>
   <h2><span class="num">9</span>Classful Addressing</h2>
   <div class="def"><strong>Classful addressing</strong> is the original, now obsolete, IPv4 scheme. It divides the address space into <strong>five fixed classes: A, B, C, D and E</strong>, identified by the first few bits (or the first byte in decimal).</div>
   <div class="table-wrap"><table class="plain">
-    <tr><th>Class</th><th>Leading bits</th><th>First byte</th><th>Net ID / Host ID</th><th>Networks</th><th>Hosts per network</th><th>Default mask</th><th>Use</th></tr>
+    <tr><th>Class</th><th>Leading bits</th><th>First byte</th><th>Net ID <span class="fx">(Identifier)</span> / Host ID</th><th>Networks</th><th>Hosts per network</th><th>Default mask</th><th>Use</th></tr>
     <tr><td><strong>A</strong></td><td>0</td><td>0 – 127</td><td>8 / 24</td><td>2<sup>7</sup> = 128</td><td>2<sup>24</sup> − 2 = 16,777,214</td><td>255.0.0.0</td><td>Very large networks</td></tr>
     <tr><td><strong>B</strong></td><td>10</td><td>128 – 191</td><td>16 / 16</td><td>2<sup>14</sup> = 16,384</td><td>2<sup>16</sup> − 2 = 65,534</td><td>255.255.0.0</td><td>Medium to large</td></tr>
     <tr><td><strong>C</strong></td><td>110</td><td>192 – 223</td><td>24 / 8</td><td>2<sup>21</sup> = 2,097,152</td><td>2<sup>8</sup> − 2 = 254</td><td>255.255.255.0</td><td>Small networks</td></tr>
@@ -292,7 +295,7 @@ Physical layer     │ cables, signals</div>
   <h3>Special addresses</h3>
   <ul>
     <li><code>127.0.0.0 – 127.255.255.255</code>: loopback (e.g. 127.0.0.1 = this machine).</li>
-    <li><code>169.254.0.0 – 169.254.255.255</code>: link-local (auto-assigned when DHCP fails).</li>
+    <li><code>169.254.0.0 – 169.254.255.255</code>: link-local (auto-assigned when DHCP <span class="fx">(Dynamic Host Configuration Protocol)</span> fails).</li>
     <li><code>0.0.0.0 – 0.255.255.255</code>: "this network", used within the current network.</li>
   </ul>
   <div class="note">The slide gives link-local as "169.254.0.0 – 169.254.0.16" and this-network as "0.0.0.0 – 0.0.0.8". Those are the prefix lengths (/16 and /8) written as if they were addresses. The correct ranges are shown above.</div>
@@ -357,7 +360,7 @@ Zero compress: FDEC:74::B0FF:0:FFF0</div>
   </table></div>
   <div class="note">The slides use the original IPv6 spec: a 4-bit priority and a 24-bit flow label. The current standard (RFC 8200) uses an <strong>8-bit traffic class</strong> and a <strong>20-bit flow label</strong>. Either version adds up to the same 32 bits with the 4-bit version field.</div>
   <h3>Fragmentation</h3>
-  <p>Only the <strong>source</strong> can fragment. It finds the path MTU using <strong>MTU discovery</strong>, or uses the minimum MTU of 576 bytes as given in the slides.</p>
+  <p>Only the <strong>source</strong> can fragment. It finds the path MTU <span class="fx">(Maximum Transmission Unit)</span> using <strong>MTU discovery</strong>, or uses the minimum MTU of 576 bytes as given in the slides.</p>
   <h3>Extension headers</h3>
   <div class="table-wrap"><table class="plain">
     <tr><th>Header</th><th>Purpose</th></tr>
@@ -383,8 +386,8 @@ Zero compress: FDEC:74::B0FF:0:FFF0</div>
     <tr><td>No flow identification</td><td>Flow label field</td></tr>
     <tr><td>Has a header checksum</td><td>No checksum</td></tr>
     <tr><td>Has options in the header</td><td>Uses extension headers instead</td></tr>
-    <tr><td>ARP maps IP to MAC</td><td>Neighbor Discovery Protocol (NDP) does it</td></tr>
-    <tr><td>IGMP manages multicast groups</td><td>Multicast Listener Discovery (MLD)</td></tr>
+    <tr><td>ARP maps IP to MAC <span class="fx">(Media Access Control)</span></td><td>Neighbor Discovery Protocol (NDP) does it</td></tr>
+    <tr><td>IGMP <span class="fx">(Internet Group Management Protocol)</span> manages multicast groups</td><td>Multicast Listener Discovery (MLD)</td></tr>
     <tr><td>Has broadcast</td><td>No broadcast; uses the all-nodes multicast <code>FF02::1</code></td></tr>
     <tr><td>Manual or DHCP configuration</td><td>Auto-configuration available</td></tr>
   </table></div>
@@ -552,7 +555,7 @@ Last        = 167.199.170.82 OR  0.0.0.31        = 167.199.170.95</div>
   <ul>
     <li><strong>Request = broadcast</strong>, <strong>reply = unicast</strong>, the same as ARP.</li>
     <li>The packet format is the same as ARP, with operation 3 (request) or 4 (reply).</li>
-    <li>RARP has been replaced by <strong>BOOTP</strong> and then <strong>DHCP</strong>.<span class="tag add">not in slides</span></li>
+    <li>RARP has been replaced by <strong>BOOTP</strong> <span class="fx">(Bootstrap Protocol)</span> and then <strong>DHCP</strong>.<span class="tag add">not in slides</span></li>
   </ul>
   <h3>ARP vs RARP</h3>
   <div class="table-wrap"><table class="plain">

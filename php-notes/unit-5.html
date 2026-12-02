@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP File Handling</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">PHP Notes</a></div>
+  <div class="sub">Unit 5 · File Handling</div>
+  <div class="pages">
+    <a href="unit-1.html">Unit 1</a>
+    <a href="unit-2.html">Unit 2</a>
+    <a href="unit-3.html">Unit 3</a>
+    <a href="unit-4.html">Unit 4</a>
+    <a class="on" href="unit-5.html">Unit 5</a>
+    <a href="unit-6.html">Unit 6</a>
+  </div>
+  <ol>
+    <li><a href="#files">1. File Handling</a></li>
+    <li><a href="#fopen">2. fopen()</a></li>
+    <li><a href="#modes">3. File Modes</a></li>
+    <li><a href="#mode-demos">4. Mode Examples</a></li>
+    <li><a href="#fclose">5. fclose() &amp; feof()</a></li>
+    <li><a href="#fread">6. fread()</a></li>
+    <li><a href="#fgets">7. fgets()</a></li>
+    <li><a href="#fgetc">8. fgetc()</a></li>
+    <li><a href="#read-cmp">9. Read Functions Compared</a></li>
+    <li><a href="#helpers">10. Helper Functions</a></li>
+    <li><a href="#fwrite">11. fwrite() &amp; fputs()</a></li>
+    <li><a href="#fpc">12. file_put_contents()</a></li>
+    <li><a href="#overwrite">13. Overwriting a File</a></li>
+    <li><a href="#append">14. Appending to a File</a></li>
+    <li><a href="#unlink">15. unlink(): Delete a File</a></li>
+    <li><a href="#delete-demos">16. Deleting Multiple Files</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 5: File Handling in PHP</h1>
+  <p>Opening files in different modes, reading them all at once, line by line or character by character, writing, overwriting and appending, and deleting files with unlink().</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="files">
+  <h2><span class="num">1</span>File Handling</h2>
+  <div class="def"><strong>File handling</strong> means <strong>creating, opening, reading, writing, appending, closing and deleting files</strong> on the server from a PHP script. It is used for storing logs, user data, reports and other generated information.</div>
+  <h3>Main functions</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Function</th><th>Job</th></tr>
+    <tr><td><code>fopen()</code></td><td>Open (or create) a file and get a handle</td></tr>
+    <tr><td><code>fread()</code> / <code>fgets()</code> / <code>fgetc()</code></td><td>Read bytes, a line, or a character</td></tr>
+    <tr><td><code>fwrite()</code></td><td>Write to the file</td></tr>
+    <tr><td><code>fclose()</code></td><td>Close the file</td></tr>
+    <tr><td><code>unlink()</code></td><td>Delete the file</td></tr>
+  </table></div>
+<div class="tree">fopen() ──▶ fread / fgets / fgetc / fwrite ──▶ fclose()
+  open        read or write (using the handle)        close</div>
+  <div class="tip"><strong>Remember:</strong> the file functions start with <strong>f</strong> (file) and take the <strong>handle</strong> as their first argument. The exceptions are <code>unlink()</code> and the "shortcut" functions, which take a filename.</div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="fopen">
+  <h2><span class="num">2</span>fopen(): Open a File</h2>
+  <div class="def"><code>fopen()</code> <strong>opens a file or URL</strong> in a given <strong>mode</strong> and returns a <strong>file handle (resource)</strong>, a pointer used by the other file functions.</div>
+  <h3>Syntax</h3>
+  <div class="decl">resource fopen(string $filename, string $mode [, bool $use_include_path = false [, resource $context]])</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Parameter</th><th>Meaning</th></tr>
+    <tr><td><code>$filename</code></td><td>Name or path of the file, such as <code>"example.txt"</code> or <code>"C:\\folder\\file.txt"</code></td></tr>
+    <tr><td><code>$mode</code></td><td>How to open it: read, write, append and so on (see the next topic)</td></tr>
+    <tr><td><code>$use_include_path</code> (optional)</td><td>If true, PHP also searches the include path</td></tr>
+    <tr><td><code>$context</code> (optional)</td><td>Stream options for advanced use</td></tr>
+  </table></div>
+  <h3>Return value</h3>
+  <ul>
+    <li><strong>Success:</strong> a file handle (resource).</li>
+    <li><strong>Failure:</strong> <strong>FALSE</strong> (and a warning), for example when the file doesn't exist in "r" mode.</li>
+  </ul>
+<div class="code"><script type="text/plain">
+<?php
+$handle = fopen("c:\\folder\\file.txt", "r");
+if ($handle) {
+    echo "File opened";
+} else {
+    echo "Could not open file";
+}
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">File opened        (or "Could not open file" if it doesn't exist)</div>
+  <p>In Windows paths inside double quotes, write <code>\\</code> for each backslash, or use forward slashes: <code>"c:/folder/file.txt"</code>.</p>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="modes">
+  <h2><span class="num">3</span>File Modes</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Mode</th><th>Access</th><th>Pointer starts at</th><th>Truncates?</th><th>If file missing</th><th>If file exists</th></tr>
+    <tr><td><strong>r</strong></td><td>Read only</td><td>Beginning</td><td>No</td><td>Fails (FALSE)</td><td>Opens</td></tr>
+    <tr><td><strong>r+</strong></td><td>Read + write</td><td>Beginning</td><td>No</td><td>Fails</td><td>Opens</td></tr>
+    <tr><td><strong>w</strong></td><td>Write only</td><td>Beginning</td><td><strong>Yes</strong> (empties it)</td><td>Creates</td><td>Clears it</td></tr>
+    <tr><td><strong>w+</strong></td><td>Read + write</td><td>Beginning</td><td><strong>Yes</strong></td><td>Creates</td><td>Clears it</td></tr>
+    <tr><td><strong>a</strong></td><td>Write only</td><td><strong>End</strong></td><td>No</td><td>Creates</td><td>Adds to the end</td></tr>
+    <tr><td><strong>a+</strong></td><td>Read + write</td><td>End</td><td>No</td><td>Creates</td><td>Adds to the end</td></tr>
+    <tr><td><strong>x</strong></td><td>Write only</td><td>Beginning</td><td>—</td><td>Creates</td><td><strong>Fails</strong> (FALSE)</td></tr>
+    <tr><td><strong>x+</strong></td><td>Read + write</td><td>Beginning</td><td>—</td><td>Creates</td><td>Fails</td></tr>
+    <tr><td><strong>c</strong></td><td>Write only</td><td>Beginning</td><td><strong>No</strong></td><td>Creates</td><td>Opens without clearing</td></tr>
+    <tr><td><strong>c+</strong></td><td>Read + write</td><td>Beginning</td><td>No</td><td>Creates</td><td>Opens without clearing</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember the letters:</strong> <strong>r</strong>ead, <strong>w</strong>ipe-and-write, <strong>a</strong>ppend, e<strong>x</strong>clusive (new file only), <strong>c</strong>areful write (no wipe, no fail). A <strong>+</strong> adds the other of read/write.</div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="mode-demos">
+  <h2><span class="num">4</span>Mode Examples</h2>
+  <h3>"w": create or overwrite and write</h3>
+<div class="code"><script type="text/plain">
+<?php
+$handle = fopen("example.txt", "w");
+fwrite($handle, "Hello, World!");
+fclose($handle);
+?>
+</script></div>
+  <div class="out-label">Contents of example.txt</div>
+<div class="tree">Hello, World!</div>
+  <div class="note">The slide labels this "Output: Hello, World!". Nothing is printed in the browser. That text goes <strong>into the file</strong>. To see it on the page, read the file back (next example) or add an <code>echo</code>.</div>
+  <h3>"r": read it back</h3>
+<div class="code"><script type="text/plain">
+<?php
+$handle = fopen("example.txt", "r");
+$content = fread($handle, filesize("example.txt"));
+fclose($handle);
+echo $content;
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Hello, World!</div>
+  <h3>"a": append</h3>
+<div class="code"><script type="text/plain">
+<?php
+$handle = fopen("example.txt", "a");
+fwrite($handle, " This is an appended text.");
+fclose($handle);
+?>
+</script></div>
+  <div class="out-label">Contents of example.txt</div>
+<div class="tree">Hello, World! This is an appended text.</div>
+  <h3>"x": create only if new</h3>
+<div class="code"><script type="text/plain">
+<?php
+$handle = @fopen("newfile.txt", "x");   // @ hides the warning
+if ($handle) {
+    fwrite($handle, "This is a new file.");
+    fclose($handle);
+    echo "File created";
+} else {
+    echo "File already exists!";
+}
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">File created              (first run)
+File already exists!      (second run)</div>
+  <h3>"c+": open without truncating</h3>
+<div class="code"><script type="text/plain">
+<?php
+$handle = fopen("log.txt", "c+");
+fwrite($handle, "Log entry: " . date("Y-m-d H:i:s") . "\n");
+fclose($handle);
+?>
+</script></div>
+  <div class="out-label">Contents of log.txt</div>
+<div class="tree">Log entry: 2025-03-29 14:37:22</div>
+  <div class="note">"c+" puts the pointer at the <strong>beginning</strong>, so each run <strong>overwrites the start</strong> of the file. It doesn't add a new line at the end. For a real log, use <strong>"a"</strong>. The slide also writes <code>&lt;br&gt;</code> into a text file. Use <code>"\n"</code> for a new line in files.</div>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="fclose">
+  <h2><span class="num">5</span>fclose() and feof() <span class="tag add">expanded</span></h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Function</th><th>Syntax</th><th>Purpose</th></tr>
+    <tr><td><code>fclose()</code></td><td><code>bool fclose(resource $handle)</code></td><td><strong>Closes</strong> an open file and frees the resource. Returns TRUE on success.</td></tr>
+    <tr><td><code>feof()</code></td><td><code>bool feof(resource $handle)</code></td><td>Returns TRUE when the pointer has reached the <strong>end of file (EOF)</strong>. Used in loops.</td></tr>
+  </table></div>
+  <ul>
+    <li>Always close files: open handles use memory, and unclosed writes may not be saved.</li>
+    <li><code>while (!feof($fp)) { ... }</code> means "keep reading until the end".</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="fread">
+  <h2><span class="num">6</span>fread(): Read Bytes or the Whole File</h2>
+  <div class="def"><code>fread()</code> reads up to <strong>$length bytes</strong> from an open file. Combined with <code>filesize()</code>, it reads the <strong>entire file</strong> into a string.</div>
+  <div class="decl">string fread(resource $handle, int $length)</div>
+  <ul>
+    <li><code>$handle</code> is the file pointer from <code>fopen()</code>.</li>
+    <li><code>$length</code> is the number of bytes to read.</li>
+  </ul>
+  <p>Assume <code>c:\file1.txt</code> contains:</p>
+<div class="tree">this is first line
+this is another line
+this is third line</div>
+  <h3>Read the whole file</h3>
+<div class="code"><script type="text/plain">
+<?php
+$filename = "c:\\file1.txt";
+$fp = fopen($filename, "r");
+$contents = fread($fp, filesize($filename));
+echo nl2br($contents);       // nl2br shows the line breaks in the browser
+fclose($fp);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">this is first line
+this is another line
+this is third line</div>
+  <h3>Read only 10 bytes</h3>
+<div class="code"><script type="text/plain">
+<?php
+$fp = fopen("c:\\file1.txt", "r");
+echo fread($fp, 10);
+fclose($fp);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">this is fi</div>
+  <div class="note">The slide shows "this is f", which is only 9 characters. 10 bytes is <strong>"this is fi"</strong>: t-h-i-s, space, i-s, space, f-i.</div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="fgets">
+  <h2><span class="num">7</span>fgets(): Read One Line</h2>
+  <div class="def"><code>fgets()</code> reads <strong>a single line</strong> from the file, stopping at a newline or EOF. Each call moves to the next line, which makes it ideal for log files and structured text.</div>
+  <div class="decl">string fgets(resource $handle [, int $length])</div>
+  <p>If <code>$length</code> is given, it reads at most <strong>length − 1</strong> bytes.<span class="tag add">not in slides</span></p>
+<div class="code"><script type="text/plain">
+<?php
+$fp = fopen("c:\\file1.txt", "r");
+echo fgets($fp);          // first line
+echo "<br>";
+echo fgets($fp, 8);       // next 7 bytes of line 2
+fclose($fp);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">this is first line
+this is</div>
+  <h3>Read every line in a loop</h3>
+<div class="code"><script type="text/plain">
+<?php
+$fp = fopen("c:\\file1.txt", "r");
+$n = 1;
+while (($line = fgets($fp)) !== false) {
+    echo $n++ . ": " . $line . "<br>";
+}
+fclose($fp);
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">1: this is first line
+2: this is another line
+3: this is third line</div>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="fgetc">
+  <h2><span class="num">8</span>fgetc(): Read One Character</h2>
+  <div class="def"><code>fgetc()</code> reads <strong>a single character</strong> from the file. To read everything, call it in a <strong><code>while (!feof())</code></strong> loop.</div>
+  <div class="decl">string fgetc(resource $handle)</div>
+<div class="code"><script type="text/plain">
+<?php
+$fp = fopen("c:\\file1.txt", "r");
+while (!feof($fp)) {
+    echo fgetc($fp);
+}
+fclose($fp);
+?>
+</script></div>
+  <div class="out-label">Output (the browser shows the newlines as spaces)</div>
+<div class="tree">this is first line this is another line this is third line</div>
+  <h3>Demo: count the vowels <span class="tag add">not in slides</span></h3>
+<div class="code"><script type="text/plain">
+<?php
+$fp = fopen("c:\\file1.txt", "r");
+$count = 0;
+while (($ch = fgetc($fp)) !== false) {
+    if (strpos("aeiou", strtolower($ch)) !== false) {
+        $count++;
+    }
+}
+fclose($fp);
+echo "Vowels: $count";
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Vowels: 17</div>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="read-cmp">
+  <h2><span class="num">9</span>Read Functions Compared</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Function</th><th>Reads</th><th>Best used when</th></tr>
+    <tr><td><code>fread()</code></td><td>A given number of <strong>bytes</strong> (or the whole file with filesize)</td><td>Reading large portions or full files</td></tr>
+    <tr><td><code>fgets()</code></td><td>One <strong>line</strong></td><td>Processing line by line, such as log files</td></tr>
+    <tr><td><code>fgetc()</code></td><td>One <strong>character</strong></td><td>Parsing character by character</td></tr>
+    <tr><td><code>file_get_contents()</code> <span class="tag add">not in slides</span></td><td>The <strong>whole file</strong> in one call (no fopen needed)</td><td>The quickest way to read a small file</td></tr>
+    <tr><td><code>file()</code> <span class="tag add">not in slides</span></td><td>The whole file as an <strong>array of lines</strong></td><td>Looping over lines easily</td></tr>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="helpers">
+  <h2><span class="num">10</span>Helper Functions <span class="tag add">mostly not in slides</span></h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Function</th><th>Returns</th></tr>
+    <tr><td><code>file_exists($f)</code></td><td>TRUE if the file or folder exists (used in the slides' delete examples)</td></tr>
+    <tr><td><code>filesize($f)</code></td><td>Size in bytes</td></tr>
+    <tr><td><code>is_file($f)</code></td><td>TRUE if it's a regular file, not a folder</td></tr>
+    <tr><td><code>file_get_contents($f)</code></td><td>The whole file as a string</td></tr>
+    <tr><td><code>copy($a, $b)</code> / <code>rename($a, $b)</code></td><td>Copy or rename/move a file</td></tr>
+    <tr><td><code>glob("dir/*.txt")</code></td><td>An array of matching file names</td></tr>
+  </table></div>
+<div class="code"><script type="text/plain">
+<?php
+$f = "example.txt";
+if (file_exists($f)) {
+    echo "Size: " . filesize($f) . " bytes<br>";
+    echo "Content: " . file_get_contents($f);
+}
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Size: 13 bytes
+Content: Hello, World!</div>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="fwrite">
+  <h2><span class="num">11</span>fwrite() and fputs(): Write to a File</h2>
+  <div class="def"><code>fwrite()</code> <strong>writes a string to an open file</strong>. <code>fputs()</code> is an alias of fwrite(). It returns the <strong>number of bytes written</strong>, or FALSE on failure.</div>
+  <div class="decl">fwrite(resource $file, string $string [, int $length])</div>
+  <ul>
+    <li><code>$file</code> (required): the handle of the file to write to.</li>
+    <li><code>$string</code> (required): the text to write.</li>
+    <li><code>$length</code> (optional): the maximum number of bytes to write. Writing stops at that length or at the end of the string.</li>
+    <li>The file must be opened in a writable mode: <strong>w, w+, r+, a, a+, x, x+, c, c+</strong>.</li>
+    <li><code>fopen()</code> in "w" mode first checks whether the file exists and <strong>creates it</strong> if not.</li>
+  </ul>
+<div class="code"><script type="text/plain">
+<?php
+$f = fopen("sample.txt", "w");
+$text = "This is the text written in the file using the PHP fwrite() function!!\n";
+$bytes = fwrite($f, $text);
+fclose($f);
+echo "$bytes bytes written";
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">71 bytes written</div>
+  <div class="out-label">Contents of sample.txt</div>
+<div class="tree">This is the text written in the file using the PHP fwrite() function!!</div>
+  <div class="note">Slide fixes:<br>
+  • The slide's fwrite example ends with <code>fclose;</code>. It must be <code>fclose($f);</code>, otherwise the file is never closed.<br>
+  • One slide says files are created with the "open()" method. The PHP function is <code>fopen()</code>.<br>
+  • The list of writable modes leaves out <strong>a</strong> and <strong>a+</strong>, which can also write.</div>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="fpc">
+  <h2><span class="num">12</span>file_put_contents()</h2>
+  <div class="def"><code>file_put_contents()</code> is a <strong>shortcut</strong> that <strong>opens, writes and closes</strong> a file in one call. It's simpler than fopen() + fwrite() + fclose().</div>
+  <div class="decl">file_put_contents(filename, data [, flags [, context]])</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Parameter</th><th>Meaning</th></tr>
+    <tr><td><code>filename</code> (required)</td><td>Path of the file. It is created if it doesn't exist.</td></tr>
+    <tr><td><code>data</code> (required)</td><td>A string, an array of strings, or a stream</td></tr>
+    <tr><td><code>flags</code> (optional)</td><td><code>FILE_USE_INCLUDE_PATH</code>: search the include path<br><code>FILE_APPEND</code>: <strong>append</strong> instead of overwriting<br><code>LOCK_EX</code>: lock the file while writing</td></tr>
+    <tr><td><code>context</code> (optional)</td><td>Stream settings</td></tr>
+  </table></div>
+  <p><strong>Returns</strong> the number of bytes written, or FALSE.</p>
+  <h3>Internal steps (in order)</h3>
+  <ol>
+    <li>Check the include path if FILE_USE_INCLUDE_PATH is set.</li>
+    <li>Create the file if it doesn't exist, then open it.</li>
+    <li>Lock it if LOCK_EX is set.</li>
+    <li>Move to the end if FILE_APPEND is set, otherwise <strong>clear</strong> the contents.</li>
+    <li>Write the data, then close and release any lock.</li>
+  </ol>
+<div class="code"><script type="text/plain">
+<?php
+file_put_contents("notes.txt", "Line 1\n");                  // overwrite
+file_put_contents("notes.txt", "Line 2\n", FILE_APPEND);     // append
+echo file_get_contents("notes.txt");
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Line 1
+Line 2</div>
+  <div class="tip"><strong>Remember:</strong> without <code>FILE_APPEND</code>, file_put_contents <strong>wipes</strong> the file first, just like "w" mode.</div>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="overwrite">
+  <h2><span class="num">13</span>Overwriting a File</h2>
+  <div class="def"><strong>Overwriting</strong> replaces all existing data in a file. Opening in <strong>"w"</strong> mode clears the file to zero length before writing.</div>
+<div class="code"><script type="text/plain">
+<?php
+// Step 1: write the initial content
+$f = fopen("sample.txt", "w");
+fwrite($f, "Initial Data in the File\n");
+fclose($f);
+
+// Step 2: reopen in "w" mode and write again
+$f = fopen("sample.txt", "w");   // clears the file
+fwrite($f, "Overwriting the previous data\n");
+fclose($f);
+
+echo file_get_contents("sample.txt");
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">Overwriting the previous data</div>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="append">
+  <h2><span class="num">14</span>Appending to a File</h2>
+  <div class="def"><strong>Appending</strong> means <strong>adding new data to the end</strong> of an existing file <strong>without deleting the old content</strong>. Open the file in <strong>"a"</strong> or <strong>"a+"</strong> mode, then use <code>fwrite()</code>.</div>
+  <div class="decl">$fp = fopen('sample.txt', 'a') or die("Unable to open file!");</div>
+  <ul>
+    <li><strong>"a" mode:</strong> the pointer goes to the end of the file, and the file is created if missing.</li>
+    <li><strong><code>die()</code>:</strong> prints the message and <strong>stops the script</strong> if fopen fails.</li>
+  </ul>
+  <h3>Why append?</h3>
+  <ul>
+    <li><strong>Log files:</strong> keep all earlier entries.</li>
+    <li><strong>User submissions:</strong> store each form or comment.</li>
+    <li><strong>Data collection:</strong> gather data over time.</li>
+  </ul>
+  <h3>Demo</h3>
+  <p><code>data.txt</code> before: <em>Welcome to php file write</em></p>
+<div class="code"><script type="text/plain">
+<?php
+$fp = fopen('data.txt', 'a') or die("Unable to open file!");
+fwrite($fp, ' this is additional text');
+fwrite($fp, ' appending data');
+fclose($fp);
+echo "File appended successfully";
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">File appended successfully</div>
+  <div class="out-label">data.txt after</div>
+<div class="tree">Welcome to php file write this is additional text appending data</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>"w" (overwrite)</th><th>"a" (append) <span class="tag add">comparison not in slides</span></th></tr>
+    <tr><td>Clears old data</td><td>Keeps old data</td></tr>
+    <tr><td>Pointer at the start</td><td>Pointer at the end</td></tr>
+    <tr><td>For replacing content</td><td>For logs and history</td></tr>
+  </table></div>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="unlink">
+  <h2><span class="num">15</span>unlink(): Delete a File</h2>
+  <div class="def"><code>unlink()</code> <strong>deletes a file</strong> from the file system. It returns <strong>TRUE</strong> on success and <strong>FALSE</strong> on failure, with an <strong>E_WARNING</strong> if the file can't be deleted. It's named after the UNIX C <code>unlink()</code> function.</div>
+  <div class="decl">bool unlink(string $filename [, resource $context])</div>
+  <ul>
+    <li><code>$filename</code>: the name or full path of the file to delete.</li>
+    <li><code>$context</code> (optional): rarely used.</li>
+    <li>It deletes <strong>files only</strong>. Use <code>rmdir()</code> for an empty folder.<span class="tag add">not in slides</span></li>
+  </ul>
+  <h3>Safe delete: check first</h3>
+<div class="code"><script type="text/plain">
+<?php
+$filename = 'example.txt';
+if (file_exists($filename)) {
+    unlink($filename);
+    echo "File deleted successfully";
+} else {
+    echo "File does not exist";
+}
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">File deleted successfully      (first run)
+File does not exist            (second run)</div>
+  <h3>Using the return value</h3>
+<div class="code"><script type="text/plain">
+<?php
+$status = @unlink('nonexistent.txt');   // @ hides the warning
+if ($status) {
+    echo "File deleted successfully";
+} else {
+    echo "File not found or cannot be deleted";
+}
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">File not found or cannot be deleted</div>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="delete-demos">
+  <h2><span class="num">16</span>Deleting Multiple Files</h2>
+  <h3>From a list</h3>
+<div class="code"><script type="text/plain">
+<?php
+$files = ['file1.txt', 'file2.txt', 'file3.txt'];
+foreach ($files as $file) {
+    if (file_exists($file)) {
+        unlink($file);
+        echo "$file deleted successfully<br>";
+    } else {
+        echo "$file not found<br>";
+    }
+}
+?>
+</script></div>
+  <div class="out-label">Output (if only file1 and file3 exist)</div>
+<div class="tree">file1.txt deleted successfully
+file2.txt not found
+file3.txt deleted successfully</div>
+  <h3>All files in a folder, using glob()</h3>
+<div class="code"><script type="text/plain">
+<?php
+$files = glob('uploads/*');        // every entry in uploads/
+foreach ($files as $file) {
+    if (is_file($file)) {          // skip sub-folders
+        unlink($file);
+        echo "$file deleted successfully<br>";
+    }
+}
+?>
+</script></div>
+  <h3>Only .log files</h3>
+<div class="code"><script type="text/plain">
+<?php
+$files = glob('temp/*.log');       // pattern match
+foreach ($files as $file) {
+    if (is_file($file)) {
+        unlink($file);
+        echo "$file deleted successfully<br>";
+    }
+}
+?>
+</script></div>
+  <div class="out-label">Output</div>
+<div class="tree">temp/error.log deleted successfully
+temp/access.log deleted successfully</div>
+  <div class="tip"><strong><code>glob()</code></strong> returns an array of paths matching a pattern: <code>*</code> means anything, and <code>*.log</code> means every .log file.</div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

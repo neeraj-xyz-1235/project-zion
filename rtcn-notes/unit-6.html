@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Security Trends</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side">
+  <div class="brand"><a href="index.html">RTCN Notes</a></div>
+  <div class="sub">Unit 6 · Network Security Threats &amp; Emerging Trends</div>
+  <div class="pages">
+    <a href="unit-1.html">Unit 1</a>
+    <a href="unit-2.html">Unit 2</a>
+    <a href="unit-3.html">Unit 3</a>
+    <a href="unit-4.html">Unit 4</a>
+    <a href="unit-5.html">Unit 5</a>
+    <a class="on" href="unit-6.html">Unit 6</a>
+  </div>
+  <ol>
+    <li><a href="#evolution">1. Evolution of Networks</a></li>
+    <li><a href="#sec-evolution">2. Evolution of Security &amp; Challenges</a></li>
+    <li><a href="#principles">3. Core Security Principles</a></li>
+    <li><a href="#cia">4. CIA Triad</a></li>
+    <li><a href="#authn">5. Authentication</a></li>
+    <li><a href="#authz">6. Authorization</a></li>
+    <li><a href="#nonrep">7. Non-repudiation</a></li>
+    <li><a href="#casestudy">8. Case Study: Online Exam</a></li>
+    <li><a href="#attacks">9. Network Attacks</a></li>
+    <li><a href="#passive">10. Passive Attacks</a></li>
+    <li><a href="#active">11. Active Attacks</a></li>
+    <li><a href="#pa-cmp">12. Passive vs Active</a></li>
+    <li><a href="#malware">13. Malware Threats</a></li>
+    <li><a href="#webthreats">14. Web Application Threats</a></li>
+    <li><a href="#protothreats">15. Protocol &amp; Human Threats</a></li>
+    <li><a href="#protocols">16. Network Security Protocols</a></li>
+    <li><a href="#ssl">17. SSL &amp; Its Architecture</a></li>
+    <li><a href="#ssl-hs">18. SSL Working &amp; Handshake</a></li>
+    <li><a href="#ssl-cert">19. SSL Certificates &amp; Benefits</a></li>
+    <li><a href="#tls">20. TLS &amp; Its Phases</a></li>
+    <li><a href="#tls-hs">21. TLS Handshake</a></li>
+    <li><a href="#ssl-tls">22. SSL vs TLS</a></li>
+    <li><a href="#ipsec">23. IPsec &amp; Components</a></li>
+    <li><a href="#ipsec-work">24. IPsec Working &amp; Architecture</a></li>
+    <li><a href="#ipsec-modes">25. AH vs ESP, Modes, Benefits</a></li>
+    <li><a href="#ssh">26. SSH</a></li>
+    <li><a href="#https">27. HTTPS</a></li>
+    <li><a href="#vpn">28. VPN Technologies</a></li>
+    <li><a href="#wpa3">29. WPA3</a></li>
+    <li><a href="#zta">30. Zero Trust Architecture</a></li>
+    <li><a href="#nac">31. Network Access Control</a></li>
+    <li><a href="#blockchain">32. Blockchain Security</a></li>
+    <li><a href="#quantum">33. Quantum &amp; Post-Quantum</a></li>
+    <li><a href="#sdnnfv">34. SDN &amp; NFV for Security</a></li>
+    <li><a href="#aiml">35. AI/ML Anomaly Detection</a></li>
+  </ol>
+  <button class="theme-btn">Toggle theme</button>
+</nav>
+
+<main>
+<header class="page">
+  <h1>Unit 6: Network Security Threats and Emerging Trends</h1>
+  <p>How networks evolved, the core security principles (CIA plus authentication, authorization and accountability), passive and active attacks, security threats, security protocols (SSL, TLS, IPsec, SSH, HTTPS, VPN, WPA3), and emerging trends: Zero Trust, NAC, blockchain, quantum, SDN/NFV and AI.</p>
+</header>
+
+<!-- 1 -->
+<section class="topic" id="evolution">
+  <h2><span class="num">1</span>Evolution of Network Systems: Traditional to Modern</h2>
+  <div class="def">Networks have evolved from <strong>static, hardware-centric, manually configured</strong> systems into <strong>dynamic, software-driven, virtualised</strong> infrastructures. This brought better performance, scalability and automation, but also <strong>new security challenges</strong>.</div>
+  <h3>Traditional networks</h3>
+  <ul>
+    <li><strong>Hardware-centric:</strong> routers, switches and hubs configured one by one.</li>
+    <li><strong>Static routing and VLANs <span class="fx">(Virtual LANs)</span>:</strong> limited flexibility.</li>
+    <li><strong>Client–server model:</strong> centralised applications.</li>
+    <li><strong>Limited mobility:</strong> no support for large mobile user groups.</li>
+    <li><strong>Simple security:</strong> basic firewalls and access lists.</li>
+    <li>Advantages: easy to maintain when small, and fewer security challenges.</li>
+  </ul>
+  <h3>Modern networks</h3>
+  <ul>
+    <li><strong>SDN <span class="fx">(Software Defined Networking)</span>:</strong> control and data planes separated.</li>
+    <li><strong>NFV <span class="fx">(Network Functions Virtualization)</span>:</strong> firewalls, load balancers and IDS/IPS run as software.</li>
+    <li><strong>Cloud computing:</strong> applications run in distributed data centers.</li>
+    <li><strong>Mobile:</strong> 4G/5G, Wi-Fi roaming.</li>
+    <li><strong>IoT <span class="fx">(Internet of Things)</span>:</strong> billions of sensors and devices.</li>
+    <li>Benefits: high scalability, centralised control, automation.</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <tr><th>Aspect</th><th>Traditional</th><th>Modern</th></tr>
+    <tr><td>Architecture</td><td>Hardware-driven</td><td>Software and virtualization</td></tr>
+    <tr><td>Scalability</td><td>Limited</td><td>Highly scalable</td></tr>
+    <tr><td>Mobility</td><td>Low</td><td>High (mobile users, IoT)</td></tr>
+    <tr><td>Security</td><td>Basic firewalls</td><td>Zero Trust, IDS/IPS, encryption</td></tr>
+    <tr><td>Management</td><td>Manual</td><td>Automated, centralized</td></tr>
+  </table></div>
+</section>
+
+<!-- 2 -->
+<section class="topic" id="sec-evolution">
+  <h2><span class="num">2</span>Evolution of Security and New Challenges</h2>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Traditional security</th><th>Modern security</th></tr>
+    <tr><td>Perimeter firewalls</td><td><strong>Zero Trust</strong>: never trust, always verify</td></tr>
+    <tr><td>Basic username and password</td><td><strong>IAM</strong> (Identity and Access Management), MFA <span class="fx">(Multi-Factor Authentication)</span></td></tr>
+    <tr><td>Antivirus on endpoints</td><td><strong>AI-based threat detection</strong></td></tr>
+    <tr><td>Little or no encryption</td><td><strong>End-to-end encryption</strong> (TLS, IPsec)</td></tr>
+    <tr><td>Packet-filter firewalls</td><td><strong>Next-generation firewalls</strong></td></tr>
+  </table></div>
+  <h3>Challenges in modern networks</h3>
+  <ul>
+    <li><strong>Bigger attack surface</strong> because of IoT and mobile devices.</li>
+    <li><strong>Misconfigured cloud services.</strong></li>
+    <li><strong>API <span class="fx">(Application Programming Interface)</span> vulnerabilities</strong> in SDN and cloud.</li>
+    <li><strong>Complex virtualised environments.</strong></li>
+    <li><strong>Insider threats.</strong></li>
+  </ul>
+  <div class="tip"><strong>Summary line for exams:</strong> modern architectures improved performance and scalability but <em>increased risk</em>, which is why they need encryption, Zero Trust, automated monitoring and AI-driven detection.</div>
+</section>
+
+<!-- 3 -->
+<section class="topic" id="principles">
+  <h2><span class="num">3</span>Core Security Principles</h2>
+  <div class="def"><strong>Core security principles</strong> are the foundational goals that make communication safe and prevent misuse of information. They are the basis of every security policy, standard and mechanism.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Principle</th><th>Question it answers</th><th>Main tools</th></tr>
+    <tr><td><strong>Confidentiality</strong></td><td>Can only authorised people read it?</td><td>Encryption, ACLs, VPN</td></tr>
+    <tr><td><strong>Integrity</strong></td><td>Was it changed?</td><td>Hashing, checksums, digital signatures</td></tr>
+    <tr><td><strong>Availability</strong></td><td>Is it there when needed?</td><td>Redundancy, load balancing, backup power</td></tr>
+    <tr><td><strong>Authentication</strong></td><td>Who are you?</td><td>Passwords, OTP <span class="fx">(One-Time Password)</span>, biometrics, certificates</td></tr>
+    <tr><td><strong>Authorization</strong></td><td>What are you allowed to do?</td><td>RBAC, ACLs, OAuth</td></tr>
+    <tr><td><strong>Non-repudiation</strong> (accountability)</td><td>Can you deny you did it?</td><td>Digital signatures, logs, audit trails</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember:</strong> CIA <span class="fx">(Confidentiality, Integrity, Availability)</span> triad + AAA-style accountability. "<strong>CIA</strong> plus <strong>A</strong>uthN, <strong>A</strong>uthZ, <strong>N</strong>on-repudiation."</div>
+</section>
+
+<!-- 4 -->
+<section class="topic" id="cia">
+  <h2><span class="num">4</span>The CIA Triad</h2>
+  <div class="def">The <strong>CIA triad</strong> (Confidentiality, Integrity, Availability) is the fundamental base of information security.</div>
+<div class="tree">              Confidentiality
+                    /\
+                   /  \
+                  / CIA\
+                 /______\
+        Integrity        Availability</div>
+  <h3>Confidentiality</h3>
+  <p>Information is <strong>accessible only to authorised users</strong>.</p>
+  <ul>
+    <li>Techniques: encryption (AES, RSA <span class="fx">(Rivest-Shamir-Adleman)</span>, TLS), access control lists, VPN.</li>
+    <li>Example: a bank uses HTTPS/TLS so login data and transactions stay encrypted.</li>
+  </ul>
+<div class="tree">Sender ──(encrypted data)──▶ Receiver
+   │                            │
+Encryption key            Decryption key</div>
+  <h3>Integrity</h3>
+  <p>Information is <strong>not altered</strong> during storage or transmission.</p>
+  <ul>
+    <li>Techniques: hashing (SHA-256), checksums, digital signatures.</li>
+    <li>Example: software updates are checked against SHA-256 hashes so attackers can't modify them.</li>
+  </ul>
+  <h3>Availability</h3>
+  <p>Systems and data are <strong>accessible whenever required</strong>.</p>
+  <ul>
+    <li>Threats: DDoS <span class="fx">(Distributed Denial of Service)</span> attacks, server failures, power outages.</li>
+    <li>Controls: load balancing, redundancy and backup servers, UPS <span class="fx">(Uninterruptible Power Supply)</span>.</li>
+    <li>Example: Google Search uses data centers around the world, so it stays up if one fails.</li>
+  </ul>
+</section>
+
+<!-- 5 -->
+<section class="topic" id="authn">
+  <h2><span class="num">5</span>Authentication</h2>
+  <div class="def"><strong>Authentication</strong> <strong>verifies the identity</strong> of a user or device ("Who are you?").</div>
+<div class="tree">User ──▶ provides credentials ──▶ System
+System ──▶ matches credentials ──▶ Access granted</div>
+  <h3>Types</h3>
+  <ul>
+    <li>Password-based</li>
+    <li>2-factor (password + OTP)</li>
+    <li>Biometrics (fingerprint, iris)</li>
+    <li>Digital certificates (X.509)</li>
+  </ul>
+  <h3>Factors <span class="tag add">not in slides</span></h3>
+  <ul>
+    <li>Something you <strong>know</strong> (password, PIN)</li>
+    <li>Something you <strong>have</strong> (phone, OTP token, smart card)</li>
+    <li>Something you <strong>are</strong> (fingerprint, face)</li>
+  </ul>
+  <p><strong>Example:</strong> logging in to Gmail with a password plus an OTP sent to your phone is <strong>multi-factor authentication</strong>.</p>
+</section>
+
+<!-- 6 -->
+<section class="topic" id="authz">
+  <h2><span class="num">6</span>Authorization</h2>
+  <div class="def"><strong>Authorization</strong> decides <strong>what an authenticated user is allowed to do</strong>: their permissions and access level.</div>
+  <h3>Mechanisms</h3>
+  <ul>
+    <li><strong>RBAC</strong> (Role-Based Access Control): permissions are attached to roles.</li>
+    <li><strong>ACLs</strong> (Access Control Lists): per-resource lists of who can do what.</li>
+    <li><strong>OAuth tokens:</strong> delegated access, as in "Login with Google".</li>
+  </ul>
+  <h3>Example: a university system</h3>
+  <ul>
+    <li>Students can only <strong>view</strong> grades.</li>
+    <li>Faculty can <strong>upload</strong> grades.</li>
+    <li>Admins can <strong>modify all</strong> records.</li>
+  </ul>
+  <div class="tip"><strong>Don't mix up:</strong> authentication comes <em>first</em> (who you are), then authorization (what you can do). An ID <span class="fx">(Identifier)</span> card at the gate is authentication. Which rooms your card opens is authorization.</div>
+</section>
+
+<!-- 7 -->
+<section class="topic" id="nonrep">
+  <h2><span class="num">7</span>Non-repudiation (Accountability)</h2>
+  <div class="def"><strong>Non-repudiation</strong> ensures that a user <strong>cannot deny an action they performed</strong>, such as sending a message or making a transaction.</div>
+  <ul>
+    <li>Techniques: <strong>digital signatures</strong>, transaction logs, audit trails.</li>
+    <li>Example: an online bank transfer records a <strong>timestamp, transaction ID and digital signature</strong>, so the user can't deny starting it.</li>
+  </ul>
+</section>
+
+<!-- 8 -->
+<section class="topic" id="casestudy">
+  <h2><span class="num">8</span>Case Study: Online Examination System</h2>
+  <p>A university runs an online exam for thousands of students. How does each principle apply?</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Principle</th><th>How it is applied</th></tr>
+    <tr><td>Authentication</td><td>Students log in with enrolment number + OTP</td></tr>
+    <tr><td>Authorization</td><td>Each student can open only their assigned paper</td></tr>
+    <tr><td>Confidentiality</td><td>Question papers stay encrypted until the exam starts</td></tr>
+    <tr><td>Integrity</td><td>Submitted answers are hashed so they can't be tampered with</td></tr>
+    <tr><td>Availability</td><td>Server load balancing keeps it up</td></tr>
+    <tr><td>Non-repudiation</td><td>Logs store timestamps of login and submission, plus the IP <span class="fx">(Internet Protocol)</span></td></tr>
+  </table></div>
+  <p><strong>Outcome:</strong> no unauthorised access, the server stays live under heavy load, and students can't deny their submissions.</p>
+</section>
+
+<!-- 9 -->
+<section class="topic" id="attacks">
+  <h2><span class="num">9</span>Network Attacks</h2>
+  <div class="def">A <strong>network attack</strong> is any <strong>deliberate action</strong> meant to compromise the <strong>confidentiality, integrity or availability</strong> of networked information resources. Attacks target systems, devices, communication channels or user data.</div>
+  <p>According to <strong>William Stallings</strong>, all attacks fall into two categories:</p>
+<div class="tree">Network attacks
+├── Passive (on confidentiality)
+│   ├── Release of message contents
+│   ├── Traffic analysis
+│   └── Packet sniffing
+└── Active (on integrity and availability)
+    ├── Masquerade
+    ├── Replay
+    ├── Message modification
+    ├── Denial of Service (DoS / DDoS)
+    └── Man-in-the-Middle (MITM)</div>
+</section>
+
+<!-- 10 -->
+<section class="topic" id="passive">
+  <h2><span class="num">10</span>Passive Attacks</h2>
+  <div class="def">A <strong>passive attack</strong> is one where the intruder only <strong>monitors, captures or eavesdrops</strong> on communication <strong>without altering</strong> the data. It targets <strong>confidentiality</strong>.</div>
+  <h3>Characteristics</h3>
+  <ul>
+    <li>Data is not modified.</li>
+    <li>Very <strong>hard to detect</strong>.</li>
+    <li>The aim is information gathering.</li>
+    <li><strong>Prevention</strong> (encryption) matters more than detection.</li>
+  </ul>
+  <h3>1. Release of message contents</h3>
+  <p>The attacker <strong>reads confidential data</strong> in transit: emails, usernames and passwords, card numbers, unencrypted files, plaintext web content on open Wi-Fi.</p>
+  <p><strong>Example:</strong> a traveller uses free airport Wi-Fi with no encryption. A hacker nearby runs <strong>Wireshark</strong> and captures email logins, banking session cookies and social media passwords, then takes over the accounts.</p>
+  <h3>2. Traffic analysis</h3>
+  <p>Even when messages are <strong>encrypted</strong>, the attacker studies <strong>patterns</strong> (message size, timing, frequency, who talks to whom) to infer sensitive information.</p>
+  <p><strong>Example:</strong> a military server normally sends 200 packets per hour. Suddenly it sends 10,000 per hour, with longer messages, at midnight. Without decrypting anything, the attacker can infer that a big operation is being planned.</p>
+  <h3>3. Packet sniffing</h3>
+  <p>Capturing <strong>raw packets</strong> with tools such as <strong>Wireshark, tcpdump or Kismet</strong>.</p>
+  <p><strong>Example:</strong> an attacker plugs a laptop into an office LAN <span class="fx">(Local Area Network)</span> and passively captures ARP <span class="fx">(Address Resolution Protocol)</span> and DHCP <span class="fx">(Dynamic Host Configuration Protocol)</span> packets, IP ranges, MAC <span class="fx">(Media Access Control)</span> addresses and device types. From these they learn the topology, the gateway and which machines look vulnerable. That information is used to plan active attacks later.</p>
+</section>
+
+<!-- 11 -->
+<section class="topic" id="active">
+  <h2><span class="num">11</span>Active Attacks</h2>
+  <div class="def">An <strong>active attack</strong> involves unauthorised actions that <strong>alter or disrupt</strong> data or services. The attacker <strong>modifies, injects, replays or destroys</strong> data. It targets <strong>integrity and availability</strong>.</div>
+  <h3>Characteristics</h3>
+  <ul>
+    <li>Data is altered or destroyed, and services become unavailable.</li>
+    <li><strong>Easier to detect</strong>, because it causes abnormalities.</li>
+    <li>Defence needs <strong>detection + recovery</strong>.</li>
+    <li>More harmful than passive attacks, because they directly interfere with operations.</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <tr><th>Attack</th><th>What happens</th><th>Practical example</th></tr>
+    <tr><td><strong>Masquerade</strong></td><td>Pretends to be a legitimate user: stolen credentials, IP/MAC spoofing, forged tokens</td><td>A manager types their password into a fake "Microsoft 365" phishing page. The attacker logs in, requests fraudulent payments and sends fake emails.</td></tr>
+    <tr><td><strong>Replay</strong></td><td>Captures a valid transmission and <strong>re-sends</strong> it later</td><td>An attacker records a contactless NFC <span class="fx">(Near Field Communication)</span> card payment and replays it at another POS <span class="fx">(Point of Sale)</span> terminal, so the card is charged twice.</td></tr>
+    <tr><td><strong>Message modification</strong></td><td><strong>Alters</strong> data between two parties</td><td>Changes "Amount = 1000" to "Amount = 10000" in a funds transfer</td></tr>
+    <tr><td><strong>DoS / DDoS</strong></td><td>Overwhelms the target with traffic so it becomes unavailable</td><td>A botnet of 20,000 PCs <span class="fx">(Personal Computers)</span> floods a company website (ICMP flood, HTTP flood) until it shuts down</td></tr>
+    <tr><td><strong>Man-in-the-Middle</strong></td><td>Secretly intercepts communication and may modify it</td><td>ARP spoofing on café Wi-Fi puts the attacker between the victim and the router</td></tr>
+  </table></div>
+  <h3>MITM on public Wi-Fi: steps</h3>
+  <ol>
+    <li><strong>ARP spoofing:</strong> fake ARP replies to the victim and the router.</li>
+    <li><strong>Traffic redirected</strong> through the attacker's laptop, which acts as a proxy.</li>
+    <li><strong>Fake TLS certificate or downgrade:</strong> SSL stripping, forcing HTTP.</li>
+    <li><strong>Data intercepted:</strong> credentials, tokens, cookies, personal info.</li>
+  </ol>
+  <p>Combined with modification, the attacker can change "₹1000 → Amit" to "₹10000 → attacker's account". The victim thinks ₹1000 was sent.</p>
+</section>
+
+<!-- 12 -->
+<section class="topic" id="pa-cmp">
+  <h2><span class="num">12</span>Passive vs Active Attacks <span class="tag add">table not in slides</span></h2>
+  <div class="table-wrap"><table>
+    <tr><th>Basis</th><th>Passive attack</th><th>Active attack</th></tr>
+    <tr><td>Action</td><td>Only observes or listens</td><td>Modifies, injects, replays or blocks</td></tr>
+    <tr><td>Data altered?</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Goal violated</td><td>Confidentiality</td><td>Integrity and availability</td></tr>
+    <tr><td>Detection</td><td>Very hard</td><td>Easier (causes abnormalities)</td></tr>
+    <tr><td>Main defence</td><td><strong>Prevention</strong> (encryption)</td><td><strong>Detection + recovery</strong></td></tr>
+    <tr><td>Harm to system</td><td>No direct harm to the system</td><td>Direct damage or disruption</td></tr>
+    <tr><td>Examples</td><td>Eavesdropping, traffic analysis, sniffing</td><td>Masquerade, replay, modification, DoS, MITM</td></tr>
+  </table></div>
+</section>
+
+<!-- 13 -->
+<section class="topic" id="malware">
+  <h2><span class="num">13</span>Security Threats: Malware</h2>
+  <div class="def">A <strong>security threat</strong> is any potential danger that can target software, hardware, protocols or human weaknesses. <strong>Malware</strong> is malicious software.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Type</th><th>Key features</th><th>Example</th></tr>
+    <tr><td><strong>Virus</strong></td><td>Attaches to host files (EXE, DOC) and runs when the file runs. Corrupts files and slows the system.</td><td>Cracked software infects the PC and damages documents</td></tr>
+    <tr><td><strong>Worm</strong></td><td><strong>Self-replicating</strong>. Spreads over networks <strong>without user action</strong> and eats bandwidth.</td><td><strong>Conficker</strong> (2008 – 09) infected millions of Windows PCs</td></tr>
+    <tr><td><strong>Trojan horse</strong></td><td>Looks legitimate but hides malicious code. <strong>Doesn't self-replicate</strong>. Installs backdoors and steals data.</td><td>A fake "virus cleaner" that steals passwords</td></tr>
+    <tr><td><strong>Ransomware</strong></td><td><strong>Encrypts files</strong> and demands payment. Spreads by phishing and attachments.</td><td><strong>WannaCry</strong> locked thousands of systems and demanded Bitcoin</td></tr>
+  </table></div>
+  <div class="tip"><strong>Virus vs worm:</strong> a virus needs a host file and a user to run it. A worm spreads by itself across the network.</div>
+</section>
+
+<!-- 14 -->
+<section class="topic" id="webthreats">
+  <h2><span class="num">14</span>Web Application Threats</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Threat</th><th>How it works</th><th>Example</th></tr>
+    <tr><td><strong>SQL <span class="fx">(Structured Query Language)</span> injection</strong></td><td>Malicious SQL typed into an input field gives unauthorised database access</td><td>Entering <code>' OR 1=1 --</code> in a login form logs in as admin</td></tr>
+    <tr><td><strong>XSS</strong> (Cross-Site Scripting)</td><td>Malicious script injected into a site runs in other users' browsers and steals cookies or sessions</td><td>A comment box runs injected JavaScript that steals session cookies</td></tr>
+    <tr><td><strong>CSRF</strong> (Cross-Site Request Forgery)</td><td>Tricks a <strong>logged-in</strong> user into an unintended action, exploiting their active session</td><td>Clicking a malicious link secretly triggers a bank transfer</td></tr>
+  </table></div>
+  <p><strong>Defences</strong> <span class="tag add">not in slides</span>: parameterised queries (SQLi), output encoding and CSP (XSS), CSRF tokens and SameSite cookies (CSRF).</p>
+</section>
+
+<!-- 15 -->
+<section class="topic" id="protothreats">
+  <h2><span class="num">15</span>Protocol-Based and Human-Centric Threats</h2>
+  <h3>Network protocol-based threats</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Threat</th><th>How it works</th><th>Example</th></tr>
+    <tr><td><strong>ARP spoofing</strong></td><td>Attacker links <strong>their MAC</strong> to the <strong>target's IP</strong>, so traffic is redirected to them</td><td>MITM on a LAN to steal logins</td></tr>
+    <tr><td><strong>DNS <span class="fx">(Domain Name System)</span> poisoning</strong></td><td>Corrupts DNS entries so the correct URL <span class="fx">(Uniform Resource Locator)</span> leads to a fake site</td><td>"www.bank.com" opens a phishing page</td></tr>
+    <tr><td><strong>Session hijacking</strong></td><td>Steals a session token or cookie to impersonate the user</td><td>A stolen Facebook cookie gives access without a password</td></tr>
+  </table></div>
+  <h3>Human-centric threats</h3>
+  <ul>
+    <li><strong>Social engineering:</strong> manipulating people into revealing secrets, through fake tech-support calls, phishing emails, OTP theft over the phone or fake delivery messages.<br>Example: a scammer posing as a bank officer gets someone's ATM <span class="fx">(Automated Teller Machine)</span> PIN <span class="fx">(Personal Identification Number)</span> or OTP.</li>
+    <li><strong>Insider threats:</strong> employees misusing their access for gain or sabotage. These are <strong>harder to detect</strong> than external threats.<br>Example: an IT <span class="fx">(Information Technology)</span> employee steals customer data.</li>
+  </ul>
+</section>
+
+<!-- 16 -->
+<section class="topic" id="protocols">
+  <h2><span class="num">16</span>Network Security Protocols</h2>
+  <div class="def">A <strong>network security protocol</strong> is a set of rules and standards defining how data is <strong>securely transmitted</strong> over a network. It protects against eavesdropping, tampering, unauthorised access and impersonation.</div>
+  <h3>Which layer each protocol works at <span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Protocol</th><th>Layer</th><th>Secures</th></tr>
+    <tr><td>HTTPS <span class="fx">(HyperText Transfer Protocol Secure)</span>, SSH</td><td>Application</td><td>Web traffic, remote login</td></tr>
+    <tr><td>SSL / TLS</td><td>Between transport and application</td><td>Any TCP <span class="fx">(Transmission Control Protocol)</span> application</td></tr>
+    <tr><td>IPsec <span class="fx">(Internet Protocol Security)</span></td><td>Network (Layer 3)</td><td>All IP packets</td></tr>
+    <tr><td>VPN (IPsec / TLS / WireGuard)</td><td>Network or above</td><td>Whole tunnels between sites or users</td></tr>
+    <tr><td>WPA3</td><td>Data link (wireless)</td><td>The Wi-Fi radio link</td></tr>
+  </table></div>
+</section>
+
+<!-- 17 -->
+<section class="topic" id="ssl">
+  <h2><span class="num">17</span>SSL (Secure Socket Layer) and Its Architecture</h2>
+  <div class="def"><strong>SSL (Secure Socket Layer)</strong> is a <strong>cryptographic protocol</strong> that provides secure communication between a <strong>client and server</strong> over an insecure network. It protects data from eavesdropping, tampering and impersonation using <strong>encryption, authentication and integrity</strong>. It was developed by <strong>Netscape</strong> and later evolved into <strong>TLS</strong>.</div>
+  <h3>Architecture</h3>
+<div class="tree">┌──────────────────────────────────────────────┐
+│ Application:  HTTP · SMTP · FTP              │
+├───────────┬─────────────────┬────────────────┤
+│ Handshake │ Change Cipher   │ Alert          │
+│ protocol  │ Spec protocol   │ protocol       │
+├───────────┴─────────────────┴────────────────┤
+│ SSL Record protocol                          │
+├──────────────────────────────────────────────┤
+│ TCP                                          │
+├──────────────────────────────────────────────┤
+│ IP                                           │
+└──────────────────────────────────────────────┘</div>
+  <ol>
+    <li><strong>Application layer:</strong> HTTP, SMTP <span class="fx">(Simple Mail Transfer Protocol)</span> and FTP <span class="fx">(File Transfer Protocol)</span> don't encrypt themselves. They hand data to SSL.</li>
+    <li><strong>SSL protocol suite:</strong>
+      <ul>
+        <li><strong>Handshake protocol:</strong> sets up the session. Handles authentication, key exchange, and agreement on encryption and MAC algorithms.</li>
+        <li><strong>Change Cipher Spec protocol:</strong> tells the peer that the negotiated keys are used from now on. It marks the switch to encrypted communication.</li>
+        <li><strong>Alert protocol:</strong> sends warnings and errors, such as a bad certificate, bad MAC or expired session.</li>
+        <li><strong>Record protocol:</strong> the core. It fragments data, compresses it (optional), adds a <strong>MAC</strong> and <strong>encrypts</strong> it. Provides confidentiality, integrity and message authentication.</li>
+      </ul></li>
+    <li><strong>Transport layer (TCP):</strong> reliable delivery. SSL adds security above TCP without changing it.</li>
+    <li><strong>Internet layer (IP):</strong> routing and addressing, with <strong>no security of its own</strong>. That's why SSL sits above it.</li>
+  </ol>
+  <h3>Record protocol flow</h3>
+<div class="tree">Sender:   Data → Fragment → Compress → Add MAC → Encrypt → TCP → IP
+Receiver: IP → TCP → Decrypt → Verify MAC → Decompress → Reassemble → App</div>
+</section>
+
+<!-- 18 -->
+<section class="topic" id="ssl-hs">
+  <h2><span class="num">18</span>Working of SSL and the SSL Handshake</h2>
+  <p>When a user opens an HTTPS site, SSL makes sure that:</p>
+  <ol>
+    <li>The <strong>server is authenticated</strong> by its digital certificate.</li>
+    <li>A secure key is <strong>exchanged</strong>.</li>
+    <li>Data stays <strong>confidential and unaltered</strong>.</li>
+  </ol>
+  <p>It uses <strong>asymmetric encryption for the key exchange</strong> and <strong>symmetric encryption for fast data transfer</strong>.</p>
+  <h3>Handshake steps</h3>
+<div class="tree">Client                                   Server
+  ── 1. Client Hello (versions, ciphers, random) ──▶
+  ◀── 2. Server Hello (chosen cipher, random, certificate)
+  3. Client verifies the certificate with the CA
+  ── 4. Pre-master secret (encrypted with server public key) ─▶
+     both sides derive the session key
+  ◀──── 5. Change Cipher Spec ────▶
+  ◀════ 6. Secure session: encrypted data ════▶</div>
+  <ol>
+    <li><strong>Client Hello:</strong> supported SSL versions, cipher suites and a random value.</li>
+    <li><strong>Server Hello:</strong> the chosen version and cipher, a random value and the <strong>digital certificate</strong>.</li>
+    <li><strong>Server authentication:</strong> the client checks the certificate through the <strong>Certificate Authority (CA)</strong>.</li>
+    <li><strong>Key exchange:</strong> the client makes a <strong>pre-master secret</strong>, encrypts it with the server's <strong>public key</strong> and sends it. Both sides derive the <strong>session key</strong>.</li>
+    <li><strong>Change Cipher Spec:</strong> both switch to encrypted communication.</li>
+    <li><strong>Secure session established.</strong></li>
+  </ol>
+  <h3>Data transfer phase</h3>
+  <ul>
+    <li>Uses the <strong>symmetric session key</strong> with AES <span class="fx">(Advanced Encryption Standard)</span> or 3DES.</li>
+    <li>Each message carries a <strong>MAC</strong> to detect tampering.</li>
+    <li>Continues until one side sends a termination message.</li>
+  </ul>
+</section>
+
+<!-- 19 -->
+<section class="topic" id="ssl-cert">
+  <h2><span class="num">19</span>SSL Certificates, Advantages and Applications</h2>
+  <div class="def">An <strong>SSL certificate</strong> is a digital document that <strong>authenticates a server's identity</strong> (and optionally a client's). Trusted <strong>Certificate Authorities</strong> such as DigiCert, GlobalSign and Comodo issue them.</div>
+  <h3>Contents</h3>
+  <ul>
+    <li>Server's domain name</li>
+    <li>Public key</li>
+    <li>Validity period</li>
+    <li>CA's digital signature</li>
+    <li>Organisation info (Extended Validation certificates)</li>
+  </ul>
+  <p>The browser checks the CA's signature. If it isn't valid, it shows a security warning.</p>
+  <div class="pc">
+    <div class="pros"><h4>Advantages / benefits</h4><ul>
+      <li>Strong encryption: traffic can't be read or modified</li>
+      <li>Server authentication through certificates</li>
+      <li>Uses both public- and private-key cryptography</li>
+      <li>Padlock icon builds user trust</li>
+      <li>Protects against phishing, eavesdropping and MITM</li>
+      <li>Compliance for banking and e-commerce, and better SEO <span class="fx">(Search Engine Optimization)</span></li>
+    </ul></div>
+    <div class="cons"><h4>Applications</h4><ul>
+      <li>HTTPS browsing</li>
+      <li>Online payments and e-commerce</li>
+      <li>Login forms and credentials</li>
+      <li>Email (SMTP/IMAP over SSL)</li>
+      <li>SSL-VPN</li>
+      <li>Cloud services and API protection</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="topic" id="tls">
+  <h2><span class="num">20</span>TLS (Transport Layer Security) and Its Phases</h2>
+  <div class="def"><strong>TLS (Transport Layer Security)</strong> sets up a <strong>secure connection between a client and a server</strong>, guaranteeing the <strong>confidentiality and integrity</strong> of the data exchanged. It is the <strong>successor of SSL</strong>, used for HTTPS (the browser padlock), secure email (IMAP/SMTP with STARTTLS) and some VPNs. A protected connection is called a <strong>TLS session</strong>.</div>
+<div class="tree">TLS session
+├── Handshake phase   (authenticate, align settings, exchange key)
+│     └── new session  OR  resume (session ID / ticket)
+└── Application phase (bulk encryption with the agreed key)</div>
+  <h3>1. Handshake phase</h3>
+  <ul>
+    <li><strong>Authentication:</strong> the server (and optionally the client) proves its identity.</li>
+    <li><strong>Alignment:</strong> the client sends the settings it supports, in order of preference. The server picks from them and tells the client.</li>
+    <li><strong>Key exchange:</strong> both sides jointly determine a <strong>secret key</strong>.</li>
+    <li>The settings are stored under a <strong>session ID or session ticket</strong> for later resumption.</li>
+  </ul>
+  <h3>Session resumption</h3>
+  <p>The client sends the earlier session ID or ticket. If the session is still valid (not timed out, and the settings are still supported), it resumes with the old settings. That's a <strong>faster handshake</strong> with less alignment.</p>
+  <h3>2. Application phase</h3>
+  <p>Data is exchanged using <strong>bulk encryption</strong> with the agreed secret key.</p>
+  <h3>TLS sub-protocols</h3>
+  <ul>
+    <li><strong>Record protocol:</strong> secure data transfer after the handshake. Splits data into blocks, encrypts them and adds a MAC.</li>
+    <li><strong>Alert protocol:</strong> warnings and errors, at two levels: <strong>warning</strong> and <strong>fatal</strong>. A fatal alert closes the connection immediately. Common alerts: bad certificate, handshake failure, unsupported version.</li>
+    <li><strong>Change Cipher Spec protocol:</strong> signals the switch to the negotiated parameters. It is sent just before the final handshake messages.</li>
+  </ul>
+</section>
+
+<!-- 21 -->
+<section class="topic" id="tls-hs">
+  <h2><span class="num">21</span>TLS Handshake (with TCP)</h2>
+  <p>An HTTPS connection first sets up <strong>TCP</strong>, then <strong>TLS</strong>:</p>
+<div class="tree">Client                                         Server
+  ── SYN ─────────────────────────────────────────▶   ┐
+  ◀──────────────────────────────────── SYN-ACK ──    │ TCP
+  ── ACK ─────────────────────────────────────────▶   ┘ (~50 ms)
+  ── ClientHello ─────────────────────────────────▶   ┐
+  ◀── ServerHello + Certificate + ServerHelloDone ─   │ TLS
+  ── ClientKeyExchange, ChangeCipherSpec, Finished ▶  │ (~110 ms)
+  ◀───────────────── ChangeCipherSpec, Finished ──    ┘
+  ◀══════════════ encrypted application data ═══════▶</div>
+  <h3>1. TCP 3-way handshake</h3>
+  <p><strong>SYN</strong> <span class="fx">(Synchronize)</span> → <strong>SYN-ACK</strong> → <strong>ACK</strong> <span class="fx">(Acknowledgement)</span>. The TCP connection is established, taking about 50 ms depending on distance.</p>
+  <h3>2. TLS handshake</h3>
+  <ol>
+    <li><strong>ClientHello</strong> (client → server): TLS version (1.2 or 1.3), cipher suites, key exchange methods, <strong>client random</strong>, and extensions (<strong>SNI</strong> <span class="fx">(Server Name Indication)</span> for the server name, <strong>ALPN</strong> <span class="fx">(Application-Layer Protocol Negotiation)</span> for protocol choice).</li>
+    <li><strong>ServerHello + Certificate + ServerHelloDone</strong> (server → client):
+      <ul>
+        <li>ServerHello: the chosen version and cipher suite, and the <strong>server random</strong>.</li>
+        <li>Certificate: the server's <strong>public key</strong>, domain name and <strong>CA signature</strong>. This authenticates the server.</li>
+        <li>ServerHelloDone: the server has finished its initial messages.</li>
+      </ul></li>
+    <li><strong>ClientKeyExchange</strong> <span class="tag add">not in slides</span>: the client sends key material (the pre-master secret encrypted with the server's public key, or its (EC)DHE <span class="fx">(Diffie-Hellman Ephemeral)</span> public value). Both sides compute the session keys.</li>
+    <li><strong>ChangeCipherSpec + Finished</strong> <span class="tag add">not in slides</span>: the client switches to encryption and sends a <em>Finished</em> message, a hash of the whole handshake, so tampering is detected.</li>
+    <li><strong>Server ChangeCipherSpec + Finished</strong> <span class="tag add">not in slides</span>: the server does the same. The handshake is complete and encrypted data flows.</li>
+  </ol>
+  <div class="note">The PDF stops at ServerHelloDone ("now the client takes over"). Steps 3 – 5 above complete the TLS 1.2 handshake. In <strong>TLS 1.3</strong>, the handshake takes only <strong>1 round trip</strong>, and session resumption can take 0 round trips.</div>
+  <div class="pc">
+    <div class="pros"><h4>Advantages</h4><ul>
+      <li>Strong encryption</li>
+      <li>Works on all major platforms</li>
+      <li>Many strong cipher suites</li>
+      <li>Confidentiality, integrity and authentication</li>
+      <li>Secures web, email, VPN and APIs</li>
+    </ul></div>
+    <div class="cons"><h4>Limitations</h4><ul>
+      <li>Misconfiguration weakens security</li>
+      <li>Certificates need managing (expiry, trust chain)</li>
+      <li>Old versions (SSL 3.0, TLS 1.0) are vulnerable</li>
+      <li>Encryption adds computational overhead</li>
+    </ul></div>
+  </div>
+  <p><strong>Real-world uses:</strong> HTTPS, email (SMTP/IMAP/POP), TLS-based VPNs, cloud APIs, secure remote login.</p>
+</section>
+
+<!-- 22 -->
+<section class="topic" id="ssl-tls">
+  <h2><span class="num">22</span>SSL vs TLS <span class="tag add">not in slides</span></h2>
+  <div class="table-wrap"><table>
+    <tr><th>Basis</th><th>SSL</th><th>TLS</th></tr>
+    <tr><td>Developed by</td><td>Netscape (1995)</td><td>IETF (1999, as the successor to SSL 3.0)</td></tr>
+    <tr><td>Versions</td><td>SSL 2.0, 3.0: <strong>all deprecated</strong></td><td>TLS 1.0 – 1.3. Use <strong>1.2 or 1.3</strong>.</td></tr>
+    <tr><td>Message authentication</td><td>MAC</td><td><strong>HMAC</strong> <span class="fx">(Hash-based Message Authentication Code)</span>, which is stronger</td></tr>
+    <tr><td>Alert messages</td><td>Fewer</td><td>More detailed alert codes</td></tr>
+    <tr><td>Handshake</td><td>Slower, more round trips</td><td>Faster (TLS 1.3 needs one round trip)</td></tr>
+    <tr><td>Security</td><td>Vulnerable (POODLE and others)</td><td>Secure when properly configured</td></tr>
+  </table></div>
+  <div class="tip"><strong>Remember:</strong> people still say "SSL certificate", but what actually runs today is TLS.</div>
+</section>
+
+<!-- 23 -->
+<section class="topic" id="ipsec">
+  <h2><span class="num">23</span>IPsec (IP Security) and Its Components</h2>
+  <div class="def"><strong>IPsec</strong> is an <strong>IETF <span class="fx">(Internet Engineering Task Force)</span> standard suite of protocols</strong> that secures communication between two points across an IP network. It provides <strong>data authentication, integrity and confidentiality</strong> at the <strong>network layer</strong>, and defines how packets are encrypted, decrypted and authenticated, along with secure key exchange and key management.</div>
+  <h3>Uses</h3>
+  <ul>
+    <li>Encrypting application-layer data.</li>
+    <li>Securing routers that send routing data over the public Internet.</li>
+    <li>Authentication <strong>without encryption</strong> (proving data came from a known sender).</li>
+    <li><strong>Tunneling</strong>: encrypting everything between two endpoints, as in a <strong>VPN</strong>.</li>
+  </ul>
+  <h3>Components</h3>
+  <ol>
+    <li><strong>ESP (Encapsulating Security Payload):</strong> integrity, <strong>encryption</strong>, authentication and anti-replay.</li>
+    <li><strong>AH (Authentication Header):</strong> integrity, authentication and anti-replay, but <strong>no encryption</strong>, so no confidentiality.</li>
+    <li><strong>IKE (Internet Key Exchange):</strong>
+      <ul>
+        <li>Dynamically exchanges encryption keys between two devices.</li>
+        <li>Sets up the <strong>Security Association (SA)</strong>, the shared rules and attributes for secure communication.</li>
+        <li>Uses the <strong>ISAKMP</strong> <span class="fx">(Internet Security Association and Key Management Protocol)</span> framework for authentication, key exchange and SA setup.</li>
+        <li>Uses hash algorithms (<strong>SHA <span class="fx">(Secure Hash Algorithm)</span>, MD5</strong>) to produce an authentication value for each packet. A packet that fails the check is discarded.</li>
+      </ul></li>
+  </ol>
+</section>
+
+<!-- 24 -->
+<section class="topic" id="ipsec-work">
+  <h2><span class="num">24</span>Working of IPsec and Its Architecture</h2>
+  <h3>Working</h3>
+  <ol>
+    <li><strong>Policy check:</strong> the host decides whether a packet needs IPsec, according to its security policy. Incoming packets are checked to see that they were encrypted properly.</li>
+    <li><strong>IKE Phase 1:</strong> the two hosts <strong>authenticate each other</strong> and build a secure channel. There are two modes: <strong>Main mode</strong> (more secure) and <strong>Aggressive mode</strong> (faster).</li>
+    <li><strong>IKE Phase 2:</strong> over that channel, they negotiate the <strong>cryptographic algorithms</strong> and the <strong>secret keying material</strong> for the session.</li>
+    <li><strong>Data transfer:</strong> through the encrypted IPsec tunnel, using the IPsec SAs.</li>
+    <li><strong>Termination:</strong> when communication ends or times out, both hosts <strong>discard the keys</strong> and the tunnel closes.</li>
+  </ol>
+  <h3>Architecture</h3>
+<div class="tree">                     Architecture
+                 ┌───────┴───────┐
+                ESP              AH
+                 │               │
+     Encryption algorithm   Authentication algorithm
+       (AES, DES, 3DES)      (HMAC-SHA, HMAC-MD5)
+                 └───────┬───────┘
+                        DOI
+                         │
+                 Key management (IKE)</div>
+  <ol>
+    <li><strong>Architecture:</strong> the overall design, describing how all the pieces work together.</li>
+    <li><strong>ESP:</strong> confidentiality through encryption, optionally with authentication too.</li>
+    <li><strong>AH:</strong> authentication and integrity, with <strong>no encryption</strong>.</li>
+    <li><strong>Encryption algorithms (for ESP):</strong> AES, DES <span class="fx">(Data Encryption Standard)</span>, 3DES.</li>
+    <li><strong>Authentication algorithms (for AH):</strong> HMAC-SHA, HMAC-MD5.</li>
+    <li><strong>DOI (Domain of Interpretation):</strong> ties the protocols to their algorithms and defines the rules and parameters, so devices from different vendors interoperate.</li>
+    <li><strong>Key management:</strong> generating and securely exchanging keys, usually with <strong>IKE</strong>.</li>
+  </ol>
+  <p>These together provide the three main services: <strong>confidentiality, authentication, integrity</strong>.</p>
+</section>
+
+<!-- 25 -->
+<section class="topic" id="ipsec-modes">
+  <h2><span class="num">25</span>AH vs ESP, Transport vs Tunnel Mode, Benefits</h2>
+  <h3>AH vs ESP <span class="tag add">table not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th></th><th>AH</th><th>ESP</th></tr>
+    <tr><td>Encryption (confidentiality)</td><td>No</td><td><strong>Yes</strong></td></tr>
+    <tr><td>Integrity and authentication</td><td>Yes (including the IP header)</td><td>Yes (payload only)</td></tr>
+    <tr><td>Anti-replay</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Works through NAT <span class="fx">(Network Address Translation)</span>?</td><td>No (NAT changes the IP header)</td><td>Yes (with NAT-T)</td></tr>
+  </table></div>
+  <h3>Transport vs tunnel mode</h3>
+<div class="tree">Transport: [ IP hdr | IPsec hdr | TCP + data (protected) ]
+Tunnel:    [ NEW IP hdr | IPsec hdr | orig IP hdr + TCP + data (protected) ]</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Transport mode</th><th>Tunnel mode</th></tr>
+    <tr><td>Protects only the <strong>payload</strong></td><td>Protects the <strong>entire original IP packet</strong></td></tr>
+    <tr><td>Original IP header is kept</td><td>A new outer IP header is added</td></tr>
+    <tr><td>Host to host</td><td>Gateway to gateway (<strong>site-to-site VPN</strong>)</td></tr>
+  </table></div>
+  <h3>Applications</h3>
+  <p>Secures LANs, private and public WANs <span class="fx">(Wide Area Networks)</span>, and the Internet:</p>
+  <ol>
+    <li><strong>Site-to-site VPN:</strong> connects branch offices over the Internet, cutting leased-line cost.</li>
+    <li><strong>Remote access VPN:</strong> employees connect through an ISP <span class="fx">(Internet Service Provider)</span>.</li>
+    <li><strong>Extranet and intranet security:</strong> mutual authentication and encryption between companies.</li>
+    <li><strong>Better e-commerce security:</strong> network-layer protection on top of HTTPS.</li>
+  </ol>
+  <h3>Benefits</h3>
+  <ol>
+    <li><strong>Strong perimeter security:</strong> on a firewall or router, it secures all traffic crossing the perimeter.</li>
+    <li><strong>Resistant to bypass:</strong> if the firewall is the only way in, all traffic must follow IPsec rules.</li>
+    <li><strong>Transparent to applications:</strong> works below TCP/UDP, so no application changes are needed.</li>
+    <li><strong>No user involvement:</strong> no training, key handling or manual setup for users.</li>
+  </ol>
+</section>
+
+<!-- 26 -->
+<section class="topic" id="ssh">
+  <h2><span class="num">26</span>SSH (Secure Shell)</h2>
+  <div class="def"><strong>SSH (Secure Shell)</strong> is a cryptographic network protocol for <strong>secure remote login, command execution and file transfer</strong> over an unsecured network. It protects passwords and commands in transit. It uses <strong>port 22</strong><span class="tag add">not in slides</span> and replaces Telnet.</div>
+  <h3>Security services</h3>
+  <ul>
+    <li><strong>Confidentiality:</strong> all data is encrypted.</li>
+    <li><strong>Integrity:</strong> tampering is detected.</li>
+    <li><strong>Authentication:</strong> both sides are verified.</li>
+  </ul>
+  <p>Together these protect against eavesdropping, IP spoofing and MITM attacks.</p>
+  <h3>Stages</h3>
+  <ol>
+    <li><strong>Handshake:</strong> the client verifies the server's <strong>public key</strong>. They agree on algorithms and generate session keys.</li>
+    <li><strong>Authentication:</strong> by <strong>password</strong>, or (more securely) <strong>public-key</strong> authentication using the user's private key.</li>
+    <li><strong>Secure channel:</strong> all session data is encrypted with <strong>symmetric</strong> ciphers (AES, ChaCha20, 3DES).</li>
+  </ol>
+  <h3>Key features</h3>
+  <ul>
+    <li>Remote shell access</li>
+    <li>Secure file transfer (<strong>SCP <span class="fx">(Secure Copy Protocol)</span>, SFTP</strong>)</li>
+    <li>Tunneling (port forwarding)</li>
+    <li>Automation using SSH keys</li>
+  </ul>
+</section>
+
+<!-- 27 -->
+<section class="topic" id="https">
+  <h2><span class="num">27</span>HTTPS (HTTP Secure)</h2>
+  <div class="def"><strong>HTTPS</strong> is the secure version of HTTP. It runs <strong>HTTP over TLS</strong> to encrypt and protect communication between a browser and a web server. It uses <strong>port 443</strong>, where plain HTTP uses port 80.<span class="tag add">ports not in slides</span></div>
+  <h3>Services</h3>
+  <ul>
+    <li><strong>Confidentiality:</strong> encryption.</li>
+    <li><strong>Integrity:</strong> no undetected changes in transit.</li>
+    <li><strong>Authentication:</strong> certificates prove the server is genuine.</li>
+  </ul>
+  <p>Protects against eavesdropping, MITM attacks and cookie or session hijacking.</p>
+  <h3>How it works (TLS handshake)</h3>
+  <ol>
+    <li><strong>ClientHello:</strong> the browser sends the TLS versions and ciphers it supports.</li>
+    <li><strong>ServerHello:</strong> the server sends its certificate.</li>
+    <li>The browser <strong>verifies the certificate</strong>.</li>
+    <li><strong>Key exchange</strong> using DH <span class="fx">(Diffie-Hellman)</span> or ECDHE <span class="fx">(Elliptic-Curve Diffie-Hellman Ephemeral)</span>.</li>
+    <li>An <strong>encrypted session</strong> begins.</li>
+  </ol>
+  <h3>Benefits</h3>
+  <ul>
+    <li>Secure banking, shopping and logins</li>
+    <li>Stops ISPs or attackers injecting content</li>
+    <li>SEO benefit (Google prefers HTTPS)</li>
+    <li>Required by all modern browsers</li>
+  </ul>
+</section>
+
+<!-- 28 -->
+<section class="topic" id="vpn">
+  <h2><span class="num">28</span>VPN (Virtual Private Network) Technologies</h2>
+  <div class="def">A <strong>Virtual Private Network (VPN)</strong> creates a <strong>secure, encrypted tunnel</strong> between a user and a network over a <strong>public or untrusted</strong> network. It provides encrypted traffic, integrity, authentication, secure remote access and location privacy (it hides the IP address).</div>
+  <h3>Tunneling with IPsec (tunnel mode)</h3>
+<div class="tree">Site A LAN ── R1 ═══════ Internet (encrypted tunnel) ═══════ R2 ── Site B LAN
+     original packet is encrypted and wrapped in a new header [R1 → R2];
+     outsiders can't see the contents or the real source and destination.
+     R2 decrypts it and delivers to the real destination.</div>
+  <p>The VPN uses <strong>two sets of addresses</strong>: public ones (R1 → R2) on the outside and private ones inside.</p>
+  <h3>Types</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Remote access VPN</th><th>Site-to-site VPN</th></tr>
+    <tr><td>An <strong>individual user</strong> connects to the company network</td><td>Connects <strong>two or more entire networks</strong></td></tr>
+    <tr><td>Remote and travelling employees</td><td>Branch offices to headquarters</td></tr>
+    <tr><td>Access internal resources from anywhere</td><td>Resource sharing between sites</td></tr>
+  </table></div>
+  <h3>VPN protocols</h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Protocol</th><th>Key points</th></tr>
+    <tr><td><strong>IPsec</strong></td><td>Layer 3. ESP for encryption, AH for authentication. Tunnel mode encrypts the whole packet, transport mode only the payload.</td></tr>
+    <tr><td><strong>OpenVPN</strong></td><td>Runs over TLS. Strong and flexible, widely used.</td></tr>
+    <tr><td><strong>WireGuard</strong></td><td>Modern and simple, with strong crypto and better performance than IPsec or OpenVPN</td></tr>
+    <tr><td><strong>SSL VPN</strong></td><td>Uses TLS through a web browser, with no special client software</td></tr>
+  </table></div>
+  <div class="pc">
+    <div class="pros"><h4>Benefits</h4><ul>
+      <li>Privacy: all data is encrypted</li>
+      <li>Protection on public Wi-Fi</li>
+      <li>Secure remote access</li>
+      <li>Hides location and IP address</li>
+      <li>Bypasses geo-restrictions</li>
+      <li>Secure links between offices</li>
+    </ul></div>
+    <div class="cons"><h4>Applications</h4><ul>
+      <li>Remote workforce connectivity</li>
+      <li>Connecting branch offices</li>
+      <li>Online banking safety</li>
+      <li>Public Wi-Fi protection</li>
+      <li>Home user privacy</li>
+      <li>Secure cloud access</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="topic" id="wpa3">
+  <h2><span class="num">29</span>WPA3 (Wi-Fi Protected Access 3)</h2>
+  <div class="def"><strong>WPA3</strong> is the <strong>latest Wi-Fi security standard</strong> (Wi-Fi Alliance, 2018<span class="tag add">year not in slides</span>). It replaces WPA2 <span class="fx">(Wi-Fi Protected Access 2)</span> with stronger authentication and encryption for wireless networks.</div>
+  <h3>Improvements over WPA2</h3>
+  <ol>
+    <li><strong>SAE (Simultaneous Authentication of Equals):</strong> replaces WPA2-PSK. Prevents <strong>offline dictionary attacks</strong> and gives forward secrecy.</li>
+    <li><strong>Stronger encryption:</strong> WPA3-Personal uses at least 128-bit. <strong>WPA3-Enterprise uses 192-bit</strong> (government, defence, banking).</li>
+    <li><strong>Individualised data encryption</strong> through <strong>OWE</strong> (Opportunistic Wireless Encryption): each user gets their own encryption, even on open public Wi-Fi.</li>
+    <li><strong>Forward secrecy:</strong> past traffic can't be decrypted even if the password leaks later.</li>
+    <li><strong>Brute-force protection:</strong> SAE needs live interaction, so attackers can't test millions of passwords offline.</li>
+  </ol>
+  <h3>WPA2 vs WPA3 <span class="tag add">not in slides</span></h3>
+  <div class="table-wrap"><table class="plain">
+    <tr><th></th><th>WPA2</th><th>WPA3</th></tr>
+    <tr><td>Handshake</td><td>PSK <span class="fx">(Pre-Shared Key)</span> 4-way handshake</td><td>SAE ("Dragonfly")</td></tr>
+    <tr><td>Offline dictionary attack</td><td>Possible</td><td>Prevented</td></tr>
+    <tr><td>Forward secrecy</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Open networks</td><td>Unencrypted</td><td>Encrypted (OWE)</td></tr>
+    <tr><td>KRACK <span class="fx">(Key Reinstallation Attack)</span> attack</td><td>Vulnerable</td><td>Protected</td></tr>
+  </table></div>
+  <div class="pc">
+    <div class="pros"><h4>Benefits</h4><ul>
+      <li>Protection from KRACK and brute-force attacks</li>
+      <li>Stronger encryption</li>
+      <li>Better privacy on public Wi-Fi</li>
+      <li>Secure even with weak passwords</li>
+      <li>Per-device encryption</li>
+      <li>Safer IoT connectivity</li>
+    </ul></div>
+    <div class="cons"><h4>Limitations</h4><ul>
+      <li>Older routers don't support it</li>
+      <li>Some old phones and laptops aren't compatible</li>
+      <li>WPA3-only mode may break old devices</li>
+      <li>May need firmware or hardware upgrades</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="topic" id="zta">
+  <h2><span class="num">30</span>Zero Trust Architecture (ZTA)</h2>
+  <div class="def"><strong>Zero Trust Architecture</strong> is a security model that assumes <strong>no user, device or network is trustworthy by default</strong>. Every access request is <strong>continuously verified</strong>, whether it comes from inside or outside the organisation.</div>
+  <h3>Key features</h3>
+  <ul>
+    <li><strong>Never trust, always verify:</strong> no implicit trust based on location.</li>
+    <li><strong>Least-privilege access:</strong> only the minimum access needed.</li>
+    <li><strong>Micro-segmentation:</strong> small secure zones limit how far an attacker can move.</li>
+    <li><strong>Continuous monitoring</strong> of user and device behaviour.</li>
+    <li><strong>MFA</strong> beyond passwords.</li>
+    <li><strong>Context-based policies:</strong> identity, device health, location and risk.</li>
+  </ul>
+  <h3>Working</h3>
+<div class="tree">User/Device ─▶ PEP (Policy Enforcement Point)
+                 │
+                 ▼
+           Policy Engine ─▶ checks identity (IdP), device posture,
+                 │          location, risk
+                 ▼
+        allow (least privilege)  or  deny</div>
+  <ol>
+    <li>A user or device requests access.</li>
+    <li>The <strong>Policy Enforcement Point (PEP)</strong> intercepts the request.</li>
+    <li>The <strong>Policy Engine</strong> checks identity, device status and location.</li>
+    <li>The <strong>Identity Provider</strong> authenticates the user.</li>
+    <li><strong>Device posture</strong> is verified (patches, antivirus, compliance).</li>
+    <li>Access is granted only after <strong>all</strong> checks pass.</li>
+  </ol>
+  <p><strong>Applications:</strong> secure remote work, cloud apps, preventing internal attacks, limiting the damage from compromised devices, compliance in banking, government and healthcare.</p>
+  <div class="tip"><strong>Contrast:</strong> the traditional "castle and moat" model trusts everything inside the firewall. Zero Trust treats every request as if it came from an open network.</div>
+</section>
+
+<!-- 31 -->
+<section class="topic" id="nac">
+  <h2><span class="num">31</span>Network Access Control (NAC)</h2>
+  <div class="def"><strong>Network Access Control</strong> is a security framework that <strong>decides which devices can connect</strong> to a network, based on <strong>authentication and security compliance checks</strong>.</div>
+  <h3>Key features</h3>
+  <ul>
+    <li><strong>Pre-admission checks:</strong> device health is checked before access.</li>
+    <li><strong>Post-admission monitoring:</strong> behaviour is scanned continuously after connection.</li>
+    <li><strong>Authentication (802.1X):</strong> only legitimate users and devices get in.</li>
+    <li><strong>Quarantine:</strong> infected or non-compliant devices are isolated.</li>
+    <li><strong>Guest access control:</strong> restricted access for visitors.</li>
+    <li><strong>Integration</strong> with firewalls, SIEM <span class="fx">(Security Information and Event Management)</span> and IDS/IPS.</li>
+  </ul>
+  <h3>Working</h3>
+  <ol>
+    <li>A device connects.</li>
+    <li>NAC checks compliance: updates, antivirus, malware.</li>
+    <li>The user's or device's identity is verified.</li>
+    <li>Non-compliant devices are blocked or quarantined. Compliant ones get access.</li>
+  </ol>
+  <p><strong>Applications:</strong> corporate networks (trusted devices only), university student and guest Wi-Fi, government and defence networks, medical device security in hospitals.</p>
+</section>
+
+<!-- 32 -->
+<section class="topic" id="blockchain">
+  <h2><span class="num">32</span>Blockchain-Based Security</h2>
+  <div class="def"><strong>Blockchain</strong> is a <strong>decentralised, distributed ledger</strong> technology. Data is stored across many network nodes, which makes it <strong>tamper-proof and transparent</strong>.</div>
+<div class="tree">[Block 1]──▶[Block 2]──▶[Block 3]
+ data        data         data
+ hash₁       prev=hash₁   prev=hash₂
+ changing Block 1 changes hash₁ → the chain breaks → tampering detected</div>
+  <h3>Key features</h3>
+  <ul>
+    <li><strong>Decentralised storage:</strong> no single point of failure.</li>
+    <li><strong>Immutability:</strong> data can't be changed without detection.</li>
+    <li><strong>Cryptographic linking:</strong> each block holds the previous block's hash.</li>
+    <li><strong>Consensus mechanism:</strong> only valid transactions are accepted.</li>
+    <li><strong>Transparency with privacy:</strong> verifiable without exposing identities.</li>
+    <li><strong>Smart contracts:</strong> automated rules that run without human involvement.</li>
+  </ul>
+  <h3>Applications</h3>
+  <ul>
+    <li>Decentralised identity management</li>
+    <li>Data integrity (health records, certificates)</li>
+    <li>Supply chain tracking</li>
+    <li>Secure IoT device-to-device communication</li>
+    <li>Fraud detection in banking (tamper-proof logs)</li>
+  </ul>
+</section>
+
+<!-- 33 -->
+<section class="topic" id="quantum">
+  <h2><span class="num">33</span>Quantum Cryptography and Post-Quantum Security</h2>
+  <h3>A. Quantum cryptography</h3>
+  <div class="def"><strong>Quantum cryptography</strong> uses the <strong>principles of quantum mechanics</strong> to secure communication, mainly through <strong>Quantum Key Distribution (QKD)</strong>.</div>
+  <ul>
+    <li><strong>Eavesdropping detection:</strong> any interception changes the quantum states, so it's noticed.</li>
+    <li><strong>Information-theoretic ("unbreakable") security.</strong></li>
+    <li><strong>Photons</strong> carry the key bits.</li>
+    <li>Once the key is shared, data can travel over normal classical channels.</li>
+    <li>Applications: government and defence, banking, high-value data centers, satellite quantum links.</li>
+  </ul>
+  <h3>B. Post-Quantum Cryptography (PQC)</h3>
+  <div class="def"><strong>Post-quantum cryptography</strong> is a new set of <strong>algorithms designed to resist attacks by future quantum computers</strong>, which could break RSA and ECC <span class="fx">(Elliptic Curve Cryptography)</span>. PQC <strong>runs on classical computers</strong>.</div>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>NIST-standardised algorithm</th><th>Purpose</th></tr>
+    <tr><td><strong>CRYSTALS-Kyber</strong></td><td>Key encapsulation</td></tr>
+    <tr><td><strong>CRYSTALS-Dilithium</strong></td><td>Digital signatures</td></tr>
+    <tr><td><strong>FALCON</strong></td><td>Digital signatures</td></tr>
+    <tr><td><strong>SPHINCS+</strong></td><td>Hash-based signatures</td></tr>
+  </table></div>
+  <p>Applications: next-generation internet, cloud storage, long-term enterprise encryption, signatures on documents and certificates.</p>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Quantum cryptography (QKD)</th><th>Post-quantum cryptography <span class="tag add">comparison not in slides</span></th></tr>
+    <tr><td>Based on <strong>physics</strong> (photons)</td><td>Based on <strong>maths</strong> (lattices, hashes)</td></tr>
+    <tr><td>Needs special quantum hardware and fibre</td><td>Runs on ordinary computers</td></tr>
+    <tr><td>Used for key exchange only</td><td>Key exchange + signatures</td></tr>
+    <tr><td>Expensive, limited distance</td><td>Cheap, a drop-in software upgrade</td></tr>
+  </table></div>
+</section>
+
+<!-- 34 -->
+<section class="topic" id="sdnnfv">
+  <h2><span class="num">34</span>SDN and NFV as Security Trends</h2>
+  <p>Both are covered in detail in <a href="unit-4.html#sdn">Unit 4</a>. Here's the security angle:</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>SDN</th><th>NFV</th></tr>
+    <tr><td>Definition</td><td>Separates the control plane from the data plane, for centralised, programmable management</td><td>Replaces hardware appliances (firewalls, routers, IDS) with virtual software functions</td></tr>
+    <tr><td>Security features</td><td>Centralised controller, programmable policies, <strong>full real-time visibility</strong>, <strong>instant threat response</strong></td><td>No dedicated hardware, easy scaling, <strong>centralised updates</strong>, lower cost</td></tr>
+    <tr><td>Applications</td><td>Data center management, load balancing, <strong>rapid firewall policy updates</strong>, secure cloud, simpler troubleshooting</td><td><strong>Virtual firewalls and IDS <span class="fx">(Intrusion Detection System)</span></strong>, cloud VPNs, virtual routers and gateways, 5G core, rapid enterprise deployment</td></tr>
+  </table></div>
+</section>
+
+<!-- 35 -->
+<section class="topic" id="aiml">
+  <h2><span class="num">35</span>AI and Machine Learning for Anomaly Detection</h2>
+  <div class="def"><strong>AI <span class="fx">(Artificial Intelligence)</span> and ML <span class="fx">(Machine Learning)</span></strong> analyse network traffic and user behaviour to identify <strong>malicious or abnormal activity</strong> that traditional <strong>signature-based</strong> tools can't detect.</div>
+  <h3>Key features</h3>
+  <ul>
+    <li><strong>Learns normal behaviour:</strong> builds a baseline of normal traffic.</li>
+    <li><strong>Detects unknown threats:</strong> zero-day attacks and new malware.</li>
+    <li><strong>Real-time analytics:</strong> instant alerts.</li>
+    <li><strong>Supervised learning:</strong> classifies attacks using labelled datasets.</li>
+    <li><strong>Unsupervised learning:</strong> finds anomalies with no prior labels.</li>
+    <li><strong>Deep learning:</strong> finds complex, hidden patterns.</li>
+  </ul>
+  <div class="table-wrap"><table class="plain">
+    <tr><th>Signature-based detection</th><th>AI/ML anomaly detection <span class="tag add">comparison not in slides</span></th></tr>
+    <tr><td>Matches known attack patterns</td><td>Flags deviations from the normal baseline</td></tr>
+    <tr><td>Misses zero-day attacks</td><td>Can catch zero-day attacks</td></tr>
+    <tr><td>Few false positives</td><td>More false positives, so it needs tuning</td></tr>
+  </table></div>
+  <h3>Applications</h3>
+  <ul>
+    <li>IDS/IPS</li>
+    <li>Malware detection and classification</li>
+    <li>Fraud detection in banking and payments</li>
+    <li>Botnet detection</li>
+    <li>Insider threat detection</li>
+    <li>Automated SOC (Security Operations Center) response</li>
+    <li>Cloud security analytics</li>
+  </ul>
+  <div class="tip"><strong>Emerging trends, remember "ZNB-QSA":</strong> Zero Trust, NAC, Blockchain, Quantum / PQC, SDN and NFV, AI/ML.</div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
